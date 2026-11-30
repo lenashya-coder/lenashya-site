@@ -105,6 +105,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
     <button class="tab" data-t="svc">Услуги и цены</button>
     <button class="tab" data-t="hm">Главная и этапы</button>
     <button class="tab" data-t="sn">Снег</button>
+    <button class="tab" data-t="lk">Кнопки и ссылки</button>
     <button class="tab" data-t="ab">Обо мне</button>
     <button class="tab" data-t="cl">Мне доверяют</button>
     <button class="tab" data-t="pl">Политика</button>
@@ -178,6 +179,55 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       </div>
       <div class="fact" style="margin-top:22px"><button class="btn btn-lt" id="snpv">Посмотреть снег на сайте</button></div>
       <p class="hint" style="margin-top:14px">Изменения увидят посетители после публикации файла на хостинге.</p>
+    </div>
+  </div>
+
+  <!-- КНОПКИ И ССЫЛКИ -->
+  <div class="pane" id="pane-lk" style="display:none">
+    <div class="form">
+      <h3>Кнопка в шапке сайта</h3>
+      <p class="hint" style="margin-top:8px">Красная кнопка справа вверху, видна на всех страницах.</p>
+      <label>Текст кнопки</label>
+      <input id="lk-hd-t" placeholder="Обсудить проект">
+      <label>Ссылка</label>
+      <input id="lk-hd-u" placeholder="https://t.me/lenashya">
+    </div>
+
+    <div class="form">
+      <h3>Кнопки на первом экране</h3>
+      <p class="hint" style="margin-top:8px">Две кнопки под заголовком на главной.</p>
+      <label style="margin-top:16px">Первая — текст</label>
+      <input id="lk-hb1-t" placeholder="Смотреть портфолио">
+      <label>Первая — ссылка</label>
+      <input id="lk-hb1-u" placeholder="#/portfolio">
+      <label style="margin-top:18px">Вторая — текст</label>
+      <input id="lk-hb2-t" placeholder="Обсудить проект">
+      <label>Вторая — ссылка</label>
+      <input id="lk-hb2-u" placeholder="#cta">
+      <p class="hint" style="margin-top:12px">Внутренние ссылки сайта: <b>#/portfolio</b> — портфолио, <b>#/coop</b> — сотрудничество, <b>#cta</b> — блок «Начнём проект?». Внешние — обычный адрес с https://</p>
+    </div>
+
+    <div class="form">
+      <h3>Кнопки в блоке «Начнём проект?»</h3>
+      <label style="margin-top:16px">Первая — текст</label>
+      <input id="lk-cb1-t" placeholder="Написать в Telegram">
+      <label>Первая — ссылка</label>
+      <input id="lk-cb1-u" placeholder="https://t.me/lenashya">
+      <label style="margin-top:18px">Вторая — текст</label>
+      <input id="lk-cb2-t" placeholder="Написать ВКонтакте">
+      <label>Вторая — ссылка</label>
+      <input id="lk-cb2-u" placeholder="https://vk.ru/lenashya">
+    </div>
+
+    <div class="form">
+      <h3>Блок «Заходите в гости»</h3>
+      <label style="margin-top:16px">Заголовок</label>
+      <input id="lk-sc-title" placeholder="Заходите *в гости*">
+      <p class="hint">Каждое слово с новой строки — перенос строки на сайте. Слово между звёздочками (*в гости*) — рукописным шрифтом.</p>
+      <label>Подзаголовок</label>
+      <input id="lk-sc-note" placeholder="Работы, процесс, закулисье и новости:">
+      <div id="lksc" style="margin-top:22px"></div>
+      <button class="addb" id="addsc" style="margin-top:14px">+ Добавить соцсеть</button>
     </div>
   </div>
 
@@ -262,6 +312,23 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
     if(DATA.cta.sub==null)DATA.cta.sub='Новый бренд или обновление уже существующего: бронируйте дату старта дизайн-проекта сейчас!';
     if(DATA.snow==null)DATA.snow=true;
     if(!DATA.snowLevel)DATA.snowLevel='medium';
+    if(!DATA.links)DATA.links={};
+    var LK=DATA.links;
+    if(!LK.hd)LK.hd={t:'Обсудить проект',u:'https://t.me/lenashya'};
+    if(!LK.hb1)LK.hb1={t:'Смотреть портфолио',u:'#/portfolio'};
+    if(!LK.hb2)LK.hb2={t:'Обсудить проект',u:'#cta'};
+    if(!LK.cb1)LK.cb1={t:'Написать в Telegram',u:'https://t.me/lenashya'};
+    if(!LK.cb2)LK.cb2={t:'Написать ВКонтакте',u:'https://vk.ru/lenashya'};
+    if(!LK.social)LK.social={};
+    var SC=LK.social;
+    if(SC.title==null)SC.title='Заходите\n*в гости*';
+    if(SC.note==null)SC.note='Работы, процесс, закулисье и новости:';
+    if(!SC.items||!SC.items.length)SC.items=[
+      {n:'Telegram',d:'@lenashya · телеграм-канал',u:'https://t.me/lenashya',l:'Подписаться'},
+      {n:'ВКонтакте',d:'vk.ru/lenashya · работы и кейсы',u:'https://vk.ru/lenashya',l:'Открыть'},
+      {n:'Pinterest',d:'lenashya · больше работ',u:'https://ru.pinterest.com/lenashya/',l:'Смотреть'},
+      {n:'Instagram*',d:'@lenashya',u:'https://instagram.com/lenashya',l:'Подписаться'}
+    ];
   }
   norm();
 
@@ -514,6 +581,51 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   $('#ctaeb').addEventListener('input',function(){DATA.cta.eb=this.value;save(true)});
   $('#ctat').addEventListener('input',function(){DATA.cta.title=this.value;save(true)});
   $('#ctas').addEventListener('input',function(){DATA.cta.sub=this.value;save(true)});
+  /* ================= КНОПКИ И ССЫЛКИ ================= */
+  function drawLinksAdmin(){
+    var L=DATA.links;
+    $('#lk-hd-t').value=L.hd.t||'';$('#lk-hd-u').value=L.hd.u||'';
+    $('#lk-hb1-t').value=L.hb1.t||'';$('#lk-hb1-u').value=L.hb1.u||'';
+    $('#lk-hb2-t').value=L.hb2.t||'';$('#lk-hb2-u').value=L.hb2.u||'';
+    $('#lk-cb1-t').value=L.cb1.t||'';$('#lk-cb1-u').value=L.cb1.u||'';
+    $('#lk-cb2-t').value=L.cb2.t||'';$('#lk-cb2-u').value=L.cb2.u||'';
+    $('#lk-sc-title').value=L.social.title||'';
+    $('#lk-sc-note').value=L.social.note||'';
+    $('#lksc').innerHTML=L.social.items.map(function(it,i){
+      return '<div class="sv-b" style="margin-bottom:12px;padding:18px 20px">'
+        +'<div class="hd"><b style="font-size:13px;color:var(--ink-soft);white-space:nowrap">Ссылка '+('0'+(i+1)).slice(-2)+'</b>'
+        +'<span class="sp" style="flex:1"></span>'
+        +'<button class="icb" data-rmsc="'+i+'" title="Удалить">×</button></div>'
+        +'<div class="sv-r" style="grid-template-columns:1fr 1fr">'
+        +'<input data-sc="'+i+'" data-f="n" value="'+esc(it.n||'')+'" placeholder="Название (Telegram)">'
+        +'<input data-sc="'+i+'" data-f="d" value="'+esc(it.d||'')+'" placeholder="@lenashya · телеграм-канал">'
+        +'</div>'
+        +'<div class="sv-r" style="grid-template-columns:2fr 1fr">'
+        +'<input data-sc="'+i+'" data-f="u" value="'+esc(it.u||'')+'" placeholder="https://t.me/lenashya">'
+        +'<input data-sc="'+i+'" data-f="l" value="'+esc(it.l||'')+'" placeholder="Подписаться">'
+        +'</div></div>';
+    }).join('');
+    $$('#lksc input[data-sc]').forEach(function(inp){
+      inp.addEventListener('input',function(){
+        DATA.links.social.items[+inp.getAttribute('data-sc')][inp.getAttribute('data-f')]=inp.value;save(true);
+      });
+    });
+    $$('#lksc [data-rmsc]').forEach(function(b){
+      b.addEventListener('click',function(){
+        DATA.links.social.items.splice(+b.getAttribute('data-rmsc'),1);save();drawLinksAdmin();
+      });
+    });
+  }
+  ['hd','hb1','hb2','cb1','cb2'].forEach(function(k){
+    $('#'+'lk-'+k+'-t').addEventListener('input',function(){DATA.links[k].t=this.value;save(true)});
+    $('#'+'lk-'+k+'-u').addEventListener('input',function(){DATA.links[k].u=this.value;save(true)});
+  });
+  $('#lk-sc-title').addEventListener('input',function(){DATA.links.social.title=this.value;save(true)});
+  $('#lk-sc-note').addEventListener('input',function(){DATA.links.social.note=this.value;save(true)});
+  $('#addsc').addEventListener('click',function(){
+    DATA.links.social.items.push({n:'Новая ссылка',d:'',u:'https://',l:'Смотреть'});save();drawLinksAdmin();
+  });
+
   /* ================= СНЕГ ================= */
   function drawSnow(){
     $('#snw').checked=DATA.snow!==false;
@@ -554,7 +666,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
         var obj=m?JSON.parse(m[1]):JSON.parse(t);
         if(!obj.projects)throw 0;
         DATA=obj;norm();save();
-        drawList();drawSvc();drawAbout();drawPl();drawHm();drawSnow();
+        drawList();drawSvc();drawAbout();drawPl();drawHm();drawSnow();drawLinksAdmin();
         $('#soon').value=DATA.soon||'';
         $('#cls').value=(DATA.clients||[]).join('\n');
         toast('Данные загружены');
@@ -567,7 +679,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
     try{localStorage.removeItem(KEY)}catch(e){}
     DATA=JSON.parse(JSON.stringify(window.SITE));
     norm();
-    drawList();drawSvc();drawAbout();drawPl();drawHm();drawSnow();
+    drawList();drawSvc();drawAbout();drawPl();drawHm();drawSnow();drawLinksAdmin();
     $('#soon').value=DATA.soon||'';
     $('#cls').value=(DATA.clients||[]).join('\n');
     toast('Правки сброшены');
@@ -577,7 +689,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
     window.open('index.html?preview=1#/portfolio','_blank');
   });
 
-  drawList();drawSvc();drawAbout();drawPl();drawHm();drawSnow();save(true);
+  drawList();drawSvc();drawAbout();drawPl();drawHm();drawSnow();drawLinksAdmin();save(true);
 })();
 </script>
 </body>
