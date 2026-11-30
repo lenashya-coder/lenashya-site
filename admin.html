@@ -61,6 +61,10 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
 .chk{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:14px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink)}
 .chk input{width:20px;height:20px;accent-color:var(--red)}
+.sn-opts{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.sn-opt{flex:1 1 150px;text-align:left;border:1px solid #eee7df;border-radius:16px;padding:16px 18px;background:#fff;font-size:14px;font-weight:600;color:var(--ink);transition:.2s;line-height:1.35}
+.sn-opt span{display:block;margin-top:5px;font-size:12px;font-weight:400;color:#8b7c76;letter-spacing:0}
+.sn-opt.on{border-color:var(--red);background:#fdf6f7;box-shadow:0 6px 18px rgba(172,34,56,.10)}
 .cov{display:flex;gap:18px;align-items:flex-start;margin-top:8px}
 .cov img{width:180px;height:120px;object-fit:cover;border-radius:12px;background:var(--blue-weak)}
 .gi{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:14px;padding:10px;margin-top:10px}
@@ -100,6 +104,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
     <button class="tab on" data-t="prj">Проекты</button>
     <button class="tab" data-t="svc">Услуги и цены</button>
     <button class="tab" data-t="hm">Главная и этапы</button>
+    <button class="tab" data-t="sn">Снег</button>
     <button class="tab" data-t="ab">Обо мне</button>
     <button class="tab" data-t="cl">Мне доверяют</button>
     <button class="tab" data-t="pl">Политика</button>
@@ -157,10 +162,22 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       <div id="stlist" style="margin-top:16px"></div>
       <button class="addb" id="addst" style="margin-top:14px">+ Добавить этап</button>
     </div>
+  </div>
+
+  <!-- СНЕГ -->
+  <div class="pane" id="pane-sn" style="display:none">
     <div class="form">
-      <h3>Снег на сайте</h3>
-      <div><label class="chk" style="margin-top:14px"><input type="checkbox" id="snw"> Показывать снегопад на всех страницах</label></div>
-      <p class="hint">Снимите галочку — после публикации data.js снег исчезнет. Вернуть можно в любой момент.</p>
+      <h3>Снегопад на сайте</h3>
+      <label class="chk" style="margin-top:16px"><input type="checkbox" id="snw"> Включить снег на всех страницах</label>
+      <p class="hint">Снимите галочку — снег выключится. Включить обратно можно в любой момент.</p>
+      <label style="margin-top:24px">Интенсивность</label>
+      <div class="sn-opts" id="snopts">
+        <button class="sn-opt" data-lvl="light">Лёгкий<span>редкий, спокойный</span></button>
+        <button class="sn-opt" data-lvl="medium">Средний<span>как сейчас</span></button>
+        <button class="sn-opt" data-lvl="heavy">Сильный<span>плотный снегопад</span></button>
+      </div>
+      <div class="fact" style="margin-top:22px"><button class="btn btn-lt" id="snpv">Посмотреть снег на сайте</button></div>
+      <p class="hint" style="margin-top:14px">Изменения увидят посетители после публикации файла на хостинге.</p>
     </div>
   </div>
 
@@ -244,6 +261,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
     if(DATA.cta.title==null)DATA.cta.title='Сделаем ваш бренд *желанным* в 2027 году?';
     if(DATA.cta.sub==null)DATA.cta.sub='Новый бренд или обновление уже существующего: бронируйте дату старта дизайн-проекта сейчас!';
     if(DATA.snow==null)DATA.snow=true;
+    if(!DATA.snowLevel)DATA.snowLevel='medium';
   }
   norm();
 
@@ -460,7 +478,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
     $('#ctaeb').value=DATA.cta.eb||'';
     $('#ctat').value=DATA.cta.title||'';
     $('#ctas').value=DATA.cta.sub||'';
-    $('#snw').checked=DATA.snow!==false;
+
     $('#stlist').innerHTML=DATA.steps.map(function(s,i){
       return '<div class="sv-b" style="margin-bottom:12px;padding:18px 20px">'
         +'<div class="hd"><b style="font-size:13px;color:var(--ink-soft);white-space:nowrap">Этап '+('0'+(i+1)).slice(-2)+'</b>'
@@ -496,7 +514,22 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   $('#ctaeb').addEventListener('input',function(){DATA.cta.eb=this.value;save(true)});
   $('#ctat').addEventListener('input',function(){DATA.cta.title=this.value;save(true)});
   $('#ctas').addEventListener('input',function(){DATA.cta.sub=this.value;save(true)});
-  $('#snw').addEventListener('change',function(){DATA.snow=this.checked;save(true)});
+  /* ================= СНЕГ ================= */
+  function drawSnow(){
+    $('#snw').checked=DATA.snow!==false;
+    var lvl=DATA.snowLevel||'medium';
+    $$('#snopts .sn-opt').forEach(function(b){
+      b.classList.toggle('on',b.getAttribute('data-lvl')===lvl);
+    });
+  }
+  $('#snw').addEventListener('change',function(){DATA.snow=this.checked;save();drawSnow()});
+  $$('#snopts .sn-opt').forEach(function(b){
+    b.addEventListener('click',function(){DATA.snowLevel=b.getAttribute('data-lvl');save();drawSnow()});
+  });
+  $('#snpv').addEventListener('click',function(){
+    save(true);
+    window.open('index.html?preview=1','_blank');
+  });
 
   /* ================= ПУБЛИКАЦИЯ ================= */
   function download(){
@@ -521,7 +554,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
         var obj=m?JSON.parse(m[1]):JSON.parse(t);
         if(!obj.projects)throw 0;
         DATA=obj;norm();save();
-        drawList();drawSvc();drawAbout();drawPl();drawHm();
+        drawList();drawSvc();drawAbout();drawPl();drawHm();drawSnow();
         $('#soon').value=DATA.soon||'';
         $('#cls').value=(DATA.clients||[]).join('\n');
         toast('Данные загружены');
@@ -534,7 +567,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
     try{localStorage.removeItem(KEY)}catch(e){}
     DATA=JSON.parse(JSON.stringify(window.SITE));
     norm();
-    drawList();drawSvc();drawAbout();drawPl();drawHm();
+    drawList();drawSvc();drawAbout();drawPl();drawHm();drawSnow();
     $('#soon').value=DATA.soon||'';
     $('#cls').value=(DATA.clients||[]).join('\n');
     toast('Правки сброшены');
@@ -544,7 +577,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
     window.open('index.html?preview=1#/portfolio','_blank');
   });
 
-  drawList();drawSvc();drawAbout();drawPl();drawHm();save(true);
+  drawList();drawSvc();drawAbout();drawPl();drawHm();drawSnow();save(true);
 })();
 </script>
 </body>
