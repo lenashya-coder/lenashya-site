@@ -189,6 +189,76 @@ em{font-style:normal}
 .hero-swipe{display:none}
 @media (prefers-reduced-motion:reduce){.hero-swipe{animation:none}}
 
+/* ===== Люсьен на первом экране ===== */
+.hero-ph .lx-glow{
+  position:absolute;right:-6%;bottom:-14%;
+  width:74%;aspect-ratio:1;border-radius:50%;z-index:2;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,203,148,.50),rgba(255,203,148,.16) 52%,rgba(255,203,148,0) 74%);
+  mix-blend-mode:screen;filter:blur(6px);
+}
+.hero-ph .lx-arch{display:none}
+.hero-ph .lx{
+  position:absolute;inset:auto;right:1%;bottom:0;z-index:3;
+  height:88%;width:auto;max-width:none;
+  filter:drop-shadow(0 26px 40px rgba(35,12,18,.38)) drop-shadow(0 4px 10px rgba(35,12,18,.22));
+  transform-origin:50% 100%;
+  animation:lxFloat 5.5s ease-in-out infinite;
+  cursor:pointer;
+  -webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;
+  transition:filter .3s;
+}
+.hero-ph .lx:hover{filter:drop-shadow(0 30px 52px rgba(35,12,18,.45)) drop-shadow(0 0 26px rgba(255,203,146,.45))}
+@keyframes lxFloat{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-10px) rotate(.5deg)}}
+.lx.jump{animation:lxJump .72s cubic-bezier(.3,.9,.35,1)}
+@keyframes lxJump{
+  0%{transform:translateY(0) scale(1,1)}
+  18%{transform:translateY(2px) scale(1.04,.94)}
+  45%{transform:translateY(-46px) scale(.97,1.05)}
+  62%{transform:translateY(-52px) scale(1,1)}
+  82%{transform:translateY(2px) scale(1.05,.95)}
+  100%{transform:translateY(0) scale(1,1)}
+}
+.hero-ph .lx-bubble{
+  position:absolute;z-index:4;right:46%;top:12%;
+  max-width:min(260px,44%);
+  padding:13px 18px;border-radius:18px 18px 4px 18px;
+  background:rgba(255,252,248,.96);color:var(--ink);
+  font-size:14px;line-height:1.35;font-weight:500;text-align:left;
+  box-shadow:0 12px 34px rgba(30,10,16,.28);
+  opacity:0;transform:translateY(8px) scale(.96);transform-origin:100% 100%;
+  transition:opacity .3s,transform .3s;pointer-events:none;
+}
+.hero-ph .lx-bubble.on{opacity:1;transform:none}
+.hero-ph .lx-bubble::after{
+  content:'';position:absolute;right:-7px;bottom:10px;width:14px;height:14px;
+  background:inherit;transform:rotate(45deg);border-radius:0 0 3px 0;
+}
+.hero-ph .lx-hint{
+  position:absolute;z-index:4;right:4%;bottom:18px;
+  padding:9px 18px;border-radius:999px;
+  background:rgba(20,12,16,.42);border:1px solid rgba(255,255,255,.34);color:#fff;
+  font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:background .2s,opacity .3s;
+}
+.hero-ph .lx-hint:hover{background:rgba(20,12,16,.62)}
+@media (max-width:1180px){
+  .hero-ph .lx{right:0;height:86%}
+  .hero-ph .lx-bubble{top:9%;max-width:210px;font-size:13px}
+}
+@media (max-width:900px){
+  /* фото во весь экран, Люсьен — внизу справа, заголовок не перекрывает */
+  .hero-ph .lx{right:-5%;bottom:18%;height:32%}
+  .hero-ph .lx-glow{right:-18%;bottom:10%;width:78%}
+  .hero-ph .lx-bubble{right:auto;left:4%;top:auto;bottom:calc(34% + 26px);max-width:64%;font-size:12.5px;padding:10px 14px;border-radius:18px 18px 18px 4px}
+  .hero-ph .lx-bubble::after{right:auto;left:-6px;border-radius:0 0 0 3px}
+  .hero-ph .lx-hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-ph .lx{animation:none}
+  .lx.jump{animation:none}
+}
+
 /* ===== Новогодний блок с Люсьеном ===== */
 .ny{
   position:relative;
@@ -927,6 +997,11 @@ em{font-style:normal}
           <source id="hero-src-m" media="(max-width:900px)" srcset="assets/img/hero-mob.jpg">
           <img id="hero-img" src="assets/img/hero.jpg" alt="Лена Мыльникова за рабочим столом, на диване спит заяц Люсьен" fetchpriority="high">
         </picture>
+        <span class="lx-glow" aria-hidden="true"></span>
+        <span class="lx-arch" aria-hidden="true"></span>
+        <img class="lx" src="assets/img/lucien.webp" alt="Люсьен — плюшевый заяц в синем вязаном свитере" fetchpriority="high">
+        <span class="lx-bubble" id="lx-bubble" aria-live="polite">Привет, я Люсьен</span>
+        <button class="lx-hint" id="lx-hint" type="button">Погладить</button>
         <div class="hero-swipe" id="hero-swipe" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l6-6 6 6M6 19l6-6 6 6"/></svg></div>
       </div>
     </div>
@@ -1757,6 +1832,48 @@ em{font-style:normal}
       if(!document.hidden&&!rd)requestAnimationFrame(dr);
     });
     dr();
+  })();
+
+  /* --- Люсьен: прыгает и говорит --- */
+  (function(){
+    var lx=document.querySelector('.hero-ph .lx'), bb=document.getElementById('lx-bubble');
+    if(!lx||!bb)return;
+    var lines=[
+      'Привет, я Люсьен 🐰',
+      'Мандарин будешь?',
+      'Свитер связан с любовью',
+      'Тут делают бренды',
+      'Погладь ещё раз',
+      'Смотрите портфолио, там красиво',
+      'Можно я тут посижу?',
+      'Работаю над уютом'
+    ],i=0,t1=null,t2=null;
+    function say(txt){
+      bb.textContent=txt;bb.classList.add('on');
+      clearTimeout(t1);clearTimeout(t2);
+      t1=setTimeout(function(){bb.classList.remove('on')},3200);
+    }
+    function poke(){
+      lx.classList.remove('jump');
+      void lx.offsetWidth;
+      lx.classList.add('jump');
+      say(lines[i++%lines.length]);
+      clearTimeout(t2);
+      t2=setTimeout(function(){lx.classList.remove('jump')},800);
+    }
+    lx.addEventListener('click',poke);
+    lx.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();poke()}});
+    lx.setAttribute('tabindex','0');
+    lx.setAttribute('role','button');
+    lx.setAttribute('aria-label','Люсьен — нажмите, чтобы погладить');
+    var hint=document.getElementById('lx-hint');
+    if(hint)hint.addEventListener('click',poke);
+    /* первое появление — через пару секунд после загрузки, один раз за визит */
+    try{
+      if(!sessionStorage.getItem('lx_hi')){
+        setTimeout(function(){say('Привет! Я Люсьен 🐰');sessionStorage.setItem('lx_hi','1')},2200);
+      }
+    }catch(e){}
   })();
 
   /* --- старт --- */
