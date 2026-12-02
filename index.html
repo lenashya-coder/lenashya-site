@@ -524,14 +524,31 @@ em{font-style:normal}
   overflow:hidden;
 }
 .ftr-giant{
-  display:block;
+  position:relative;display:block;
   width:min(100%,1440px);
   margin:0 auto clamp(20px,3vw,45px);
   aspect-ratio:903/137;
   overflow:hidden;
   user-select:none;
 }
-.ftr-giant img{width:100%;height:auto;display:block;transform:translateY(-34%)}
+.ftr-giant span{display:block;position:absolute;inset:0}
+.ftr-giant img{width:100%;height:100%;display:block;object-fit:contain}
+/* расфокус слева направо: «len» тает в дымке, «ya» остаётся резкой */
+.ftr-soft{
+  filter:blur(clamp(11px,1.15vw,20px));
+  animation:ftrBreath 12s ease-in-out infinite;
+  -webkit-mask-image:linear-gradient(96deg,#000 0%,#000 34%,rgba(0,0,0,.92) 48%,rgba(0,0,0,.5) 64%,rgba(0,0,0,.12) 78%,transparent 90%);
+  mask-image:linear-gradient(96deg,#000 0%,#000 34%,rgba(0,0,0,.92) 48%,rgba(0,0,0,.5) 64%,rgba(0,0,0,.12) 78%,transparent 90%);
+}
+.ftr-crisp{
+  -webkit-mask-image:linear-gradient(96deg,transparent 0%,rgba(0,0,0,.1) 30%,rgba(0,0,0,.38) 46%,rgba(0,0,0,.72) 60%,#000 76%,#000 100%);
+  mask-image:linear-gradient(96deg,transparent 0%,rgba(0,0,0,.1) 30%,rgba(0,0,0,.38) 46%,rgba(0,0,0,.72) 60%,#000 76%,#000 100%);
+}
+@keyframes ftrBreath{
+  0%,100%{filter:blur(clamp(11px,1.15vw,20px))}
+  50%{filter:blur(clamp(14px,1.5vw,26px))}
+}
+@media (prefers-reduced-motion:reduce){.ftr-soft{animation:none}}
 .ftr-cols{
   position:relative;
   display:grid;
@@ -999,6 +1016,20 @@ em{font-style:normal}
   .social{margin-top:44px;padding:40px 24px}
   .cta-btns .btn{width:100%}
   .ftr{margin-top:64px}
+  /* на узком экране логотип мелкий: фейд мягче, иначе «lena» пропадает целиком */
+  .ftr-soft{
+    filter:blur(clamp(4px,1.6vw,7px));
+    -webkit-mask-image:linear-gradient(96deg,#000 0%,#000 44%,rgba(0,0,0,.88) 56%,rgba(0,0,0,.45) 70%,rgba(0,0,0,.1) 84%,transparent 94%);
+    mask-image:linear-gradient(96deg,#000 0%,#000 44%,rgba(0,0,0,.88) 56%,rgba(0,0,0,.45) 70%,rgba(0,0,0,.1) 84%,transparent 94%);
+  }
+  .ftr-crisp{
+    -webkit-mask-image:linear-gradient(96deg,transparent 0%,rgba(0,0,0,.14) 40%,rgba(0,0,0,.5) 56%,rgba(0,0,0,.85) 70%,#000 84%,#000 100%);
+    mask-image:linear-gradient(96deg,transparent 0%,rgba(0,0,0,.14) 40%,rgba(0,0,0,.5) 56%,rgba(0,0,0,.85) 70%,#000 84%,#000 100%);
+  }
+  @keyframes ftrBreath{
+    0%,100%{filter:blur(clamp(4px,1.6vw,7px))}
+    50%{filter:blur(clamp(6px,2.1vw,9px))}
+  }
   .ftr-cols{grid-template-columns:1fr;gap:32px;padding-bottom:48px}
   .mq{gap:16px;padding:12px 12px 12px 20px}
   .ab-badge{left:10px;bottom:20px;padding:12px 18px}
@@ -1330,7 +1361,10 @@ em{font-style:normal}
 </main>
 
 <footer class="ftr">
-  <div class="ftr-giant"><img src="assets/img/logo-white.svg" alt="" aria-hidden="true"></div>
+  <div class="ftr-giant" aria-hidden="true">
+    <span class="ftr-soft"><img src="assets/img/logo-white-foot.svg" alt=""></span>
+    <span class="ftr-crisp"><img src="assets/img/logo-white-foot.svg" alt=""></span>
+  </div>
   <div class="wrap">
     <div class="ftr-cols">
       <div class="ftr-legal">
