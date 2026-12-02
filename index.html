@@ -189,74 +189,142 @@ em{font-style:normal}
 .hero-swipe{display:none}
 @media (prefers-reduced-motion:reduce){.hero-swipe{animation:none}}
 
-/* ===== Люсьен на первом экране ===== */
-.hero-ph .lx-glow{
-  position:absolute;right:-6%;bottom:-14%;
-  width:74%;aspect-ratio:1;border-radius:50%;z-index:2;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(255,203,148,.50),rgba(255,203,148,.16) 52%,rgba(255,203,148,0) 74%);
-  mix-blend-mode:screen;filter:blur(6px);
+/* ===== Первый экран: Люсьен на сцене (вариант 1) ===== */
+.hx{
+  position:relative;margin-top:16px;border-radius:var(--r-lg);overflow:hidden;
+  min-height:min(880px,calc(100vh - 130px));
+  display:flex;flex-direction:column;justify-content:flex-end;
+  background:
+    radial-gradient(120% 92% at 50% 16%,#aa2137 0%,#8c1a2c 42%,#5f0d1b 82%,#4d0a16 100%);
+  isolation:isolate;
 }
-.hero-ph .lx-arch{display:none}
-.hero-ph .lx{
-  position:absolute;inset:auto;right:1%;bottom:0;z-index:3;
-  height:88%;width:auto;max-width:none;
-  filter:drop-shadow(0 26px 40px rgba(35,12,18,.38)) drop-shadow(0 4px 10px rgba(35,12,18,.22));
-  transform-origin:50% 100%;
-  animation:lxFloat 5.5s ease-in-out infinite;
-  cursor:pointer;
-  -webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;
+/* фото-текстура, очень глухо — только чтобы фон не был плоским */
+.hx-tex{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.20}
+.hx-tex picture,.hx-tex img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 40%}
+.hx-tex::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(90% 70% at 50% 40%,rgba(95,13,27,.28),rgba(95,13,27,.88) 78%),
+             linear-gradient(180deg,rgba(95,13,27,.72),rgba(95,13,27,.44) 40%,rgba(61,7,17,.94))}
+/* тёплое свечение за Люсьеном */
+.hx-glow{position:absolute;left:50%;bottom:-26%;transform:translateX(-50%);
+  width:min(920px,118%);aspect-ratio:1;border-radius:50%;z-index:1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,201,148,.40),rgba(255,201,148,.12) 52%,rgba(255,201,148,0) 74%);
+  filter:blur(14px)}
+/* рукописное слово фоном */
+.hx-word{
+  position:absolute;left:50%;top:9%;transform:translateX(-50%);z-index:1;pointer-events:none;
+  font-family:var(--script);font-size:clamp(70px,9vw,170px);line-height:1;
+  color:rgba(255,244,232,.13);white-space:nowrap;
+}
+/* искры */
+.hx-spark{position:absolute;z-index:2;color:rgba(255,236,214,.75);pointer-events:none;
+  animation:hxTw 4.5s ease-in-out infinite}
+.hx-s1{left:16%;top:22%;font-size:19px}
+.hx-s2{right:15%;top:30%;font-size:13px;animation-delay:1.4s}
+.hx-s3{left:23%;bottom:26%;font-size:11px;animation-delay:2.6s}
+.hx-s4{right:24%;bottom:32%;font-size:16px;animation-delay:.8s}
+@keyframes hxTw{0%,100%{opacity:.25;transform:translateY(0) scale(.9)}50%{opacity:.9;transform:translateY(-7px) scale(1.1)}}
+
+/* центральный блок */
+.hx-body{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:flex-end;padding:0 24px;min-height:0}
+.hx-kicker{
+  position:absolute;top:34px;left:0;right:0;text-align:center;
+  font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,240,228,.62);
+}
+.hx-lx{
+  height:min(660px,66vh);width:auto;max-width:none;display:block;
+  filter:drop-shadow(0 34px 50px rgba(28,4,9,.55)) drop-shadow(0 0 44px rgba(255,190,130,.20));
+  animation:hxFloat 6s ease-in-out infinite;transform-origin:50% 100%;
+  cursor:pointer;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;
   transition:filter .3s;
 }
-.hero-ph .lx:hover{filter:drop-shadow(0 30px 52px rgba(35,12,18,.45)) drop-shadow(0 0 26px rgba(255,203,146,.45))}
-@keyframes lxFloat{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-10px) rotate(.5deg)}}
-.lx.jump{animation:lxJump .72s cubic-bezier(.3,.9,.35,1)}
-@keyframes lxJump{
+.hx-lx:hover{filter:drop-shadow(0 36px 56px rgba(28,4,9,.6)) drop-shadow(0 0 54px rgba(255,203,146,.42))}
+@keyframes hxFloat{0%,100%{transform:translateY(0) rotate(-.35deg)}50%{transform:translateY(-10px) rotate(.4deg)}}
+.hx-lx.jump{animation:hxJump .72s cubic-bezier(.3,.9,.35,1)}
+@keyframes hxJump{
   0%{transform:translateY(0) scale(1,1)}
-  18%{transform:translateY(2px) scale(1.04,.94)}
-  45%{transform:translateY(-46px) scale(.97,1.05)}
-  62%{transform:translateY(-52px) scale(1,1)}
-  82%{transform:translateY(2px) scale(1.05,.95)}
+  16%{transform:translateY(3px) scale(1.05,.93)}
+  44%{transform:translateY(-52px) scale(.96,1.06)}
+  62%{transform:translateY(-58px) scale(1,1)}
+  82%{transform:translateY(3px) scale(1.06,.94)}
   100%{transform:translateY(0) scale(1,1)}
 }
-.hero-ph .lx-bubble{
-  position:absolute;z-index:4;right:46%;top:12%;
-  max-width:min(260px,44%);
-  padding:13px 18px;border-radius:18px 18px 4px 18px;
-  background:rgba(255,252,248,.96);color:var(--ink);
-  font-size:14px;line-height:1.35;font-weight:500;text-align:left;
-  box-shadow:0 12px 34px rgba(30,10,16,.28);
-  opacity:0;transform:translateY(8px) scale(.96);transform-origin:100% 100%;
-  transition:opacity .3s,transform .3s;pointer-events:none;
+.hx-bubble{
+  position:absolute;z-index:5;left:calc(50% + 96px);bottom:calc(min(660px,66vh) - 40px);transform:translate(0,8px) scale(.96);
+  max-width:min(330px,78%);padding:13px 19px;border-radius:18px 18px 18px 4px;
+  background:rgba(255,252,248,.97);color:var(--ink);font-size:14px;line-height:1.35;font-weight:500;
+  box-shadow:0 16px 40px rgba(30,10,16,.32);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;
 }
-.hero-ph .lx-bubble.on{opacity:1;transform:none}
-.hero-ph .lx-bubble::after{
-  content:'';position:absolute;right:-7px;bottom:10px;width:14px;height:14px;
-  background:inherit;transform:rotate(45deg);border-radius:0 0 3px 0;
+.hx-bubble.on{opacity:1;transform:translate(0,0) scale(1)}
+.hx-bubble::after{content:'';position:absolute;left:-6px;bottom:16px;width:13px;height:13px;
+  background:inherit;transform:rotate(45deg);border-radius:0 0 3px 0}
+
+/* кнопки */
+.hx-btns{position:relative;z-index:4;display:flex;gap:12px;justify-content:center;
+  padding:26px 24px 32px;flex-wrap:wrap}
+.hx-btns .btn{padding:17px 34px;font-size:11.5px;letter-spacing:.12em}
+.hx-b1{background:#fff2e2;color:var(--red-deep-2)}
+.hx-b1:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.hx-b2{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.hx-b2:hover{background:rgba(255,255,255,.12)}
+.hx-scroll{display:none}
+
+/* плашки «О себе» под первым экраном */
+.hxi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.hxi-card{
+  background:#fff;border:1px solid #efe6db;border-radius:22px;padding:24px 26px;
+  display:flex;flex-direction:column;gap:6px;
+  transition:transform .25s,box-shadow .25s;
 }
-.hero-ph .lx-hint{
-  position:absolute;z-index:4;right:4%;bottom:18px;
-  padding:9px 18px;border-radius:999px;
-  background:rgba(20,12,16,.42);border:1px solid rgba(255,255,255,.34);color:#fff;
-  font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  transition:background .2s,opacity .3s;
-}
-.hero-ph .lx-hint:hover{background:rgba(20,12,16,.62)}
+.hxi-card:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(60,30,20,.10)}
+.hxi-k{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#a8968c;font-weight:600}
+.hxi-name{font-family:var(--script);font-size:34px;line-height:1;color:var(--red);font-weight:400}
+.hxi-big{font-size:44px;font-weight:300;line-height:1;color:var(--red)}
+.hxi-mid{font-size:16px;font-weight:500;line-height:1.3;color:var(--ink)}
+.hxi-sub{font-size:12.5px;color:var(--ink-soft);line-height:1.4}
+
 @media (max-width:1180px){
-  .hero-ph .lx{right:0;height:86%}
-  .hero-ph .lx-bubble{top:9%;max-width:210px;font-size:13px}
+  .hx-lx{height:min(560px,60vh)}
+  .hx-bubble{bottom:calc(min(560px,60vh) - 30px);left:calc(50% + 70px)}
+  .hxi{grid-template-columns:1fr 1fr}
 }
+/* ===== мобильный: иммерсивно, во весь экран ===== */
 @media (max-width:900px){
-  /* фото во весь экран, Люсьен — внизу справа, заголовок не перекрывает */
-  .hero-ph .lx{right:-5%;bottom:18%;height:32%}
-  .hero-ph .lx-glow{right:-18%;bottom:10%;width:78%}
-  .hero-ph .lx-bubble{right:auto;left:4%;top:auto;bottom:calc(34% + 26px);max-width:64%;font-size:12.5px;padding:10px 14px;border-radius:18px 18px 18px 4px}
-  .hero-ph .lx-bubble::after{right:auto;left:-6px;border-radius:0 0 0 3px}
-  .hero-ph .lx-hint{display:none}
+  .hx{
+    margin:0 -16px;border-radius:0;
+    min-height:calc(100svh - 8px);min-height:calc(100lvh - 8px);
+    justify-content:flex-end;
+  }
+  .hx-kicker{top:calc(74px + env(safe-area-inset-top,0px));font-size:9.5px;letter-spacing:.16em;padding:0 20px}
+  .hx-word{top:calc(44% - 26px);font-size:clamp(58px,19vw,110px);opacity:.9}
+  .hx-lx{height:min(56vh,430px)}
+  .hx-glow{bottom:-14%;width:150%}
+  .hx-bubble{left:50%;bottom:calc(min(56vh,430px) + 4px);transform:translate(-50%,8px) scale(.96);
+    max-width:78%;font-size:13px;padding:11px 15px;border-radius:18px 18px 18px 4px}
+  .hx-bubble.on{transform:translate(-50%,0) scale(1)}
+  .hx-bubble::after{left:24px;bottom:-6px;right:auto}
+  .hx-btns{padding:18px 18px calc(24px + env(safe-area-inset-bottom,0px));
+    display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hx-btns .btn{padding:15px 8px;font-size:10px;letter-spacing:.07em;white-space:nowrap}
+  .hx-s1{left:9%;top:20%}.hx-s2{right:8%;top:26%}.hx-s3{left:13%;bottom:34%}.hx-s4{right:12%;bottom:38%}
+  .hxi{margin:14px 0 0;grid-template-columns:1fr 1fr;gap:10px}
+  .hxi-card{padding:18px 18px;border-radius:18px}
+  .hxi-name{font-size:26px}.hxi-big{font-size:32px}
+  .hxi-mid{font-size:13px}.hxi-sub{font-size:11px}
+}
+@media (max-width:400px){
+  .hx-btns{grid-template-columns:1fr}
+  .hx-lx{height:min(52vh,380px)}
+  .hx-bubble{bottom:calc(min(52vh,380px) + 4px)}
+  .hxi{gap:8px}
+  .hxi-card{padding:15px 14px;border-radius:16px}
+  .hxi-name{font-size:21px}
+  .hxi-big{font-size:27px}
+  .hxi-mid{font-size:11.5px}
+  .hxi-sub{font-size:10px}
 }
 @media (prefers-reduced-motion:reduce){
-  .hero-ph .lx{animation:none}
-  .lx.jump{animation:none}
+  .hx-lx{animation:none}.hx-lx.jump{animation:none}.hx-spark{animation:none}
 }
 
 /* ===== Новогодний блок с Люсьеном ===== */
@@ -979,30 +1047,56 @@ em{font-style:normal}
 
   <!-- Первый экран -->
   <section class="wrap">
-    <div class="hero rv">
-      <div class="hero-txt">
-        <div class="hero-logo"><img src="assets/img/logo-white.svg" alt="lenashya"></div>
-        <div class="hero-brand">
-          <img class="hero-biglogo" src="assets/img/logo-white.svg" alt="lenashya">
-          <h1 class="hero-h1">Графический дизайнер<span class="h1-more"><br>бренд-дизайнер<br><em class="scr">lenashya</em></span></h1>
-        </div>
-        <span class="hero-pill">специализация: Beauty Industry / Индустрия красоты</span>
-        <div class="hero-btns">
-          <a class="btn btn-blue" id="hb1" href="#/portfolio">Смотреть портфолио</a>
-          <a class="btn btn-red" id="hb2" href="#cta" data-scroll="#cta">Обсудить проект</a>
-        </div>
-      </div>
-      <div class="hero-ph">
+    <div class="hx rv">
+      <div class="hx-tex" aria-hidden="true">
         <picture>
           <source id="hero-src-m" media="(max-width:900px)" srcset="assets/img/hero-mob.jpg">
           <img id="hero-img" src="assets/img/hero.jpg" alt="Лена Мыльникова за рабочим столом, на диване спит заяц Люсьен" fetchpriority="high">
         </picture>
-        <span class="lx-glow" aria-hidden="true"></span>
-        <span class="lx-arch" aria-hidden="true"></span>
-        <img class="lx" src="assets/img/lucien.webp" alt="Люсьен — плюшевый заяц в синем вязаном свитере" fetchpriority="high">
-        <span class="lx-bubble" id="lx-bubble" aria-live="polite">Привет, я Люсьен</span>
-        <button class="lx-hint" id="lx-hint" type="button">Погладить</button>
-        <div class="hero-swipe" id="hero-swipe" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12l6-6 6 6M6 19l6-6 6 6"/></svg></div>
+      </div>
+      <span class="hx-glow" aria-hidden="true"></span>
+      <span class="hx-word" aria-hidden="true">lenashya</span>
+      <span class="hx-spark hx-s1" aria-hidden="true">✦</span>
+      <span class="hx-spark hx-s2" aria-hidden="true">✦</span>
+      <span class="hx-spark hx-s3" aria-hidden="true">✦</span>
+      <span class="hx-spark hx-s4" aria-hidden="true">✦</span>
+
+      <div class="hx-body">
+        <p class="hx-kicker">Лена Мыльникова · бренд-дизайнер</p>
+        <img class="hx-lx" src="assets/img/lucien.webp" alt="Люсьен — плюшевый заяц в синем вязаном свитере" fetchpriority="high">
+        <span class="hx-bubble" id="lx-bubble" aria-live="polite">Привет, я Люсьен</span>
+      </div>
+
+      <div class="hx-btns">
+        <a class="btn hx-b1" id="hb1" href="#/portfolio">Портфолио</a>
+        <a class="btn hx-b2" id="hb2" href="#cta" data-scroll="#cta">Обсудить проект</a>
+      </div>
+      <div class="hx-scroll" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <!-- О себе: коротко, плашками -->
+  <section class="wrap">
+    <div class="hxi rv">
+      <div class="hxi-card">
+        <span class="hxi-k">Автор</span>
+        <b class="hxi-name">Лена Мыльникова</b>
+        <span class="hxi-sub">графический и бренд-дизайнер</span>
+      </div>
+      <div class="hxi-card">
+        <span class="hxi-k">Опыт</span>
+        <b class="hxi-big">4+</b>
+        <span class="hxi-sub">года в дизайне · 30+ проектов</span>
+      </div>
+      <div class="hxi-card">
+        <span class="hxi-k">Специализация</span>
+        <b class="hxi-mid">Beauty Industry</b>
+        <span class="hxi-sub">косметика, уход, парфюмерия</span>
+      </div>
+      <div class="hxi-card">
+        <span class="hxi-k">Что делаю</span>
+        <b class="hxi-mid">Упаковка · стиль · полиграфия</b>
+        <span class="hxi-sub">от идеи до файлов в печать</span>
       </div>
     </div>
   </section>
@@ -1836,7 +1930,7 @@ em{font-style:normal}
 
   /* --- Люсьен: прыгает и говорит --- */
   (function(){
-    var lx=document.querySelector('.hero-ph .lx'), bb=document.getElementById('lx-bubble');
+    var lx=document.querySelector('.hx-lx'), bb=document.getElementById('lx-bubble');
     if(!lx||!bb)return;
     var lines=[
       'Привет, я Люсьен 🐰',
@@ -1850,7 +1944,7 @@ em{font-style:normal}
     ],i=0,t1=null,t2=null;
     function say(txt){
       bb.textContent=txt;bb.classList.add('on');
-      clearTimeout(t1);clearTimeout(t2);
+      clearTimeout(t1);
       t1=setTimeout(function(){bb.classList.remove('on')},3200);
     }
     function poke(){
@@ -1866,12 +1960,9 @@ em{font-style:normal}
     lx.setAttribute('tabindex','0');
     lx.setAttribute('role','button');
     lx.setAttribute('aria-label','Люсьен — нажмите, чтобы погладить');
-    var hint=document.getElementById('lx-hint');
-    if(hint)hint.addEventListener('click',poke);
-    /* первое появление — через пару секунд после загрузки, один раз за визит */
     try{
       if(!sessionStorage.getItem('lx_hi')){
-        setTimeout(function(){say('Привет! Я Люсьен 🐰');sessionStorage.setItem('lx_hi','1')},2200);
+        setTimeout(function(){say('Привет! Я Люсьен 🐰');sessionStorage.setItem('lx_hi','1')},2400);
       }
     }catch(e){}
   })();
