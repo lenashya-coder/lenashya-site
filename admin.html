@@ -86,6 +86,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   .sv-r,.sv-lab{grid-template-columns:1fr;gap:6px}
   .bar-in{flex-wrap:wrap}
 }
+.price-block-feature{display:flex;align-items:center;gap:8px}.price-block-feature input{width:auto}.price-tag-edit{grid-column:1/-1;max-width:390px}#slist textarea{min-height:54px}
 </style>
 </head>
 <body>
@@ -128,9 +129,13 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
 
   <!-- УСЛУГИ -->
   <div class="pane" id="pane-svc" style="display:none">
+    <p class="hint" id="price-migration" hidden>В редактор загружен новый прайс. Предыдущий черновик прайса сохранён отдельно в этом браузере; остальные черновые данные не изменены.</p>
     <div id="slist"></div>
     <button class="addb" id="adds">+ Добавить блок услуг</button>
-    <label>Строка под прайсом («скоро появятся»)</label>
+    <button type="button" class="btn btn-lt" id="price-preview">Предпросмотр прайса</button>
+    <label for="price-closing">Заключительная строка прайса</label>
+    <textarea id="price-closing"></textarea>
+    <label>Дополнительная строка (необязательно)</label>
     <input id="soon">
   </div>
 
@@ -308,7 +313,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
 <input type="file" id="fu" accept="image/*" style="display:none">
 <input type="file" id="fum" accept="image/*" multiple style="display:none">
 
-<script src="assets/data.js"></script>
+<script src="assets/data.js?v=price2"></script>
 <script src="assets/home.js?v=ice1"></script>
 <script>
 (function(){
@@ -318,6 +323,14 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   var DATA;
   try{DATA=JSON.parse(localStorage.getItem(KEY))||null}catch(e){DATA=null}
   if(!DATA||!DATA.projects)DATA=JSON.parse(JSON.stringify(window.SITE));
+  // Первое открытие новой версии: заменяем только прайс, не прочие локальные правки.
+  if(window.SITE.priceRevision&&(!DATA.priceRevision||DATA.priceRevision<window.SITE.priceRevision)){
+    try{
+      localStorage.setItem('lnh_price_backup_v1',JSON.stringify({services:DATA.services,soon:DATA.soon}));
+      ['services','soon','priceClosing','priceRevision'].forEach(function(k){DATA[k]=JSON.parse(JSON.stringify(window.SITE[k]))});
+      $('#price-migration').hidden=false;
+    }catch(e){$('#price-migration').textContent='Не удалось сохранить резервную копию старого прайса в браузере. Черновик не заменён.';$('#price-migration').hidden=false}
+  }
   function norm(){
     DATA.services=DATA.services||[];DATA.clients=DATA.clients||[];DATA.about=DATA.about||{};DATA.policy=DATA.policy||'';
     if(!DATA.steps||!DATA.steps.length)DATA.steps=[
@@ -502,13 +515,15 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
 
   /* ================= УСЛУГИ ================= */
   function drawSvc(){
+    $('#price-closing').value=DATA.priceClosing||'';
     $('#slist').innerHTML=DATA.services.map(function(b,bi){
       var rows=b.rows.map(function(r,ri){
         return '<div class="sv-r">'
           +'<input data-b="'+bi+'" data-r="'+ri+'" data-f="name" value="'+esc(r.name)+'" placeholder="Услуга">'
-          +'<input data-b="'+bi+'" data-r="'+ri+'" data-f="note" value="'+esc(r.note||'')+'" placeholder="Примечание (необязательно)">'
+          +'<textarea rows="2" data-b="'+bi+'" data-r="'+ri+'" data-f="note" placeholder="Состав и примечание">'+esc(r.note||'')+'</textarea>'
           +'<input data-b="'+bi+'" data-r="'+ri+'" data-f="price" value="'+esc(r.price)+'" placeholder="Цена">'
           +'<button class="icb" data-b="'+bi+'" data-r="'+ri+'" title="Удалить строку">×</button>'
+          +'<input class="price-tag-edit" data-b="'+bi+'" data-r="'+ri+'" data-f="tag" value="'+esc(r.tag||'')+'" placeholder="Акцент: например, Моя любимая услуга">'
           +'</div>';
       }).join('');
       return '<div class="sv-b">'
@@ -516,11 +531,13 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
         +'<span class="sp" style="flex:1"></span>'
         +'<button class="btn btn-lt btn-sm" data-addr="'+bi+'">+ Строка</button>'
         +'<button class="icb" data-rmb="'+bi+'" title="Удалить блок">×</button></div>'
+        +'<label class="price-block-feature"><input type="checkbox" data-price-feature="'+bi+'"'+(b.feature?' checked':'')+'> Выделить блок как основной</label>'
         +'<div class="sv-lab"><span>Услуга</span><span>Примечание</span><span>Цена</span><span></span></div>'
         +rows
         +'</div>';
     }).join('');
-    $$('#slist input[data-f]').forEach(function(inp){
+    $$('#slist [data-price-feature]').forEach(function(inp){inp.onchange=function(){DATA.services[+inp.getAttribute('data-price-feature')].feature=inp.checked;save(true)}});
+    $$('#slist [data-f]').forEach(function(inp){
       inp.addEventListener('input',function(){
         DATA.services[+inp.getAttribute('data-b')].rows[+inp.getAttribute('data-r')][inp.getAttribute('data-f')]=inp.value;save(true);
       });
@@ -540,6 +557,8 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   }
   $('#adds').addEventListener('click',function(){DATA.services.push({title:'Новый блок',rows:[{name:'',note:'',price:''}]});save(true);drawSvc()});
   $('#soon').value=DATA.soon||'';
+  $('#price-preview').addEventListener('click',function(){save(true);window.open('index.html?preview=1#/coop','_blank','noopener')});
+  $('#price-closing').addEventListener('input',function(){DATA.priceClosing=this.value;save(true)});
   $('#soon').addEventListener('input',function(){DATA.soon=this.value;save(true)});
 
   /* ================= КЛИЕНТЫ ================= */
@@ -712,7 +731,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
         var m=t.match(/window\.SITE\s*=\s*(\{[\s\S]*\})\s*;?\s*$/);
         var obj=m?JSON.parse(m[1]):JSON.parse(t);
         if(!obj.projects)throw 0;
-        DATA=obj;norm();save();
+        DATA=obj;DATA.priceRevision=window.SITE.priceRevision;norm();save();
         drawList();drawSvc();drawAbout();drawPl();drawHm();drawSnow();drawLinksAdmin();
         $('#soon').value=DATA.soon||'';
         $('#cls').value=(DATA.clients||[]).join('\n');

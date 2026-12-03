@@ -862,6 +862,7 @@ em{font-style:normal}
 <link rel="stylesheet" href="assets/home-ice-v5.css">
 <link rel="stylesheet" href="assets/new-year.css">
 <link rel="stylesheet" href="assets/new-year-seamless.css">
+<link rel="stylesheet" href="assets/price.css?v=2">
 </head>
 <body data-page="home">
 <div id="preloader" aria-hidden="true">
@@ -1075,7 +1076,8 @@ em{font-style:normal}
     </div>
     <h2 class="h-sub">Услуги <em class="scr">и цены</em></h2>
     <p class="sv-lead">Стоимость зависит от объёма и сложности задачи. Ниже ориентиры по каждому направлению, а точный расчёт я пришлю после короткого разговора.</p>
-    <div class="sv-grid" id="sv-grid"></div>
+    <div class="sv-grid price-grid" id="sv-grid"></div>
+    <p class="price-closing" id="price-closing" hidden></p>
     <p class="sv-soon" id="sv-soon"></p>
     <div class="nosvc rv">
       <div>
@@ -1181,7 +1183,7 @@ em{font-style:normal}
   </div>
 </div>
 
-<script src="assets/data.js"></script>
+<script src="assets/data.js?v=price2"></script>
 <script src="assets/home.js?v=ice1"></script>
 <script>
   document.documentElement.classList.add('js');
@@ -1484,13 +1486,23 @@ em{font-style:normal}
 
   /* ================= УСЛУГИ ================= */
   function drawServices(){
-    $('#sv-grid').innerHTML=DATA.services.map(function(b,bi){
+    var catalog=DATA.priceRevision===window.SITE.priceRevision?DATA:window.SITE;
+    $('#sv-grid').innerHTML=(catalog.services||[]).map(function(b,bi){
       var rows=b.rows.map(function(r){
-        return '<li><span class="sv-nm">'+esc(r.name)+(r.note?'<small>'+esc(r.note)+'</small>':'')+'</span><i class="sv-ld"></i><b class="sv-pr">'+esc(r.price)+'</b></li>';
+        var note=r.note?'<p class="price-note">'+esc(r.note)+'</p>':'';
+        var long=(r.note||'').length>160;
+        return '<li class="price-item'+(r.tag?' price-item--spot':'')+'">'
+          +(r.tag?'<span class="price-tag">'+esc(r.tag)+'</span>':'')
+          +'<div class="price-head"><span class="price-item-name">'+esc(r.name)+'</span>'
+          +(r.price?'<b class="price-amount">'+esc(r.price)+'</b>':'')+'</div>'
+          +(note&&long?'<details><summary>Что входит</summary>'+note+'</details>':note)+'</li>';
       }).join('');
-      return '<div class="sv-card rv"><span class="sv-num">0'+(bi+1)+'</span><h3>'+esc(b.title)+'</h3><ul>'+rows+'</ul></div>';
+      return '<section class="price-group'+(b.feature?' price-group--lead':'')+'">'
+        +'<span class="price-kicker">'+String(bi+1).padStart(2,'0')+(b.feature?' / Основные услуги':'')+'</span>'
+        +'<h3>'+esc(b.title)+'</h3><ul class="price-list">'+rows+'</ul></section>';
     }).join('');
-    $('#sv-soon').textContent=DATA.soon||'';
+    var closing=$('#price-closing');closing.textContent=catalog.priceClosing||'';closing.hidden=!closing.textContent;
+    $('#sv-soon').textContent=catalog.soon||'';
   }
 
   /* --- бегущая строка «Мне доверяют» --- */
