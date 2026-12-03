@@ -862,7 +862,7 @@ em{font-style:normal}
 <link rel="stylesheet" href="assets/home-ice-v5.css">
 <link rel="stylesheet" href="assets/new-year.css">
 <link rel="stylesheet" href="assets/new-year-seamless.css">
-<link rel="stylesheet" href="assets/price.css?v=editorial1">
+<link rel="stylesheet" href="assets/price.css?v=editorial2">
 </head>
 <body data-page="home">
 <div id="preloader" aria-hidden="true">
@@ -1075,15 +1075,7 @@ em{font-style:normal}
       <div class="mqw"><div class="mqt" id="mqt"></div></div>
     </div>
     <section class="price-editorial" aria-labelledby="price-title">
-      <div class="price-cover">
-        <div class="price-cover-copy">
-          <span class="price-kicker">Lenashya / Дизайн для брендов</span>
-          <h2 id="price-title">Услуги <em>и цены</em></h2>
-          <p>От идеи и характера бренда до этикетки, которую хочется рассмотреть ближе.</p>
-          <button type="button" class="price-jump" id="price-jump">Перейти к прайсу <span aria-hidden="true">↓</span></button>
-        </div>
-        <figure class="price-cover-art"><img src="assets/img/price-cremuse.webp" alt="Флакон CREMUSE с этикеткой, разработанной Lenashya" loading="lazy"><figcaption>CREMUSE <span>Дизайн этикетки</span></figcaption></figure>
-      </div>
+      <h2 class="price-title" id="price-title">Услуги <em>и цены</em></h2>
       <nav id="price-nav" class="price-nav" aria-label="Разделы прайса"></nav>
       <div class="sv-grid price-grid" id="sv-grid" tabindex="-1"></div>
       <p class="price-closing" id="price-closing" hidden></p>
@@ -1193,7 +1185,7 @@ em{font-style:normal}
   </div>
 </div>
 
-<script src="assets/data.js?v=price2"></script>
+<script src="assets/data.js?v=editorial2"></script>
 <script src="assets/home.js?v=ice1"></script>
 <script>
   document.documentElement.classList.add('js');
@@ -1501,8 +1493,9 @@ em{font-style:normal}
       var rows=b.rows.map(function(r){
         var note=r.note?'<p class="price-note">'+esc(r.note)+'</p>':'';
         var long=(r.note||'').length>160;
-        return '<li class="price-item'+(r.tag?' price-item--spot':'')+'">'
-          +(r.tag?'<span class="price-tag">'+esc(r.tag)+'</span>':'')
+        var favorite=r.favorite===true;
+        return '<li class="price-item'+(favorite?' price-item--favorite':r.tag?' price-item--spot':'')+'">'
+          +(r.tag?'<span class="price-tag">'+(favorite?'<span class="price-heart" aria-hidden="true">♡</span> ':'')+esc(r.tag)+'</span>':'')
           +'<div class="price-head"><span class="price-item-name">'+esc(r.name)+'</span>'
           +(r.price?'<b class="price-amount">'+esc(r.price)+'</b>':'')+'</div>'
           +(note&&long?'<details><summary>Что входит</summary>'+note+'</details>':note)+'</li>';
@@ -1515,7 +1508,6 @@ em{font-style:normal}
     nav.innerHTML=(catalog.services||[]).map(function(b,i){return '<button type="button" data-price-target="price-group-'+i+'">'+esc(b.title)+'</button>'}).join('');
     function goTo(el){if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}}
     nav.onclick=function(e){var btn=e.target.closest('[data-price-target]');if(btn)goTo(document.getElementById(btn.dataset.priceTarget))};
-    $('#price-jump').onclick=function(){goTo($('#sv-grid'))};
     var closing=$('#price-closing');closing.textContent=catalog.priceClosing||'';closing.hidden=!closing.textContent;
     $('#sv-soon').textContent=catalog.soon||'';
   }
