@@ -148,6 +148,14 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       <div class="fact"><button class="btn btn-lt" id="hr-rst">Вернуть фото по умолчанию</button></div>
     </div>
     <div class="form">
+      <h3>Заставка с Люсьеном</h3>
+      <label for="lh-eb">Подпись над заголовком</label><input id="lh-eb">
+      <label for="lh-t">Заголовок</label><input id="lh-t">
+      <label for="lh-a">Рукописная строка</label><input id="lh-a">
+      <div id="lh-edit-dirs"></div>
+      <label for="lh-edit-lines">Реплики Люсьена — по одной на строку</label><textarea id="lh-edit-lines"></textarea>
+    </div>
+    <div class="form">
       <h3>Блок «Начнём проект?» на главной</h3>
       <label style="margin-top:16px">Надзаголовок</label>
       <input id="ctaeb" placeholder="Начнём проект?">
@@ -289,6 +297,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
 <input type="file" id="fum" accept="image/*" multiple style="display:none">
 
 <script src="assets/data.js"></script>
+<script src="assets/home.js"></script>
 <script>
 (function(){
   var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
@@ -539,8 +548,23 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
 
   /* ================= ГЛАВНАЯ И ЭТАПЫ ================= */
   function drawHm(){
-    $('#hr-d').src=DATA.hero.d||'assets/img/hero.jpg';
-    $('#hr-m').src=DATA.hero.m||'assets/img/hero-mob.jpg';
+    $('#hr-d').src=DATA.hero.d||'assets/img/lena-portrait.webp';
+    $('#hr-m').src=DATA.hero.m||DATA.hero.d||'assets/img/lena-portrait.webp';
+    var def=window.HOME_DEFAULTS, cfg=DATA.home||{};
+    [['lh-eb','eyebrow'],['lh-t','title'],['lh-a','accent']].forEach(function(pair){
+      var el=document.getElementById(pair[0]);el.value=cfg[pair[1]]||def[pair[1]];
+      el.oninput=function(){(DATA.home||(DATA.home={}))[pair[1]]=el.value;save(true)};
+    });
+    var dirs=$('#lh-edit-dirs');dirs.textContent='';
+    def.directions.forEach(function(row,i){['t','d'].forEach(function(key){
+      var label=document.createElement('label'),el=document.createElement(key==='t'?'input':'textarea');
+      el.id='lh-edit-'+i+'-'+key;label.htmlFor=el.id;label.textContent='Направление '+(i+1)+' — '+(key==='t'?'название':'описание');
+      el.value=((cfg.directions||[])[i]||{})[key]||row[key];
+      el.oninput=function(){var h=DATA.home||(DATA.home={});var d=h.directions||(h.directions=[]);(d[i]||(d[i]={}))[key]=el.value;save(true)};
+      dirs.append(label,el);
+    })});
+    var lines=$('#lh-edit-lines');lines.value=(cfg.lucien||def.lucien).join('\n');
+    lines.oninput=function(){(DATA.home||(DATA.home={})).lucien=lines.value.split('\n').map(function(v){return v.trim()}).filter(Boolean);save(true)};
     $('#hr-alt').value=DATA.hero.alt||'';
     $('#ctaeb').value=DATA.cta.eb||'';
     $('#ctat').value=DATA.cta.title||'';
