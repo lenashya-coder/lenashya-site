@@ -862,7 +862,7 @@ em{font-style:normal}
 <link rel="stylesheet" href="assets/home-ice-v5.css">
 <link rel="stylesheet" href="assets/new-year.css">
 <link rel="stylesheet" href="assets/new-year-seamless.css">
-<link rel="stylesheet" href="assets/price.css?v=2">
+<link rel="stylesheet" href="assets/price.css?v=editorial1">
 </head>
 <body data-page="home">
 <div id="preloader" aria-hidden="true">
@@ -1074,11 +1074,21 @@ em{font-style:normal}
       <span class="k">Мне доверяют</span>
       <div class="mqw"><div class="mqt" id="mqt"></div></div>
     </div>
-    <h2 class="h-sub">Услуги <em class="scr">и цены</em></h2>
-    <p class="sv-lead">Стоимость зависит от объёма и сложности задачи. Ниже ориентиры по каждому направлению, а точный расчёт я пришлю после короткого разговора.</p>
-    <div class="sv-grid price-grid" id="sv-grid"></div>
-    <p class="price-closing" id="price-closing" hidden></p>
-    <p class="sv-soon" id="sv-soon"></p>
+    <section class="price-editorial" aria-labelledby="price-title">
+      <div class="price-cover">
+        <div class="price-cover-copy">
+          <span class="price-kicker">Lenashya / Дизайн для брендов</span>
+          <h2 id="price-title">Услуги <em>и цены</em></h2>
+          <p>От идеи и характера бренда до этикетки, которую хочется рассмотреть ближе.</p>
+          <button type="button" class="price-jump" id="price-jump">Перейти к прайсу <span aria-hidden="true">↓</span></button>
+        </div>
+        <figure class="price-cover-art"><img src="assets/img/price-cremuse.webp" alt="Флакон CREMUSE с этикеткой, разработанной Lenashya" loading="lazy"><figcaption>CREMUSE <span>Дизайн этикетки</span></figcaption></figure>
+      </div>
+      <nav id="price-nav" class="price-nav" aria-label="Разделы прайса"></nav>
+      <div class="sv-grid price-grid" id="sv-grid" tabindex="-1"></div>
+      <p class="price-closing" id="price-closing" hidden></p>
+      <p class="sv-soon" id="sv-soon"></p>
+    </section>
     <div class="nosvc rv">
       <div>
         <h2>Нужной услуги <em class="scr">нет в прайсе?</em></h2>
@@ -1499,8 +1509,13 @@ em{font-style:normal}
       }).join('');
       return '<section class="price-group'+(b.feature?' price-group--lead':'')+'">'
         +'<span class="price-kicker">'+String(bi+1).padStart(2,'0')+(b.feature?' / Основные услуги':'')+'</span>'
-        +'<h3>'+esc(b.title)+'</h3><ul class="price-list">'+rows+'</ul></section>';
+        +'<h3 id="price-group-'+bi+'" tabindex="-1">'+esc(b.title)+'</h3><ul class="price-list">'+rows+'</ul></section>';
     }).join('');
+    var nav=$('#price-nav');
+    nav.innerHTML=(catalog.services||[]).map(function(b,i){return '<button type="button" data-price-target="price-group-'+i+'">'+esc(b.title)+'</button>'}).join('');
+    function goTo(el){if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}}
+    nav.onclick=function(e){var btn=e.target.closest('[data-price-target]');if(btn)goTo(document.getElementById(btn.dataset.priceTarget))};
+    $('#price-jump').onclick=function(){goTo($('#sv-grid'))};
     var closing=$('#price-closing');closing.textContent=catalog.priceClosing||'';closing.hidden=!closing.textContent;
     $('#sv-soon').textContent=catalog.soon||'';
   }
