@@ -858,7 +858,10 @@ em{font-style:normal}
   .nosvc{padding:40px 24px}
 }
 </style>
-<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/home.css?v=ice1">
+<link rel="stylesheet" href="assets/home-ice-v5.css">
+<link rel="stylesheet" href="assets/new-year.css">
+<link rel="stylesheet" href="assets/new-year-seamless.css">
 </head>
 <body data-page="home">
 <div id="preloader" aria-hidden="true">
@@ -897,43 +900,51 @@ em{font-style:normal}
 
   <!-- Первый экран -->
   <section class="lh" aria-labelledby="lh-title">
+    <div class="lh-photo-stage">
     <div class="hero-ph lh-photo"><picture>
       <source id="hero-src-m" media="(max-width:900px)" srcset="assets/img/lena-portrait.webp">
       <img id="hero-img" src="assets/img/lena-portrait.webp" alt="Портрет Лены Мыльниковой с розовыми цветами" fetchpriority="high">
     </picture></div>
+    <div class="lh-lucien"><button type="button" id="lh-talk" aria-label="Поговорить с Люсьеном" aria-controls="lh-say" aria-expanded="false"><img src="assets/img/lucien-circle.webp" alt="" draggable="false"></button><p id="lh-say" class="lh-say" role="status"></p></div>
+    </div>
     <div class="lh-copy">
+      <img class="lh-avatar" id="lh-avatar" src="assets/img/lena-avatar.webp" alt="Рисованный портрет Лены Мыльниковой" width="84" height="84">
       <div class="lh-heading">
       <p class="lh-eyebrow" id="lh-eyebrow">Лена Мыльникова · графический дизайнер</p>
       <h1 id="lh-title"><span>Кажется, вам нужен дизайн?</span><em>Вы по адресу</em></h1>
       </div>
       <div class="lh-actions">
       <div class="lh-dirs" aria-label="Направления">
+        <div class="lh-dir-row">
         <details name="lh-service"><summary><span class="lh-dot" aria-hidden="true"></span><span class="lh-label">Айдентика</span></summary><p>Логотип, фирменные цвета, шрифты и паттерны — всё, что делает бренд узнаваемым с первого взгляда.</p></details>
         <details name="lh-service"><summary><span class="lh-dot" aria-hidden="true"></span><span class="lh-label">Бренд-стратегия</span></summary><p>«Внутренний компас» бренда, определяющий его место в мире и в жизни клиента: смыслы, ценности и позиционирование.</p></details>
         <details name="lh-service"><summary><span class="lh-dot" aria-hidden="true"></span><span class="lh-label">Полиграфия</span></summary><p>Визитки, буклеты, постеры, упаковка — всё, что можно потрогать руками.</p></details>
+        </div>
+        <div class="lh-dir-row">
         <details name="lh-service"><summary><span class="lh-dot" aria-hidden="true"></span><span class="lh-label">Контент и комьюнити</span></summary><p>Посты, сторис, визуал, презентации — всё, что помогает бренду говорить с аудиторией и создавать вокруг себя комьюнити.</p></details>
         <details name="lh-service"><summary><span class="lh-dot" aria-hidden="true"></span><span class="lh-label">Экспо</span></summary><p>Ролл-апы и пресс-воллы — решения для оформления выставочного пространства, конференций и форумов.</p></details>
+        </div>
       </div>
       <div class="lh-btns"><a id="hb1" href="#/portfolio">Смотреть портфолио</a><a id="hb2" href="#cta" data-scroll="#cta">Обсудить проект</a></div>
       </div>
     </div>
-    <div class="lh-lucien"><button type="button" id="lh-talk" aria-label="Поговорить с Люсьеном" aria-controls="lh-say" aria-expanded="false"><img src="assets/img/lucien-portrait.webp" alt="" draggable="false"></button><p id="lh-say" class="lh-say" role="status"></p></div>
+
   </section>
 
   <!-- Новогоднее поздравление -->
   <section class="wrap">
-    <div class="ny rv">
+    <div class="ny ny-winter rv">
       <span class="ny-glow" aria-hidden="true"></span>
       <span class="ny-fl ny-f1" aria-hidden="true">✦</span>
       <span class="ny-fl ny-f2" aria-hidden="true">✦</span>
       <span class="ny-fl ny-f3" aria-hidden="true">✦</span>
       <div class="ny-txt">
-        <h2>Волшебству быть!</h2>
-        <p>Люсьен уже объелся мандаринов, устроился поудобнее и ждёт, когда на часах 31&nbsp;декабря наступит 00:00. Пусть в новом году всё задуманное случится&nbsp;— как по волшебству!</p>
-        <p class="ny-bold">С наступающим 2027 годом и Рождеством!</p>
+        <h2 id="ny-title">Волшебству быть!</h2>
+        <p id="ny-message">Люсьен уже на пороге Нового года. Пусть в 2027-м откроются нужные двери, а то, что давно задумано, случится — как по волшебству!</p>
+        <p class="ny-bold" id="ny-signoff">С наступающим 2027 годом и Рождеством!</p>
       </div>
       <div class="ny-img">
-        <img src="assets/img/bunny-ny.webp" alt="Плюшевый заяц Люсьен в синем свитере довольно ест мандарин" loading="lazy">
+        <img id="ny-image" src="assets/img/lucien-winter-door.webp" alt="Люсьен в синем свитере на заснеженной лестнице у золотой двери" loading="lazy">
       </div>
     </div>
   </section>
@@ -1171,7 +1182,7 @@ em{font-style:normal}
 </div>
 
 <script src="assets/data.js"></script>
-<script src="assets/home.js"></script>
+<script src="assets/home.js?v=ice1"></script>
 <script>
   document.documentElement.classList.add('js');
 (function(){
@@ -1191,6 +1202,7 @@ em{font-style:normal}
     var im=$('#hero-img'),so=$('#hero-src-m');
     if(!im)return;
     if(h.d)im.src=h.d;
+    if(h.avatar)$('#lh-avatar').src=h.avatar;
     if(h.alt!=null)im.alt=h.alt;
     if(so)so.srcset=h.m||h.d||'assets/img/lena-portrait.webp';
     var def=window.HOME_DEFAULTS,cfg=DATA.home||{};
@@ -1740,6 +1752,11 @@ em{font-style:normal}
 
   /* --- старт --- */
   drawHero();
+  (function(){
+    var ny=Object.assign({},window.NY_DEFAULTS,DATA.ny||{}), im=$('#ny-image');
+    ['title','message','signoff'].forEach(function(k){$('#ny-'+k).textContent=ny[k]});
+    im.src=ny.image||window.NY_DEFAULTS.image;im.alt=ny.alt;
+  })();
   drawLinks();
   drawHome();
   drawClients();

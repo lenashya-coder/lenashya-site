@@ -137,11 +137,14 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   <!-- ГЛАВНАЯ И ЭТАПЫ -->
   <div class="pane" id="pane-hm" style="display:none">
     <div class="form">
-      <h3>Фото на первом экране</h3>
+      <h3>Картинки первого экрана</h3>
+      <label style="margin-top:16px">Рисованная аватарка</label>
+      <div class="cov"><img id="hr-avatar" src="assets/img/lena-avatar.webp" alt="Рисованная аватарка" style="height:84px;width:84px;object-fit:cover;border-radius:50%"><button type="button" class="btn btn-lt btn-sm" id="hr-avatar-add">Загрузить аватарку</button></div>
+      <button type="button" class="btn btn-lt btn-sm" id="hr-avatar-reset">Вернуть исходную аватарку</button>
       <p class="hint" style="margin-top:8px">Главное фото сайта — то, что видно сразу при открытии. Загружайте исходник в высоком качестве: редактор сам подготовит оптимальный файл, качество сохранится.</p>
-      <label style="margin-top:16px">Компьютер — широкое горизонтальное фото</label>
+      <label style="margin-top:16px">Компьютер — фото справа (подойдёт вертикальное)</label>
       <div class="cov"><img id="hr-d" src="" alt=""><button class="btn btn-lt btn-sm" id="hr-db">Загрузить фото</button></div>
-      <label style="margin-top:18px">Телефон — вертикальное фото (полный экран)</label>
+      <label style="margin-top:18px">Телефон — отдельное фото по желанию</label>
       <div class="cov"><img id="hr-m" src="" alt=""><button class="btn btn-lt btn-sm" id="hr-mb">Загрузить фото</button></div>
       <label style="margin-top:18px">Подпись к фото (для поисковиков, необязательно)</label>
       <input id="hr-alt" placeholder="Лена Мыльникова за рабочим столом">
@@ -154,6 +157,15 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       <label for="lh-a">Рукописная строка</label><input id="lh-a">
       <div id="lh-edit-dirs"></div>
       <label for="lh-edit-lines">Реплики Люсьена — по одной на строку</label><textarea id="lh-edit-lines"></textarea>
+    </div>
+    <div class="form">
+      <h3>Новогоднее поздравление</h3>
+      <label for="ny-title">Заголовок</label><input id="ny-title">
+      <label for="ny-message">Текст</label><textarea id="ny-message"></textarea>
+      <label for="ny-signoff">Заключительная строка</label><input id="ny-signoff">
+      <label for="ny-alt">Описание иллюстрации</label><input id="ny-alt">
+      <div class="cov"><img id="ny-image" alt="Иллюстрация поздравления"><button type="button" class="btn btn-lt btn-sm" id="ny-upload">Загрузить иллюстрацию</button></div>
+      <button type="button" class="btn btn-lt btn-sm" id="ny-reset">Вернуть исходную иллюстрацию</button>
     </div>
     <div class="form">
       <h3>Блок «Начнём проект?» на главной</h3>
@@ -297,7 +309,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
 <input type="file" id="fum" accept="image/*" multiple style="display:none">
 
 <script src="assets/data.js"></script>
-<script src="assets/home.js"></script>
+<script src="assets/home.js?v=ice1"></script>
 <script>
 (function(){
   var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
@@ -548,6 +560,13 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
 
   /* ================= ГЛАВНАЯ И ЭТАПЫ ================= */
   function drawHm(){
+    var ny=Object.assign({},window.NY_DEFAULTS,DATA.ny||{});
+    $('#ny-image').src=ny.image||window.NY_DEFAULTS.image;
+    ['title','message','signoff','alt'].forEach(function(k){
+      var el=$('#ny-'+k);el.value=ny[k];
+      el.oninput=function(){(DATA.ny||(DATA.ny={}))[k]=el.value;save(true)};
+    });
+    $('#hr-avatar').src=DATA.hero.avatar||'assets/img/lena-avatar.webp';
     $('#hr-d').src=DATA.hero.d||'assets/img/lena-portrait.webp';
     $('#hr-m').src=DATA.hero.m||DATA.hero.d||'assets/img/lena-portrait.webp';
     var def=window.HOME_DEFAULTS, cfg=DATA.home||{};
@@ -591,6 +610,10 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
     });
   }
   $('#addst').addEventListener('click',function(){DATA.steps.push({t:'Новый этап',d:''});save(true);drawHm()});
+  $('#ny-upload').addEventListener('click',function(){pick(false,function(src){(DATA.ny||(DATA.ny={})).image=src;drawHm();save()})});
+  $('#ny-reset').addEventListener('click',function(){if(DATA.ny)delete DATA.ny.image;drawHm();save()});
+  $('#hr-avatar-add').addEventListener('click',function(){pick(false,function(src){DATA.hero.avatar=src;drawHm();save()},null,true)});
+  $('#hr-avatar-reset').addEventListener('click',function(){delete DATA.hero.avatar;drawHm();save()});
   $('#hr-db').addEventListener('click',function(){
     pick(false,function(src){DATA.hero.d=src;drawHm();save()},null,true);
   });
@@ -600,7 +623,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   $('#hr-alt').addEventListener('input',function(){DATA.hero.alt=this.value.trim();save(true)});
   $('#hr-rst').addEventListener('click',function(){
     if(!confirm('Вернуть для первого экрана фото по умолчанию?'))return;
-    DATA.hero={};drawHm();save();
+    delete DATA.hero.d;delete DATA.hero.m;delete DATA.hero.alt;drawHm();save();
   });
   $('#ctaeb').addEventListener('input',function(){DATA.cta.eb=this.value;save(true)});
   $('#ctat').addEventListener('input',function(){DATA.cta.title=this.value;save(true)});
