@@ -862,7 +862,7 @@ em{font-style:normal}
 <link rel="stylesheet" href="assets/home-ice-v5.css">
 <link rel="stylesheet" href="assets/new-year.css">
 <link rel="stylesheet" href="assets/new-year-seamless.css">
-<link rel="stylesheet" href="assets/price.css?v=editorial2">
+<link rel="stylesheet" href="assets/price.css?v=compare1">
 </head>
 <body data-page="home">
 <div id="preloader" aria-hidden="true">
@@ -1185,7 +1185,7 @@ em{font-style:normal}
   </div>
 </div>
 
-<script src="assets/data.js?v=editorial2"></script>
+<script src="assets/data.js?v=compare3"></script>
 <script src="assets/home.js?v=ice1"></script>
 <script>
   document.documentElement.classList.add('js');
@@ -1489,20 +1489,29 @@ em{font-style:normal}
   /* ================= УСЛУГИ ================= */
   function drawServices(){
     var catalog=DATA.priceRevision===window.SITE.priceRevision?DATA:window.SITE;
+    function rowHTML(r,i,extra){
+      var favorite=r.favorite===true,note=r.note?'<p class="price-note">'+esc(r.note)+'</p>':'';
+      var long=(r.note||'').length>160,cls=r.accent==='wine'?' price-item--wine':favorite?' price-item--favorite':r.tag?' price-item--spot':'';
+      return '<li class="price-item'+cls+(extra||'')+'">'
+        +(r.tag?'<span class="price-tag">'+(favorite?'<span class="price-heart" aria-hidden="true">♡</span> ':'')+esc(r.tag)+'</span>':'')
+        +'<div class="price-head"><span class="price-item-name">'+esc(r.name)+'</span>'
+        +(r.price?'<b class="price-amount">'+esc(r.price)+'</b>':'')+'</div>'
+        +(note&&long?'<details><summary>Что входит</summary>'+note+'</details>':note)+'</li>';
+    }
     $('#sv-grid').innerHTML=(catalog.services||[]).map(function(b,bi){
-      var rows=b.rows.map(function(r){
-        var note=r.note?'<p class="price-note">'+esc(r.note)+'</p>':'';
-        var long=(r.note||'').length>160;
-        var favorite=r.favorite===true;
-        return '<li class="price-item'+(favorite?' price-item--favorite':r.tag?' price-item--spot':'')+'">'
-          +(r.tag?'<span class="price-tag">'+(favorite?'<span class="price-heart" aria-hidden="true">♡</span> ':'')+esc(r.tag)+'</span>':'')
-          +'<div class="price-head"><span class="price-item-name">'+esc(r.name)+'</span>'
-          +(r.price?'<b class="price-amount">'+esc(r.price)+'</b>':'')+'</div>'
-          +(note&&long?'<details><summary>Что входит</summary>'+note+'</details>':note)+'</li>';
-      }).join('');
+      var rows=b.rows||[],plain=[],compare=[];
+      rows.forEach(function(r,i){(r.accent==='compare'?compare:plain).push([r,i])});
+      var compareHTML=compare.length?'<div class="price-compare" role="group" aria-label="Сравнение пакетов">'
+        +'<span class="price-compare-kicker">Сравнение пакетов</span><div class="price-compare-grid">'
+        +compare.map(function(x,k){var r=x[0];
+          return '<article class="price-compare-card'+(k?' price-compare-card--alt':'')+'">'
+            +'<h4>'+esc(r.name)+'</h4><b class="price-compare-price">'+esc(r.price||'')+'</b>'
+            +(r.note?'<p class="price-note">'+esc(r.note)+'</p>':'')+'</article>'}).join('')
+        +'</div></div>':'';
       return '<section class="price-group'+(b.feature?' price-group--lead':'')+'">'
         +'<span class="price-kicker">'+String(bi+1).padStart(2,'0')+(b.feature?' / Основные услуги':'')+'</span>'
-        +'<h3 id="price-group-'+bi+'" tabindex="-1">'+esc(b.title)+'</h3><ul class="price-list">'+rows+'</ul></section>';
+        +'<h3 id="price-group-'+bi+'" tabindex="-1">'+esc(b.title)+'</h3>'
+        +'<div class="price-body">'+compareHTML+'<ul class="price-list">'+plain.map(function(x){return rowHTML(x[0],x[1])}).join('')+'</ul></div></section>';
     }).join('');
     var nav=$('#price-nav');
     nav.innerHTML=(catalog.services||[]).map(function(b,i){return '<button type="button" data-price-target="price-group-'+i+'">'+esc(b.title)+'</button>'}).join('');

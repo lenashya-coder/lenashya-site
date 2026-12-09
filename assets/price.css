@@ -3,3 +3,20 @@
 @media(max-width:700px){.price-group{grid-template-columns:minmax(0,1fr);row-gap:5px}.price-group h3{margin-bottom:10px}.price-list{grid-column:1;grid-row:auto}.price-group--lead{padding:18px 15px}.price-nav{gap:5px}.price-nav button{padding-inline:10px}}
 
 .price-item--favorite .price-tag{display:inline-flex;align-items:center;gap:5px;text-transform:none;letter-spacing:.025em;font-size:12px}.price-heart{font-size:17px;line-height:1}
+
+/* Голубые названия направлений, бордовый акцент и сравнение пакетов. */
+.price-group h3{color:#3a6c9e}.price-kicker{color:#6f94b6}.price-nav button:hover,.price-nav button:focus-visible{background:#dcebfb;border-color:#a8c6e4}
+.price-body{grid-column:2;grid-row:1/span 2;min-width:0}.price-body .price-list{grid-column:auto;grid-row:auto}
+.price-item--wine .price-item-name{color:#8d1f36;font-weight:500}.price-item--wine{border-bottom-color:#e2ccd2}.price-item--wine .price-amount{color:#8d1f36}
+.price-compare{margin-bottom:16px;padding:16px;border:1px solid #c9dbee;border-radius:18px;background:#eef6ff}.price-compare-kicker{display:block;color:#5b7f9f;text-transform:uppercase;letter-spacing:.12em;font-size:10px;margin-bottom:10px}
+.price-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.price-compare-card{min-width:0;padding:15px;border-radius:14px;background:#fffdf9}.price-compare-card--alt{background:#fff}.price-compare-card h4{font-weight:400;font-size:clamp(17px,1.75vw,24px);line-height:1.1;color:#3a6c9e}.price-compare-price{display:block;color:#8d1f36;font-size:clamp(16px,1.6vw,21px);margin:7px 0 9px}.price-compare-card .price-note{font-size:13px;margin-top:0}
+@media(max-width:700px){
+ .price-group{grid-template-columns:minmax(0,1fr)}
+ .price-group .price-kicker,.price-group h3,.price-body{grid-column:1;grid-row:auto}
+ .price-group h3{margin:2px 0 12px;font-size:clamp(25px,7.6vw,38px)}
+ .price-body{grid-column:1;grid-row:auto}
+ .price-compare{padding:11px;border-radius:15px}
+ .price-compare-grid{grid-template-columns:minmax(0,1fr)}
+ .price-compare-card{padding:13px}
+ .price-group--lead{padding:16px 13px}
+}
