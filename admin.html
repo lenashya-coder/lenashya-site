@@ -87,7 +87,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   .bar-in{flex-wrap:wrap}
 }
 .price-block-feature{display:flex;align-items:center;gap:8px}.price-block-feature input{width:auto}.price-tag-edit{grid-column:1/-1;max-width:390px}#slist textarea{min-height:54px}
-.price-accent-edit{grid-column:1/-1;max-width:270px}#slist .price-accent-edit{padding:9px 11px}
+.price-accent-edit{grid-column:1/-1;max-width:270px}.price-term-edit{grid-column:1/-1;max-width:270px}#slist .price-accent-edit{padding:9px 11px}
 </style>
 </head>
 <body>
@@ -314,7 +314,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
 <input type="file" id="fu" accept="image/*" style="display:none">
 <input type="file" id="fum" accept="image/*" multiple style="display:none">
 
-<script src="assets/data.js?v=compare3"></script>
+<script src="assets/data.js?v=terms4"></script>
 <script src="assets/home.js?v=ice1"></script>
 <script>
 (function(){
@@ -524,6 +524,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
           +'<textarea rows="2" data-b="'+bi+'" data-r="'+ri+'" data-f="note" placeholder="Состав и примечание">'+esc(r.note||'')+'</textarea>'
           +'<input data-b="'+bi+'" data-r="'+ri+'" data-f="price" value="'+esc(r.price)+'" placeholder="Цена">'
           +'<button class="icb" data-b="'+bi+'" data-r="'+ri+'" title="Удалить строку">×</button>'
+          +'<input class="price-term-edit" data-b="'+bi+'" data-r="'+ri+'" data-f="term" value="'+esc(r.term||'')+'" placeholder="Срок: 1–2 недели">'
           +'<input class="price-tag-edit" data-b="'+bi+'" data-r="'+ri+'" data-f="tag" value="'+esc(r.tag||'')+'" placeholder="Подпись, например Любимая услуга">'
           +'<select class="price-accent-edit" data-b="'+bi+'" data-r="'+ri+'" data-f="accent" aria-label="Выделение строки">'
           +[['','Обычная строка'],['wine','Бордовым'],['compare','В сравнении']].map(function(o){return '<option value="'+o[0]+'"'+((r.accent||'')===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')

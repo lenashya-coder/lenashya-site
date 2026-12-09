@@ -862,7 +862,7 @@ em{font-style:normal}
 <link rel="stylesheet" href="assets/home-ice-v5.css">
 <link rel="stylesheet" href="assets/new-year.css">
 <link rel="stylesheet" href="assets/new-year-seamless.css">
-<link rel="stylesheet" href="assets/price.css?v=compare1">
+<link rel="stylesheet" href="assets/price.css?v=terms1">
 </head>
 <body data-page="home">
 <div id="preloader" aria-hidden="true">
@@ -1185,7 +1185,7 @@ em{font-style:normal}
   </div>
 </div>
 
-<script src="assets/data.js?v=compare3"></script>
+<script src="assets/data.js?v=terms4"></script>
 <script src="assets/home.js?v=ice1"></script>
 <script>
   document.documentElement.classList.add('js');
@@ -1495,7 +1495,8 @@ em{font-style:normal}
       return '<li class="price-item'+cls+(extra||'')+'">'
         +(r.tag?'<span class="price-tag">'+(favorite?'<span class="price-heart" aria-hidden="true">♡</span> ':'')+esc(r.tag)+'</span>':'')
         +'<div class="price-head"><span class="price-item-name">'+esc(r.name)+'</span>'
-        +(r.price?'<b class="price-amount">'+esc(r.price)+'</b>':'')+'</div>'
+        +'<span class="price-meta">'+(r.price?'<b class="price-amount">'+esc(r.price)+'</b>':'')
+        +(r.term?'<span class="price-term"><span class="price-term-k">Срок</span>'+esc(r.term)+'</span>':'')+'</span></div>'
         +(note&&long?'<details><summary>Что входит</summary>'+note+'</details>':note)+'</li>';
     }
     $('#sv-grid').innerHTML=(catalog.services||[]).map(function(b,bi){
@@ -1506,6 +1507,7 @@ em{font-style:normal}
         +compare.map(function(x,k){var r=x[0];
           return '<article class="price-compare-card'+(k?' price-compare-card--alt':'')+'">'
             +'<h4>'+esc(r.name)+'</h4><b class="price-compare-price">'+esc(r.price||'')+'</b>'
+            +(r.term?'<span class="price-term"><span class="price-term-k">Срок</span>'+esc(r.term)+'</span>':'')
             +(r.note?'<p class="price-note">'+esc(r.note)+'</p>':'')+'</article>'}).join('')
         +'</div></div>':'';
       return '<section class="price-group'+(b.feature?' price-group--lead':'')+'">'

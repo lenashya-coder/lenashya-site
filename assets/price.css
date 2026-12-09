@@ -20,3 +20,11 @@
  .price-compare-card{padding:13px}
  .price-group--lead{padding:16px 13px}
 }
+
+/* Сроки — отдельной меткой рядом с ценой. */
+.price-meta{display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:0}
+.price-term{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;border-radius:20px;background:#eaf3ff;color:#3f6f9d;padding:3px 9px 3px 8px;font-size:11px;line-height:1.35;letter-spacing:.01em}
+.price-term-k{text-transform:uppercase;letter-spacing:.1em;font-size:8px;color:#7b9cba}
+.price-item--wine .price-term{background:#fbeef1;color:#8d1f36}.price-item--wine .price-term-k{color:#b57f8b}
+.price-compare-card .price-term{margin-top:2px;font-size:11px}
+@media(max-width:520px){.price-term{font-size:10px;padding:2px 8px}.price-term-k{display:none}}
