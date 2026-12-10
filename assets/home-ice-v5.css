@@ -1,6 +1,6 @@
 /* Светлый вариант: белый под заголовком, голубой под маяками. */
-.lh-copy{background:radial-gradient(ellipse at 20% 0%,#fff 5%,#f8fbff 42%,transparent 78%),linear-gradient(145deg,#fbfdff 8%,#eef5fc 49%,#dceafb 100%)}
-@media(max-width:900px){body[data-page="home"] .hd:not(.hd-solid) .hd-pill{background:#f8fbfff2;border-color:#e1edf8}}
+.lh-copy{background:radial-gradient(ellipse at 20% 0%,#fff 5%,#fafbfe 42%,transparent 78%),linear-gradient(145deg,#fcfdff 8%,#edf1f8 49%,#d3dcec 100%)}
+@media(max-width:900px){body[data-page="home"] .hd:not(.hd-solid) .hd-pill{background:#fafbfef2;border-color:#dbe2ef}}
 
 .lh-photo-stage{position:relative;grid-area:photo;display:grid;min-width:0;isolation:isolate}.lh-photo-stage .lh-photo{grid-area:1/1}
 .lh-lucien{left:clamp(16px,3.1vw,46px);right:auto;bottom:clamp(12px,1.5vw,22px)}.lh-lucien img{width:clamp(92px,10.4vw,146px);height:auto;filter:drop-shadow(0 0 9px #ffdda54d)}.lh-say{left:0;right:auto}
