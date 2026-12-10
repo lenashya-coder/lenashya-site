@@ -21,8 +21,8 @@
 .lhm .lh-btns{justify-content:center;margin-top:clamp(24px,3.4vw,38px);gap:10px 26px;display:flex;flex-wrap:wrap;align-items:center}
 .lhm .lh-btns a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .lhm .lh-btns a span{margin-left:8px}
-.lhm .lh-btns a:first-child{background:var(--grad-red);color:#fff;padding:15px 30px;border-radius:999px;letter-spacing:.1em;box-shadow:0 10px 26px rgba(95,13,27,.22);transition:transform .2s,box-shadow .2s}
-.lhm .lh-btns a:first-child:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(95,13,27,.3)}
+.lhm .lh-btns a:first-child{background:var(--grad-red);color:#fff;padding:15px 30px;border-radius:999px;letter-spacing:.1em;box-shadow:0 10px 26px rgba(52,85,124,.22);transition:transform .2s,box-shadow .2s}
+.lhm .lh-btns a:first-child:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(52,85,124,.3)}
 .lhm .lh-btns a:last-child{opacity:.72}
 .lhm .lh-lucien{position:absolute;right:calc(-1 * clamp(46px,4.4vw,64px));bottom:-10px;z-index:3}
 @media(max-width:760px){.lhm .lh-lucien img{height:46px}}
