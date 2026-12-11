@@ -158,9 +158,8 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
     </div>
     <div class="form">
       <h3>Заставка с Люсьеном</h3>
-      <label for="lh-eb">Подпись над заголовком</label><input id="lh-eb">
-      <label for="lh-t">Заголовок</label><input id="lh-t">
-      <label for="lh-a">Рукописная строка</label><input id="lh-a">
+      <label for="lh-eb">Имя над ролью</label><input id="lh-eb">
+      <label for="lh-t">Роль (например, графический дизайнер | ai-креатор)</label><input id="lh-t">
       <div id="lh-edit-dirs"></div>
       <label for="lh-edit-lines">Реплики Люсьена — по одной на строку</label><textarea id="lh-edit-lines"></textarea>
     </div>
@@ -590,16 +589,16 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       var el=$('#ny-'+k);el.value=ny[k];
       el.oninput=function(){(DATA.ny||(DATA.ny={}))[k]=el.value;save(true)};
     });
-    $('#hr-avatar').src=DATA.hero.avatar||'assets/img/lena-avatar.webp';
-    $('#hr-d').src=DATA.hero.d||'assets/img/lena-portrait.webp';
-    $('#hr-m').src=DATA.hero.m||DATA.hero.d||'assets/img/lena-portrait.webp';
+    $('#hr-avatar').src=DATA.hero.avatar||'assets/img/lucien-round.webp';
+    $('#hr-d').src=DATA.hero.d||'assets/img/lena-hero-d.webp';
+    $('#hr-m').src=DATA.hero.m||DATA.hero.d||'assets/img/lena-hero-m.webp';
     var def=window.HOME_DEFAULTS, cfg=DATA.home||{};
-    [['lh-eb','eyebrow'],['lh-t','title'],['lh-a','accent']].forEach(function(pair){
+    [['lh-eb','eyebrow'],['lh-t','role']].forEach(function(pair){
       var el=document.getElementById(pair[0]);el.value=cfg[pair[1]]||def[pair[1]];
       el.oninput=function(){(DATA.home||(DATA.home={}))[pair[1]]=el.value;save(true)};
     });
     var dirs=$('#lh-edit-dirs');dirs.textContent='';
-    def.directions.forEach(function(row,i){['t','d'].forEach(function(key){
+    def.directions.forEach(function(row,i){['t'].forEach(function(key){
       var label=document.createElement('label'),el=document.createElement(key==='t'?'input':'textarea');
       el.id='lh-edit-'+i+'-'+key;label.htmlFor=el.id;label.textContent='Направление '+(i+1)+' — '+(key==='t'?'название':'описание');
       el.value=((cfg.directions||[])[i]||{})[key]||row[key];

@@ -328,10 +328,10 @@ window.SITE = {
   },
   "snow": true,
   "hero": {
-    "m": "assets/img/lena-portrait.webp",
-    "d": "assets/img/lena-round.webp",
-    "alt": "Лена Мыльникова, портрет с розовыми цветами",
-    "round": "assets/img/lena-round.webp"
+    "d": "assets/img/lena-hero-d.webp",
+    "m": "assets/img/lena-hero-m.webp",
+    "avatar": "assets/img/lucien-round.webp",
+    "alt": "Лена Мыльникова, портрет с розовыми цветами"
   },
   "snowLevel": "heavy",
   "links": {
@@ -387,5 +387,8 @@ window.SITE = {
     }
   },
   "priceRevision": 5,
-  "priceClosing": "Точную стоимость проекта называю после короткого бесплатного созвона или интервью в переписке: нужно понять задачу, объём и формат."
+  "priceClosing": "Точную стоимость проекта называю после короткого бесплатного созвона или интервью в переписке: нужно понять задачу, объём и формат.",
+  "home": {
+    "role": "графический дизайнер | ai-креатор"
+  }
 };
