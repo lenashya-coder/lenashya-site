@@ -1214,7 +1214,7 @@ em{font-style:normal}
     var def=window.HOME_DEFAULTS,cfg=DATA.home||{};
     var eb=$('#lh-eyebrow'),role=$('#lh-role');
     if(eb)eb.textContent=cfg.eyebrow||def.eyebrow;
-    if(role)role.textContent=cfg.role||def.role||'графический дизайнер | ai-креатор';
+    if(role){var rv=cfg.role||def.role||'графический дизайнер | ai-креатор';role.textContent='';rv.split('|').forEach(function(part,i){if(i){var sep=document.createElement('span');sep.className='lhc-sep';sep.setAttribute('aria-hidden','true');sep.textContent='|';role.append(sep)}var sp=document.createElement('span');sp.className=i?'lhc-role-b':'lhc-role-a';sp.textContent=part.trim();role.append(sp)})}
     $$('.lhc-dirs a').forEach(function(el,i){
       var v=(cfg.directions||[])[i]||{};
       el.textContent=v.t||def.directions[i].t;
