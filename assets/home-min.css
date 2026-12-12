@@ -47,3 +47,13 @@
  .lhm .lh-btns a:first-child{padding:13px 24px;font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.lhm *{transition:none!important;animation:none!important}}
+
+
+/* Люсьен рядом с портретом Лены на первом экране */
+.lhm .lh-lucien{left:calc(-1 * clamp(54px,7vw,94px));right:auto;bottom:-12px;z-index:3}
+.lhm .lh-lucien button{width:auto;height:auto}
+.lhm .lh-lucien img{height:clamp(76px,10vw,122px);width:auto;max-width:none;object-fit:contain}
+@media(max-width:760px){
+ .lhm .lh-lucien{left:-48px;bottom:-8px}
+ .lhm .lh-lucien img{height:76px}
+}
