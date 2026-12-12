@@ -305,6 +305,9 @@ em{font-style:normal}
 }
 .wcard:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(40,60,90,.14)}
 .wcard-cov{aspect-ratio:1296/800;overflow:hidden;position:relative}
+.wcard-ribbon{position:absolute;top:0;left:18px;z-index:2;padding:9px 12px 11px;background:linear-gradient(145deg,#8f263b,#6f172b);color:#fff8f1;font-size:9px;line-height:1;letter-spacing:.09em;text-transform:uppercase;box-shadow:0 4px 12px #4a17201f;border-radius:0 0 5px 5px}
+.wcard-ribbon:after{content:"";position:absolute;bottom:-5px;left:0;width:100%;height:6px;background:linear-gradient(135deg,#6f172b 50%,transparent 51%) left/50% 100% no-repeat,linear-gradient(225deg,#6f172b 50%,transparent 51%) right/50% 100% no-repeat}
+.wcard-ribbon .heart{font-size:11px;margin-right:4px}
 .wcard-cov img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .wcard:hover .wcard-cov img{transform:scale(1.04)}
 .wcard-info{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:30px 32px}
@@ -445,11 +448,20 @@ em{font-style:normal}
 .pf-cov img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .pf-card:hover .pf-cov img{transform:scale(1.04)}
 .pf-star{
-  position:absolute;top:16px;left:16px;z-index:2;
-  background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  border-radius:999px;padding:8px 16px;
-  font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--red);
+  position:absolute;top:0;left:18px;z-index:2;
+  display:inline-flex;align-items:center;
+  padding:9px 12px 11px;
+  background:linear-gradient(145deg,#8f263b,#6f172b);color:#fff8f1;
+  border-radius:0 0 5px 5px;
+  font-size:9px;font-weight:500;line-height:1;letter-spacing:.09em;text-transform:uppercase;
+  box-shadow:0 4px 12px rgba(74,23,32,.12);
 }
+.pf-star:after{
+  content:"";position:absolute;bottom:-5px;left:0;width:100%;height:6px;
+  background:linear-gradient(135deg,#6f172b 50%,transparent 51%) left/50% 100% no-repeat,linear-gradient(225deg,#6f172b 50%,transparent 51%) right/50% 100% no-repeat;
+}
+.pf-star .heart{font-size:11px;margin-right:4px;line-height:1}
+
 .pf-info{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:26px 30px}
 .pf-name{font-size:20px;font-weight:500;line-height:1.2}
 .pf-tag{margin-top:5px;font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#8a7c78}
@@ -1362,7 +1374,7 @@ em{font-style:normal}
   function figCard(i){
     var w=DATA.projects[i];
     return '<a class="wcard" href="#/project/'+i+'">'
-      +'<div class="wcard-cov"><img src="'+esc(w.th)+'" alt="'+esc(w.t)+'" loading="lazy" draggable="false"></div>'
+      +'<div class="wcard-cov">'+(w.f?'<span class="wcard-ribbon"><span class="heart">♥</span> Избранный проект</span>':'')+'<img src="'+esc(w.th)+'" alt="'+esc(w.t)+'" loading="lazy" draggable="false"></div>'
       +'<div class="wcard-info"><div><div class="wcard-name">'+esc(w.t)+'</div>'
       +'<div class="wcard-tag">'+esc(w.c)+(w.ty?' · '+esc(w.ty):'')+'</div></div>'
       +'<span class="wcard-arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>'
@@ -1422,7 +1434,7 @@ em{font-style:normal}
     $('#pf-grid').innerHTML=shown.map(function(i){
       var w=DATA.projects[i],n=(w.g||[]).length;
       return '<a class="pf-card" href="#/project/'+i+'" data-i="'+i+'">'
-        +'<span class="pf-cov">'+(w.f?'<span class="pf-star">Избранный проект</span>':'')
+        +'<span class="pf-cov">'+(w.f?'<span class="pf-star"><span class="heart">♥</span> Избранный проект</span>':'')
         +'<img src="'+esc(w.th)+'" alt="'+esc(w.t)+'" loading="lazy" draggable="false"></span>'
         +'<span class="pf-info"><span><span class="pf-name">'+esc(w.t)+'</span>'
         +'<span class="pf-tag" style="display:block">'+esc(w.c)+(n?' · '+n+' фото':'')+'</span></span>'
