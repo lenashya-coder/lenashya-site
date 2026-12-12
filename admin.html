@@ -390,7 +390,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
 
   /* ---------- сжатие изображений ---------- */
   function squeeze(file,cb,q){
-    if(!file||!/^image\\//.test(file.type||'')){toast('Выберите файл изображения');return}
+    if(!file||!/^image\//.test(file.type||'')){toast('Выберите файл изображения');return}
     var rd=new FileReader();
     rd.onerror=function(){toast('Не удалось прочитать фото. Попробуйте сохранить его в JPG.');};
     rd.onload=function(){
