@@ -25,7 +25,7 @@
 .lhm .lh-btns a:first-child:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(95,13,27,.3)}
 .lhm .lh-btns a:last-child{opacity:.72}
 .lhm .lh-lucien{position:absolute;left:2%;right:auto;bottom:1%;z-index:3}
-.lhm .lh-lucien button{display:block;width:auto;height:auto;background:none;border:0;padding:0;cursor:pointer}
+.lhm .lh-lucien button{display:block;width:auto;height:auto;background:none;border:0;padding:0;cursor:pointer;overflow:hidden;border-radius:0 0 0 20px}
 .lhm .lh-lucien img{display:block;width:clamp(58px,6.6vw,88px);height:auto;max-width:none;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(42,26,22,.16))}
 .lhm .lh-say:empty{display:none}
 .lhm .lh-say{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 12px);width:max-content;max-width:min(300px,78vw);margin:0;padding:10px 14px;border-radius:12px;background:#fffdfa;box-shadow:0 12px 30px rgba(70,40,35,.16);font-size:13px;line-height:1.4;color:#5a4a47}
