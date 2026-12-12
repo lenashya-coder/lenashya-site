@@ -390,15 +390,24 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
 
   /* ---------- сжатие изображений ---------- */
   function squeeze(file,cb,q){
+    if(!file||!/^image\\//.test(file.type||'')){toast('Выберите файл изображения');return}
     var rd=new FileReader();
+    rd.onerror=function(){toast('Не удалось прочитать фото. Попробуйте сохранить его в JPG.');};
     rd.onload=function(){
       var im=new Image();
+      im.onerror=function(){toast('Не удалось открыть фото. Попробуйте JPG или PNG.');};
       im.onload=function(){
-        var M=2560,w=im.width,h=im.height;
-        if(w>M||h>M){var k=M/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
-        var cv=document.createElement('canvas');cv.width=w;cv.height=h;
-        cv.getContext('2d').drawImage(im,0,0,w,h);
-        cb(cv.toDataURL('image/jpeg',q||.85));
+        try{
+          /* Для длинных портретных изображений сохраняем пропорции и уменьшаем вес для хранения в редакторе. */
+          var M=2200,w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;
+          if(w>M||h>M){var k=M/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
+          var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+          var ctx=cv.getContext('2d');
+          if(!ctx)throw new Error('canvas unavailable');
+          ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+          ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(im,0,0,w,h);
+          cb(cv.toDataURL('image/jpeg',q||.78));
+        }catch(e){toast('Не получилось обработать фото. Попробуйте JPG или PNG поменьше.');}
       };
       im.src=rd.result;
     };
