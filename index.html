@@ -300,11 +300,19 @@ em{font-style:normal}
   background:var(--blue-grad);
   border-radius:16px;
   overflow:hidden;
-  cursor:pointer;
   transition:transform .25s, box-shadow .25s;
 }
 .wcard:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(40,60,90,.14)}
 .wcard-cov{aspect-ratio:1296/800;overflow:hidden;position:relative}
+.wcard-cov .wc-s,.pf-cov .wc-s{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;transform:none!important}
+.wcard-cov .wc-s.on,.pf-cov .wc-s.on{opacity:1}
+.wc-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.28);z-index:2}
+.wc-bar i{display:block;height:100%;width:0;background:var(--red);transition:width .15s linear}
+.wcard-btns{display:flex;flex-wrap:wrap;gap:8px;padding:0 30px 30px}
+.wc-btn{display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border-radius:999px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(65,86,111,.2);color:var(--ink);background:rgba(255,255,255,.66);transition:transform .2s,box-shadow .2s,background-color .2s,color .2s;font-family:inherit;cursor:pointer}
+.wc-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(40,60,90,.14)}
+.wc-btn.be{background:var(--grad-red);color:#fff;border-color:transparent}
+.wc-btn svg{width:13px;height:13px;flex:none}
 .wcard-ribbon{position:absolute;top:0;left:18px;z-index:2;padding:9px 12px 11px;background:linear-gradient(145deg,#8f263b,#6f172b);color:#fff8f1;font-size:9px;line-height:1;letter-spacing:.09em;text-transform:uppercase;box-shadow:0 4px 12px #4a17201f;border-radius:0 0 5px 5px}
 .wcard-ribbon:after{content:"";position:absolute;bottom:-5px;left:0;width:100%;height:6px;background:linear-gradient(135deg,#6f172b 50%,transparent 51%) left/50% 100% no-repeat,linear-gradient(225deg,#6f172b 50%,transparent 51%) right/50% 100% no-repeat}
 .wcard-ribbon .heart{font-size:11px;margin-right:4px}
@@ -313,14 +321,7 @@ em{font-style:normal}
 .wcard-info{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:30px 32px}
 .wcard-name{font-size:22px;font-weight:500;line-height:1.2}
 .wcard-tag{margin-top:6px;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#8a7c78}
-.wcard-arr{
-  flex:none;width:54px;height:54px;border-radius:50%;
-  border:1.5px solid var(--red);color:var(--red);
-  display:grid;place-items:center;
-  transition:background-color .2s,color .2s;
-}
-.wcard:hover .wcard-arr{background:var(--red);color:#fff}
-.wcard-arr svg{width:20px;height:20px}
+
 
 /* ===== Соцсети ===== */
 .social{
@@ -444,9 +445,10 @@ em{font-style:normal}
   position:relative;
 }
 .pf-card:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(40,60,90,.14)}
-.pf-cov{aspect-ratio:1296/800;overflow:hidden;position:relative}
+.pf-cov{display:block;aspect-ratio:1296/800;overflow:hidden;position:relative}
 .pf-cov img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .pf-card:hover .pf-cov img{transform:scale(1.04)}
+
 .pf-star{
   position:absolute;top:0;left:18px;z-index:2;
   display:inline-flex;align-items:center;
@@ -890,6 +892,8 @@ button.pj-link{cursor:pointer;font-family:inherit}
   .car-btn{flex:1}
   .wcard{flex-basis:88%}
   .wcard-info{padding:20px 22px}
+ .wcard-btns{padding:0 22px 22px;gap:6px}
+ .wc-btn{padding:9px 12px;font-size:9.5px}
   .wcard-name{font-size:18px}
   .social{margin-top:44px;padding:40px 24px}
   .cta-btns .btn{width:100%}
@@ -1437,20 +1441,88 @@ button.pj-link{cursor:pointer;font-family:inherit}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();glbClose()}});
 
   /* ================= ГЛАВНАЯ: карусель избранного ================= */
+  /* иконки для кнопок под карточкой */
+  var IC_BE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 7.5c1.9 0 3.3 1.1 3.3 2.9 0 1-.5 1.7-1.2 2.1.9.4 1.5 1.2 1.5 2.3 0 1.9-1.5 3-3.6 3H4V7.5h5.5Zm-2.9 4.1h2.6c.8 0 1.3-.4 1.3-1.1 0-.7-.5-1.1-1.3-1.1H6.6v2.2Zm0 4.4h2.8c.9 0 1.4-.4 1.4-1.2s-.5-1.2-1.4-1.2H6.6v2.4ZM19 12.9c0-2.2-1.5-3.9-3.8-3.9-2.4 0-4 1.7-4 4.3s1.6 4.3 4.1 4.3c2 0 3.4-1 3.6-2.6h-2c-.2.5-.7.8-1.5.8-1 0-1.7-.6-1.8-1.7h5.4c0-.4 0-.8 0-1.2Zm-5.4-.6c.2-1 .8-1.5 1.6-1.5.9 0 1.5.6 1.6 1.5h-3.2Z"/></svg>';
+  var IC_DP='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 7h5.3c2 0 3.3 1 3.3 2.7 0 .9-.4 1.6-1.1 2 .9.4 1.5 1.2 1.5 2.3 0 1.9-1.4 3-3.6 3H4V7Zm2.4 4h2.4c.7 0 1.1-.4 1.1-1s-.4-1-1.1-1H6.4v2Zm0 4.3h2.6c.8 0 1.3-.4 1.3-1.1s-.5-1.1-1.3-1.1H6.4v2.2ZM15.7 7.6h5v1.4h-5V7.6Zm2.5 3.2c2.2 0 3.6 1.6 3.6 4v.5h-5.2c.1 1 .8 1.6 1.8 1.6.7 0 1.2-.3 1.4-.8h1.9c-.3 1.6-1.7 2.6-3.4 2.6-2.3 0-3.9-1.7-3.9-4s1.6-3.9 3.8-3.9Zm0 1.6c-.9 0-1.5.5-1.6 1.4h3.2c-.1-.9-.7-1.4-1.6-1.4Z"/></svg>';
+  var IC_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10l2 2h6.5A1.5 1.5 0 0 1 20 7.5v9A1.5 1.5 0 0 1 18.5 18h-13A1.5 1.5 0 0 1 4 16.5v-11Z"/><path d="M9 12.5h6M9 15.5h4"/></svg>';
+
+  function bindPdfBtns(root){
+    $$(root+' .wc-pdf').forEach(function(b){
+      b.addEventListener('click',function(){
+        var w=DATA.projects[+b.getAttribute('data-i')];
+        if(!w||!w.pdf)return;
+        glbOpen(w.pdf.pages.map(function(src,k){
+          return{src:src,cap:'Страница '+(k+1)+' из '+w.pdf.pages.length,cat:'Презентация проекта',title:w.t}
+        }),0);
+      });
+    });
+  }
+  function cardBtns(w,i){
+    var b='';
+    if(w.be)b+='<a class="wc-btn be" href="'+esc(w.be)+'" target="_blank" rel="noopener">'+IC_BE+'Behance</a>';
+    if(w.dp)b+='<a class="wc-btn" href="'+esc(w.dp)+'" target="_blank" rel="noopener">'+IC_DP+'Dprofile</a>';
+    if(w.pdf&&w.pdf.pages&&w.pdf.pages.length)b+='<button class="wc-btn wc-pdf" type="button" data-i="'+i+'">'+IC_ON+'Смотреть онлайн</button>';
+    return b;
+  }
   function figCard(i){
     var w=DATA.projects[i];
-    return '<a class="wcard" href="#/project/'+i+'">'
-      +'<div class="wcard-cov">'+(w.f?'<span class="wcard-ribbon"><span class="heart">♥</span> Избранный проект</span>':'')+'<img src="'+esc(w.th)+'" alt="'+esc(w.t)+'" loading="lazy" draggable="false"></div>'
+    var gal=(w.g||[]).filter(function(x){return x&&x.src});
+    var first=gal.length?gal[0].src:w.th;
+    var slides=gal.length>1
+      ? '<img class="wc-s on" src="'+esc(first)+'" alt="'+esc(w.t)+'" loading="lazy" draggable="false">'
+        +gal.slice(1).map(function(g){return '<img class="wc-s" src="'+esc(g.src)+'" alt="" loading="lazy" draggable="false">'}).join('')
+      : '<img class="wc-s on" src="'+esc(first)+'" alt="'+esc(w.t)+'" loading="lazy" draggable="false">';
+    var btns=cardBtns(w,i);
+    return '<div class="wcard" data-i="'+i+'">'
+      +'<div class="wcard-cov">'+(w.f?'<span class="wcard-ribbon"><span class="heart">♥</span> Избранный проект</span>':'')
+      +slides
+      +(gal.length>1?'<span class="wc-bar" aria-hidden="true"><i></i></span>':'')
+      +'</div>'
       +'<div class="wcard-info"><div><div class="wcard-name">'+esc(w.t)+'</div>'
-      +'<div class="wcard-tag">'+esc(w.c)+(w.ty?' · '+esc(w.ty):'')+'</div></div>'
-      +'<span class="wcard-arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>'
-      +'</div></a>';
+      +'<div class="wcard-tag">'+esc(w.c)+(w.ty?' · '+esc(w.ty):'')+(gal.length?' · '+gal.length+' фото':'')+'</div></div>'
+      +'</div>'
+      +(btns?'<div class="wcard-btns">'+btns+'</div>':'')
+      +'</div>';
   }
+
+  /* автопрокрутка кадров внутри карточек на главной */
+  var wcTimer=null,wcStill=matchMedia('(prefers-reduced-motion:reduce)');
+  function wcardRun(root){
+    if(wcTimer){clearInterval(wcTimer);wcTimer=null}
+    if(wcStill.matches)return;
+    var cards=$$((root||'#track')+' .wcard').map(function(el){
+      var im=Array.prototype.slice.call(el.querySelectorAll('.wc-s'));
+      var bar=el.querySelector('.wc-bar i');
+      return im.length>1?{el:el,im:im,bar:bar,k:0,t0:0,vis:false}:null
+    }).filter(Boolean);
+    if(!cards.length)return;
+    function inView(el){
+      var r=el.getBoundingClientRect();
+      return r.bottom>0&&r.top<window.innerHeight&&r.width>0;
+    }
+    wcTimer=setInterval(function(){
+      if(document.hidden)return;
+      var now=Date.now();
+      cards.forEach(function(c){
+        var v=inView(c.el);
+        if(v&&!c.vis){c.t0=now;c.vis=true}
+        else if(!v&&c.vis){c.vis=false}
+        if(!c.vis)return;
+        if(now-c.t0>=5200){
+          c.t0=now;c.im[c.k].classList.remove('on');c.k=(c.k+1)%c.im.length;c.im[c.k].classList.add('on');
+        }
+        if(c.bar)c.bar.style.width=(Math.min(1,(now-c.t0)/5200)*100)+'%';
+      });
+    },140);
+  }
+
   function drawHome(){
     var f=[];DATA.projects.forEach(function(w,i){if(w.f)f.push(i)});
     if(!f.length)f=DATA.projects.map(function(w,i){return i}).slice(0,4);
     $('#track').innerHTML=f.map(figCard).join('');
     carUpd();
+    wcardRun();
+    bindPdfBtns('#track');
   }
 
   /* --- карусель проектов --- */
@@ -1498,25 +1570,25 @@ button.pj-link{cursor:pointer;font-family:inherit}
     });
     $('#pf-empty').style.display=shown.length?'none':'';
     $('#pf-grid').innerHTML=shown.map(function(i){
-      var w=DATA.projects[i],n=(w.g||[]).length;
-      return '<a class="pf-card" href="#/project/'+i+'" data-i="'+i+'">'
+      var w=DATA.projects[i];
+      var gal=(w.g||[]).filter(function(x){return x&&x.src});
+      var first=gal.length?gal[0].src:w.th;
+      var slides='<img class="wc-s on" src="'+esc(first)+'" alt="'+esc(w.t)+'" loading="lazy" draggable="false">'
+        +gal.slice(1).map(function(g){return '<img class="wc-s" src="'+esc(g.src)+'" alt="" loading="lazy" draggable="false">'}).join('');
+      var btns=cardBtns(w,i);
+      return '<div class="pf-card" data-i="'+i+'">'
         +'<span class="pf-cov">'+(w.f?'<span class="pf-star"><span class="heart">♥</span> Избранный проект</span>':'')
-        +'<img src="'+esc(w.th)+'" alt="'+esc(w.t)+'" loading="lazy" draggable="false"></span>'
+        +slides
+        +(gal.length>1?'<span class="wc-bar" aria-hidden="true"><i></i></span>':'')
+        +'</span>'
         +'<span class="pf-info"><span><span class="pf-name">'+esc(w.t)+'</span>'
-        +'<span class="pf-tag" style="display:block">'+esc(w.c)+(n?' · '+n+' фото':'')+'</span></span>'
-        +'<span class="pf-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span>'
-        +'</span></a>';
+        +'<span class="pf-tag" style="display:block">'+esc(w.c)+(gal.length?' · '+gal.length+' фото':'')+'</span></span>'
+        +'</span>'
+        +(btns?'<div class="wcard-btns">'+btns+'</div>':'')
+        +'</div>';
     }).join('');
-    /* избранные → страница проекта; остальные → галерея с подписями */
-    $$('#pf-grid .pf-card').forEach(function(a){
-      a.addEventListener('click',function(e){
-        var i=+a.getAttribute('data-i'),w=DATA.projects[i];
-        if(!w.f){
-          e.preventDefault();
-          glbOpen((w.g||[]).map(function(g){return{src:g.src,cap:g.cap||'',cat:w.c,title:w.t}}),0);
-        }
-      });
-    });
+    wcardRun('#pf-grid');
+    bindPdfBtns('#pf-grid');
   }
 
   /* ================= СТРАНИЦА ПРОЕКТА ================= */
