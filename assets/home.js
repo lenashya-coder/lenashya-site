@@ -1,4 +1,5 @@
 window.HOME_DEFAULTS = {
+  "hero": "В окне *зажёгся* свет",
   "eyebrow": "Лена Мыльникова",
   "role": "графический дизайнер | ai-креатор",
   "directions": [

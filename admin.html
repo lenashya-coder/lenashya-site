@@ -143,19 +143,20 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   <!-- ГЛАВНАЯ И ЭТАПЫ -->
   <div class="pane" id="pane-hm" style="display:none">
     <div class="form">
-      <h3>Картинки первого экрана</h3>
-      <p class="hint" style="margin-top:8px">Главное фото сайта — то, что видно сразу при открытии. Загружайте исходник в высоком качестве: редактор сам подготовит оптимальный файл, качество сохранится.</p>
-      <label style="margin-top:16px">Компьютер — фото справа (подойдёт вертикальное)</label>
+      <h3>Фон первого экрана</h3>
+      <p class="hint" style="margin-top:8px">Фон первого экрана — то, что видно сразу при открытии. Загружайте исходник в высоком качестве: редактор сам подготовит оптимальный файл, качество сохранится.</p>
+      <label style="margin-top:16px">Компьютер — горизонтальный кадр (16:9)</label>
       <div class="cov"><img id="hr-d" src="" alt=""><button class="btn btn-lt btn-sm" id="hr-db">Загрузить фото</button></div>
-      <label style="margin-top:18px">Телефон — отдельное фото по желанию</label>
+      <label style="margin-top:18px">Телефон — вертикальный кадр по желанию</label>
       <div class="cov"><img id="hr-m" src="" alt=""><button class="btn btn-lt btn-sm" id="hr-mb">Загрузить фото</button></div>
       <label style="margin-top:18px">Подпись к фото (для поисковиков, необязательно)</label>
-      <input id="hr-alt" placeholder="Лена Мыльникова за рабочим столом">
-      <div class="fact"><button class="btn btn-lt" id="hr-rst">Вернуть фото по умолчанию</button></div>
+      <input id="hr-alt" placeholder="Ночной заснеженный фасад, в одном окне горит тёплый свет">
+      <div class="fact"><button class="btn btn-lt" id="hr-rst">Вернуть фон по умолчанию</button></div>
     </div>
     <div class="form">
       <h3>Первый экран</h3>
       <label for="lh-eb">Имя над ролью</label><input id="lh-eb">
+      <label for="lh-hh">Заголовок (одно слово можно выделить звёздочками — *зажёгся*)</label><input id="lh-hh">
       <label for="lh-t">Роль (например, графический дизайнер | ai-креатор)</label><input id="lh-t">
       <div id="lh-edit-dirs"></div>
     </div>
@@ -661,9 +662,11 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       var el=$('#ny-'+k);el.value=ny[k];
       el.oninput=function(){(DATA.ny||(DATA.ny={}))[k]=el.value;save(true)};
     });
-    $('#hr-d').src=DATA.hero.d||'assets/img/lena-hero-d.webp';
-    $('#hr-m').src=DATA.hero.m||DATA.hero.d||'assets/img/lena-hero-m.webp';
+    $('#hr-d').src=DATA.hero.d||'assets/img/window-d.webp';
+    $('#hr-m').src=DATA.hero.m||DATA.hero.d||'assets/img/window-m.webp';
     var def=window.HOME_DEFAULTS, cfg=DATA.home||{};
+    var hh=$('#lh-hh');hh.value=cfg.hero||def.hero;
+    hh.oninput=function(){(DATA.home||(DATA.home={})).hero=hh.value;save(true)};
     [['lh-eb','eyebrow'],['lh-t','role']].forEach(function(pair){
       var el=document.getElementById(pair[0]);el.value=cfg[pair[1]]||def[pair[1]];
       el.oninput=function(){(DATA.home||(DATA.home={}))[pair[1]]=el.value;save(true)};

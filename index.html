@@ -779,6 +779,8 @@ em{font-style:normal}
   .hd-burger{color:#fff}
   /* на главной поверх фото большой логотип — маленький в шапке не нужен,
      появится вместе со «стеклянной» шапкой при прокрутке */
+  body[data-page="home"] .hd{position:fixed}
+  body[data-page="home"] main{padding-top:0}
   body[data-page="home"] .hd:not(.hd-solid) .hd-logo{display:none}
   .hd.hd-solid .hd-pill{
     background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.7);
@@ -892,6 +894,7 @@ em{font-style:normal}
 }
 </style>
 <link rel="stylesheet" href="assets/home-circle.css?v=c2">
+<link rel="stylesheet" href="assets/home-window.css?v=w1">
 <link rel="stylesheet" href="assets/new-year.css">
 <link rel="stylesheet" href="assets/new-year-seamless.css">
 <link rel="stylesheet" href="assets/price.css?v=frost2">
@@ -931,35 +934,33 @@ em{font-style:normal}
 <!-- ================= ГЛАВНАЯ ================= -->
 <div class="pg on" id="pg-home">
 
-  <!-- Первый экран -->
-  <section class="lh lhc" aria-labelledby="lh-title">
-    <div class="lhc-grid">
-      <div class="lhc-card">
-        <div class="lhc-top">
-          <p class="lhc-eyebrow" id="lh-eyebrow">Лена Мыльникова</p>
-          <p class="lhc-role" id="lh-role"><span class="lhc-role-a">графический дизайнер</span> <span class="lhc-role-b"><span class="lhc-sep" aria-hidden="true">|</span> ai-креатор</span></p>
-        </div>
-        <h1 class="sr-only" id="lh-title">Лена Мыльникова — графический дизайнер и AI-креатор</h1>
-        <div class="lhc-bottom">
-        <nav class="lhc-dirs" aria-label="Направления">
-          <a href="#/coop">Айдентика</a>
-          <a href="#/coop">Бренд-стратегия</a>
-          <a href="#/coop">Полиграфия</a>
-          <a href="#/coop">Контент и комьюнити</a>
-          <a href="#/coop">Экспо</a>
-        </nav>
-        <div class="lhc-btns">
-          <a class="lhc-main" href="#/portfolio">Смотреть портфолио <span aria-hidden="true">→</span></a>
-          <a class="lhc-ghost" href="#cta" data-scroll="#cta">Обсудить проект</a>
-        </div>
-        </div>
+  <!-- Первый экран: окно с тёплым светом -->
+  <section class="hwin" aria-labelledby="lh-title">
+    <figure class="hwin-bg">
+      <picture>
+        <source media="(max-width:820px)" srcset="assets/img/window-m.webp">
+        <img id="hero-img" src="assets/img/window-d.webp" alt="Ночной заснеженный фасад, в одном окне горит тёплый свет" fetchpriority="high">
+      </picture>
+    </figure>
+    <div class="hwin-shade" aria-hidden="true"></div>
+    <div class="hwin-body">
+      <p class="hwin-eyebrow" id="lh-eyebrow">Лена Мыльникова</p>
+      <h1 class="hwin-h" id="lh-title">В окне <em>зажёгся</em> свет</h1>
+      <p class="hwin-role" id="lh-role"><span class="lhc-role-a">графический дизайнер</span> <span class="lhc-role-b"><span class="lhc-sep" aria-hidden="true">|</span> ai-креатор</span></p>
+      <p class="hwin-sub">Сначала — идея. Потом — свой голос, характер и то свечение, по которому бренд узнают</p>
+      <nav class="hwin-dirs" aria-label="Направления">
+        <a href="#/coop">Айдентика</a>
+        <a href="#/coop">Бренд-стратегия</a>
+        <a href="#/coop">Полиграфия</a>
+        <a href="#/coop">Контент и комьюнити</a>
+        <a href="#/coop">Экспо</a>
+      </nav>
+      <div class="hwin-btns">
+        <a class="hwin-main" href="#/portfolio">Смотреть портфолио <span aria-hidden="true">→</span></a>
+        <a class="hwin-ghost" href="#cta" data-scroll="#cta">Обсудить проект</a>
       </div>
-      <figure class="lhc-photo">
-        <picture>
-          <source media="(max-width:820px)" srcset="assets/img/lena-hero-m.webp">
-          <img id="hero-img" src="assets/img/lena-hero-d.webp" alt="Лена Мыльникова, портрет с розовыми цветами" fetchpriority="high" width="1000" height="1000">
-        </picture>
-      </figure>
+    </div>
+  </section>
     </div>
   </section>
 
@@ -1240,7 +1241,8 @@ em{font-style:normal}
     if(h.alt!=null)im.alt=h.alt;
 
     var def=window.HOME_DEFAULTS,cfg=DATA.home||{};
-    var eb=$('#lh-eyebrow'),role=$('#lh-role');
+    var eb=$('#lh-eyebrow'),role=$('#lh-role'),hh=$('#lh-title');
+    if(hh){var hv=cfg.hero||def.hero||'';if(hv){hh.textContent='';hv.split(/(\*[^*]+\*)/).forEach(function(part){if(!part)return;if(part.charAt(0)==='*'&&part.length>2){var em=document.createElement('em');em.textContent=part.slice(1,-1);hh.append(em)}else{hh.append(document.createTextNode(part))}})}}
     if(eb)eb.textContent=cfg.eyebrow||def.eyebrow;
     if(role){var rv=cfg.role||def.role||'графический дизайнер | ai-креатор';role.textContent='';rv.split('|').forEach(function(part,i){if(i){var sep=document.createElement('span');sep.className='lhc-sep';sep.setAttribute('aria-hidden','true');sep.textContent='|';role.append(sep)}var sp=document.createElement('span');sp.className=i?'lhc-role-b':'lhc-role-a';sp.textContent=part.trim();role.append(sp)})}
     $$('.lhc-dirs a').forEach(function(el,i){
@@ -1373,13 +1375,12 @@ em{font-style:normal}
     });
   });
 
-  /* --- мобильная шапка: прозрачная поверх фото на главной, стеклянная при скролле --- */
-  var hd=$('.hd'),mqMob=matchMedia('(max-width:900px)');
+  /* --- шапка: тёмная поверх окна на главной, обычная при скролле --- */
+  var hd=$('.hd');
   function hdUpd(){
-    if(!mqMob.matches||page!=='home'){hd.classList.remove('hd-solid');return}
-    var hph=$('.hero-ph');
-    var hb=hd.getBoundingClientRect().bottom,pb=hph?hph.getBoundingClientRect().bottom:0;
-    hd.classList.toggle('hd-solid',pb<hb+8);
+    var hw=$('.hwin'),onHome=page==='home'&&!!hw,sc=scrollY||document.documentElement.scrollTop;
+    hd.classList.toggle('on-dark',onHome&&sc<24);
+    hd.classList.toggle('hd-solid',!onHome||sc>=24);
   }
   addEventListener('scroll',hdUpd,{passive:true});
   addEventListener('resize',hdUpd);
