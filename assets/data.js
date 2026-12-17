@@ -328,10 +328,9 @@ window.SITE = {
   },
   "snow": true,
   "hero": {
-    "d": "assets/img/window-facade-d.webp",
-    "m": "assets/img/window-facade-m.webp",
+    "slides": [],
     "ava": "assets/img/lena-round.webp",
-    "alt": "Заснеженный ночной фасад с тёплыми окнами"
+    "alt": "Работы Лены Мыльниковой"
   },
   "snowLevel": "heavy",
   "links": {
@@ -390,6 +389,6 @@ window.SITE = {
   "priceClosing": "Точную стоимость проекта называю после короткого бесплатного созвона или интервью в переписке: нужно понять задачу, объём и формат.",
   "home": {
     "role": "графический дизайнер | ai-креатор",
-    "hero": "В окне *зажёгся* свет"
+    "hero": "Кажется, вам нужен дизайн?\n*Вы по адресу*"
   }
 };

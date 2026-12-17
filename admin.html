@@ -68,6 +68,10 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
 .cov{display:flex;gap:18px;align-items:flex-start;margin-top:8px}
 .cov img{width:180px;height:120px;object-fit:cover;border-radius:12px;background:var(--blue-weak)}
 .cov-round img{width:120px;height:120px;border-radius:50%}
+.hrlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:8px}
+.hslide{position:relative;border-radius:12px;overflow:hidden;background:var(--blue-weak)}
+.hslide img{width:100%;height:96px;object-fit:cover;display:block}
+.hslide-b{display:flex;gap:2px;justify-content:center;padding:4px;background:rgba(255,255,255,.9)}
 .gi{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:14px;padding:10px;margin-top:10px}
 .gi img{width:90px;height:60px;object-fit:cover;border-radius:8px;flex:none;background:var(--blue-weak)}
 .gi input{flex:1}
@@ -144,22 +148,21 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   <!-- ГЛАВНАЯ И ЭТАПЫ -->
   <div class="pane" id="pane-hm" style="display:none">
     <div class="form">
-      <h3>Фон первого экрана</h3>
-      <p class="hint" style="margin-top:8px">Фон первого экрана — то, что видно сразу при открытии. Загружайте исходник в высоком качестве: редактор сам подготовит оптимальный файл, качество сохранится.</p>
-      <label style="margin-top:16px">Компьютер — горизонтальный кадр (16:9)</label>
-      <div class="cov"><img id="hr-d" src="" alt=""><button class="btn btn-lt btn-sm" id="hr-db">Загрузить фото</button></div>
-      <label style="margin-top:18px">Телефон — вертикальный кадр по желанию</label>
-      <div class="cov"><img id="hr-m" src="" alt=""><button class="btn btn-lt btn-sm" id="hr-mb">Загрузить фото</button></div>
+      <h3>Первый экран: слайдшоу из работ</h3>
+      <p class="hint" style="margin-top:8px">Загружайте сюда кадры, которые будут сменяться на первом экране. Рекомендую горизонтальные, от 1600 px по ширине — редактор сам подготовит файл.</p>
+      <label style="margin-top:16px">Кадры слайдшоу</label>
+      <div id="hr-list" class="hrlist"></div>
+      <div class="fact" style="margin-top:10px"><button class="btn btn-lt" id="hr-add">Добавить кадры</button></div>
       <label style="margin-top:18px">Аватарка на первом экране</label>
       <div class="cov cov-round"><img id="hr-av" src="" alt=""><button class="btn btn-lt btn-sm" id="hr-avb">Загрузить аватарку</button></div>
-      <label style="margin-top:18px">Подпись к фото (для поисковиков, необязательно)</label>
-      <input id="hr-alt" placeholder="Ночной заснеженный фасад, в одном окне горит тёплый свет">
-      <div class="fact"><button class="btn btn-lt" id="hr-rst">Вернуть фон по умолчанию</button></div>
+      <label style="margin-top:18px">Подпись к кадрам (для поисковиков, необязательно)</label>
+      <input id="hr-alt" placeholder="Работы Лены Мыльниковой">
+      <div class="fact"><button class="btn btn-lt" id="hr-rst">Вернуть кадры по умолчанию</button></div>
     </div>
     <div class="form">
       <h3>Первый экран</h3>
       <label for="lh-eb">Имя над ролью</label><input id="lh-eb">
-      <label for="lh-hh">Заголовок (одно слово можно выделить звёздочками — *зажёгся*)</label><input id="lh-hh">
+      <label for="lh-hh">Заголовок (перенос строки — Enter, рукописное слово — *в звёздочках*)</label><textarea id="lh-hh" rows="2"></textarea>
       <label for="lh-t">Роль (например, графический дизайнер | ai-креатор)</label><input id="lh-t">
       <div id="lh-edit-dirs"></div>
     </div>
@@ -658,6 +661,35 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   });
 
   /* ================= ГЛАВНАЯ И ЭТАПЫ ================= */
+  function heroSlides(){
+    var h=DATA.hero||(DATA.hero={});
+    if(!h.slides)h.slides=[];
+    return h.slides;
+  }
+  function drawHeroSlides(){
+    var list=heroSlides(),box=$('#hr-list');
+    if(!list.length){
+      box.innerHTML='<p class="hint" style="margin:0">Пока пусто — на первом экране будет один штатный кадр. Добавьте свои работы.</p>';
+      return;
+    }
+    box.innerHTML=list.map(function(src,i){
+      return '<div class="hslide"><img src="'+src+'" alt="">'
+        +'<div class="hslide-b">'
+        +'<button class="icb" data-hs="up" data-i="'+i+'" title="Левее">←</button>'
+        +'<button class="icb" data-hs="dn" data-i="'+i+'" title="Правее">→</button>'
+        +'<button class="icb" data-hs="rm" data-i="'+i+'" title="Убрать">×</button>'
+        +'</div></div>';
+    }).join('');
+    $$('#hr-list [data-hs]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var i=+b.getAttribute('data-i'),a=b.getAttribute('data-hs'),l=heroSlides();
+        if(a==='rm')l.splice(i,1);
+        if(a==='up'&&i>0){var t=l[i-1];l[i-1]=l[i];l[i]=t}
+        if(a==='dn'&&i<l.length-1){var t2=l[i+1];l[i+1]=l[i];l[i]=t2}
+        save(true);drawHeroSlides();
+      });
+    });
+  }
   function drawHm(){
     var ny=Object.assign({},window.NY_DEFAULTS,DATA.ny||{});
     $('#ny-image').src=ny.image||window.NY_DEFAULTS.image;
@@ -665,8 +697,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       var el=$('#ny-'+k);el.value=ny[k];
       el.oninput=function(){(DATA.ny||(DATA.ny={}))[k]=el.value;save(true)};
     });
-    $('#hr-d').src=DATA.hero.d||'assets/img/window-facade-d.webp';
-    $('#hr-m').src=DATA.hero.m||DATA.hero.d||'assets/img/window-facade-m.webp';
+    drawHeroSlides();
     var def=window.HOME_DEFAULTS, cfg=DATA.home||{};
     var hh=$('#lh-hh');hh.value=cfg.hero||def.hero;
     hh.oninput=function(){(DATA.home||(DATA.home={})).hero=hh.value;save(true)};
@@ -711,11 +742,13 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   $('#addst').addEventListener('click',function(){DATA.steps.push({t:'Новый этап',d:''});save(true);drawHm()});
   $('#ny-upload').addEventListener('click',function(){pick(false,function(src){(DATA.ny||(DATA.ny={})).image=src;drawHm();save()})});
   $('#ny-reset').addEventListener('click',function(){if(DATA.ny)delete DATA.ny.image;drawHm();save()});
-  $('#hr-db').addEventListener('click',function(){
-    pick(false,function(src){DATA.hero.d=src;drawHm();save()},null,true);
-  });
-  $('#hr-mb').addEventListener('click',function(){
-    pick(false,function(src){DATA.hero.m=src;drawHm();save()},null,true);
+  $('#hr-add').addEventListener('click',function(){
+    pick(true,null,function(files){
+      var l=heroSlides(),n=0;
+      files.forEach(function(f){
+        squeeze(f,function(src){l.push(src);n++;if(n===files.length){drawHeroSlides();save(true)}},.9);
+      });
+    });
   });
   $('#hr-avb').addEventListener('click',function(){
     pick(false,function(src){DATA.hero.ava=src;drawHm();save()},null,true);
@@ -723,7 +756,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   $('#hr-alt').addEventListener('input',function(){DATA.hero.alt=this.value.trim();save(true)});
   $('#hr-rst').addEventListener('click',function(){
     if(!confirm('Вернуть для первого экрана фото по умолчанию?'))return;
-    delete DATA.hero.d;delete DATA.hero.m;delete DATA.hero.alt;delete DATA.hero.ava;drawHm();save();
+    delete DATA.hero.d;delete DATA.hero.m;delete DATA.hero.alt;delete DATA.hero.ava;DATA.hero.slides=[];drawHm();save();
   });
   $('#ctaeb').addEventListener('input',function(){DATA.cta.eb=this.value;save(true)});
   $('#ctat').addEventListener('input',function(){DATA.cta.title=this.value;save(true)});

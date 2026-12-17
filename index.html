@@ -936,21 +936,17 @@ em{font-style:normal}
 
   <!-- Первый экран: окно с тёплым светом -->
   <section class="hwin" aria-labelledby="lh-title">
-    <div class="hwin-bg">
-      <picture>
-        <source id="hero-src-m" media="(max-width:820px)" srcset="assets/img/window-facade-m.webp">
-        <img id="hero-img" src="assets/img/window-facade-d.webp" alt="Заснеженный ночной фасад с тёплыми окнами" draggable="false">
-      </picture>
-    </div>
+    <div class="hwin-bg" id="hero-slides"></div>
     <div class="hwin-shade" aria-hidden="true"></div>
     <div class="hwin-body">
       <div class="hwin-id">
         <img class="hwin-ava" id="hero-ava" src="assets/img/lena-round.webp" alt="Лена Мыльникова" draggable="false">
-        <p class="hwin-eyebrow" id="lh-eyebrow">Лена Мыльникова</p>
+        <div class="hwin-id-txt">
+          <p class="hwin-eyebrow" id="lh-eyebrow">Лена Мыльникова</p>
+          <p class="hwin-role" id="lh-role"><span class="lhc-role-a">графический дизайнер</span> <span class="lhc-role-b"><span class="lhc-sep" aria-hidden="true">|</span> ai-креатор</span></p>
+        </div>
       </div>
-      <h1 class="hwin-h" id="lh-title">В окне <em>зажёгся</em> свет</h1>
-      <p class="hwin-role" id="lh-role"><span class="lhc-role-a">графический дизайнер</span> <span class="lhc-role-b"><span class="lhc-sep" aria-hidden="true">|</span> ai-креатор</span></p>
-      <p class="hwin-sub">Сначала — идея. Потом — свой голос, характер и то свечение, по которому бренд узнают</p>
+      <h1 class="hwin-h" id="lh-title">Кажется, вам нужен дизайн?<br><em>Вы по адресу</em></h1>
       <nav class="hwin-dirs" aria-label="Направления">
         <a href="#/coop">Айдентика</a>
         <a href="#/coop">Бренд-стратегия</a>
@@ -1238,11 +1234,25 @@ em{font-style:normal}
   /* --- фото на первом экране: из редактора (DATA.hero) или штатное --- */
   function drawHero(){
     var h=DATA.hero||{};
-    var im=$('#hero-img'),so=$('#hero-src-m'),av=$('#hero-ava');
-    if(im&&h.d)im.src=h.d;
-    if(so&&(h.m||h.d))so.srcset=h.m||h.d;
-    if(im&&h.alt!=null)im.alt=h.alt;
+    var box=$('#hero-slides'),av=$('#hero-ava');
     if(av&&h.ava)av.src=h.ava;
+    if(box){
+      var list=(h.slides&&h.slides.length)?h.slides.slice():[];
+      if(!list.length&&h.d)list=[h.d];
+      if(!list.length)list=['assets/img/window-facade-d.webp'];
+      var sig=list.join('|');
+      if(box.getAttribute('data-sig')!==sig){
+        box.setAttribute('data-sig',sig);
+        box.innerHTML='';
+        list.forEach(function(src,i){
+          var im=document.createElement('img');
+          im.className='hs'+(i===0?' on':'');
+          im.src=src;im.alt=h.alt||'';im.draggable=false;
+          box.append(im);
+        });
+        heroSlideRun(box);
+      }
+    }
 
     var def=window.HOME_DEFAULTS,cfg=DATA.home||{};
     var eb=$('#lh-eyebrow'),role=$('#lh-role'),hh=$('#lh-title');
@@ -1253,6 +1263,22 @@ em{font-style:normal}
       var v=(cfg.directions||[])[i]||{};
       el.textContent=v.t||def.directions[i].t;
     });
+  }
+
+  /* --- слайдшоу на первом экране --- */
+  var heroTimer=null;
+  function heroSlideRun(box){
+    if(heroTimer){clearInterval(heroTimer);heroTimer=null}
+    var ims=box.querySelectorAll('.hs');
+    if(ims.length<2)return;
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    var i=0;
+    heroTimer=setInterval(function(){
+      if(document.hidden)return;
+      ims[i].classList.remove('on');
+      i=(i+1)%ims.length;
+      ims[i].classList.add('on');
+    },6000);
   }
 
   /* --- редактируемые блоки: CTA на главной и этапы работы --- */

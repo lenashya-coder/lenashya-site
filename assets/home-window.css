@@ -8,26 +8,30 @@
   background:#10141a;
   isolation:isolate;
 }
-.hwin-bg{position:absolute;inset:0;display:block;overflow:hidden}
-.hwin-bg picture{display:block;width:100%;height:100%}
-.hwin-bg img{
-  width:100%;height:100%;object-fit:cover;object-position:50% 42%;
+.hwin-bg{position:absolute;inset:0;display:block;overflow:hidden;background:#10141a}
+.hwin-bg .hs{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:50% 42%;
   display:block;user-select:none;-webkit-user-drag:none;
-  transform:scale(1.02);
+  opacity:0;transition:opacity 1.2s ease;
 }
-.hwin-id{display:flex;align-items:center;gap:clamp(11px,1.2vw,16px)}
+.hwin-bg .hs.on{opacity:1}
+.hwin-bg .hs:first-child.on{opacity:1}
+.hwin-id{display:flex;align-items:center;gap:clamp(12px,1.3vw,17px)}
 .hwin-ava{
-  width:clamp(52px,4.6vw,66px);height:clamp(52px,4.6vw,66px);
+  width:clamp(56px,5vw,72px);height:clamp(56px,5vw,72px);
   border-radius:50%;object-fit:cover;object-position:50% 34%;
   border:1px solid rgba(246,241,233,.45);
   box-shadow:0 10px 30px rgba(8,11,16,.55);
   flex:none;
 }
+.hwin-id-txt{display:flex;flex-direction:column;gap:5px;min-width:0}
 .hwin-shade{
   position:absolute;inset:0;
   background:
-    linear-gradient(to right,rgba(8,11,16,.82) 0%,rgba(8,11,16,.52) 32%,rgba(8,11,16,.06) 58%,rgba(8,11,16,0) 100%),
-    linear-gradient(to bottom,rgba(9,12,17,.58) 0%,rgba(9,12,17,.1) 24%,rgba(9,12,17,0) 44%,rgba(9,12,17,.5) 74%,rgba(9,12,17,.92) 100%);
+    linear-gradient(to bottom,rgba(6,8,12,.42) 0%,rgba(6,8,12,.3) 40%,rgba(6,8,12,.46) 70%,rgba(6,8,12,.72) 100%),
+    linear-gradient(to right,rgba(6,8,12,.9) 0%,rgba(6,8,12,.72) 34%,rgba(6,8,12,.24) 62%,rgba(6,8,12,.06) 100%),
+    linear-gradient(to bottom,rgba(7,9,14,.78) 0%,rgba(7,9,14,.34) 22%,rgba(7,9,14,.2) 46%,rgba(7,9,14,.62) 76%,rgba(7,9,14,.95) 100%);
 }
 .hwin-body{
   position:relative;z-index:2;
@@ -40,18 +44,18 @@
   color:#f6f1e9;
 }
 .hwin-eyebrow{
-  margin:0;font-size:10.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;
-  color:rgba(246,241,233,.62);
+  margin:0;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(246,241,233,.9);line-height:1.2;
 }
 body .hwin-role{
-  margin:0;font-size:clamp(15px,1.3vw,18px);font-weight:300;letter-spacing:.01em;
-  color:rgba(246,241,233,.74);
+  margin:0;font-size:clamp(13px,1.05vw,15px);font-weight:300;letter-spacing:.01em;
+  color:rgba(246,241,233,.78);line-height:1.25;
 }
 .hwin-role .lhc-sep{color:rgba(246,241,233,.34)}
 .hwin-role .lhc-role-a,.hwin-role .lhc-role-b{color:inherit}
 .hwin-h{
-  margin:clamp(2px,.6vw,8px) 0 clamp(4px,.8vw,10px);
-  max-width:11ch;
+  margin:clamp(6px,1.2vw,14px) 0 clamp(4px,.8vw,10px);
+  max-width:15ch;
   font-family:'Cera Pro',system-ui,sans-serif;
   font-weight:300;font-size:clamp(33px,4.6vw,66px);
   line-height:1;letter-spacing:-.035em;color:#fdfaf5;
