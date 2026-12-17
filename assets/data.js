@@ -330,7 +330,6 @@ window.SITE = {
   "hero": {
     "d": "assets/img/lena-hero-d.webp",
     "m": "assets/img/lena-hero-m.webp",
-    "avatar": "assets/img/lucien-round.webp",
     "alt": "Лена Мыльникова, портрет с розовыми цветами"
   },
   "snowLevel": "heavy",

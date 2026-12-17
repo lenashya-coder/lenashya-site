@@ -144,9 +144,6 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   <div class="pane" id="pane-hm" style="display:none">
     <div class="form">
       <h3>Картинки первого экрана</h3>
-      <label style="margin-top:16px">Рисованная аватарка</label>
-      <div class="cov"><img id="hr-avatar" src="assets/img/lena-avatar.webp" alt="Рисованная аватарка" style="height:84px;width:84px;object-fit:cover;border-radius:50%"><button type="button" class="btn btn-lt btn-sm" id="hr-avatar-add">Загрузить аватарку</button></div>
-      <button type="button" class="btn btn-lt btn-sm" id="hr-avatar-reset">Вернуть исходную аватарку</button>
       <p class="hint" style="margin-top:8px">Главное фото сайта — то, что видно сразу при открытии. Загружайте исходник в высоком качестве: редактор сам подготовит оптимальный файл, качество сохранится.</p>
       <label style="margin-top:16px">Компьютер — фото справа (подойдёт вертикальное)</label>
       <div class="cov"><img id="hr-d" src="" alt=""><button class="btn btn-lt btn-sm" id="hr-db">Загрузить фото</button></div>
@@ -157,11 +154,10 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       <div class="fact"><button class="btn btn-lt" id="hr-rst">Вернуть фото по умолчанию</button></div>
     </div>
     <div class="form">
-      <h3>Заставка с Люсьеном</h3>
+      <h3>Первый экран</h3>
       <label for="lh-eb">Имя над ролью</label><input id="lh-eb">
       <label for="lh-t">Роль (например, графический дизайнер | ai-креатор)</label><input id="lh-t">
       <div id="lh-edit-dirs"></div>
-      <label for="lh-edit-lines">Реплики Люсьена — по одной на строку</label><textarea id="lh-edit-lines"></textarea>
     </div>
     <div class="form">
       <h3>Новогоднее поздравление</h3>
@@ -312,6 +308,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
 <div class="okmsg" id="ok"></div>
 <input type="file" id="fu" accept="image/*" style="display:none">
 <input type="file" id="fum" accept="image/*" multiple style="display:none">
+<input type="file" id="fupdf" accept="application/pdf" style="display:none">
 
 <script src="assets/data.js?v=min1"></script>
 <script src="assets/home.js?v=ice1"></script>
@@ -448,6 +445,10 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       +'<div class="frow"><div><label>Тип работ (необязательно)</label><input id="pf-ty" value="'+esc(w.ty||'')+'" placeholder="Этикетка, упаковка"></div>'
       +'<div><label class="chk" style="margin-top:34px"><input type="checkbox" id="pf-f" '+(w.f?'checked':'')+'> Избранный проект — страница с бесшовной лентой, как на Behance</label></div></div>'
       +'<label>Описание</label><textarea id="pf-d">'+esc(w.d||'')+'</textarea>'
+      +'<div class="frow"><div><label>Ссылка на Behance (необязательно)</label><input id="pf-be" value="'+esc(w.be||'')+'" placeholder="https://www.behance.net/..."></div>'
+      +'<div><label>Ссылка на Dprofile (необязательно)</label><input id="pf-dp" value="'+esc(w.dp||'')+'" placeholder="https://dprofile.ru/..."></div></div>'
+      +'<label>PDF-презентация проекта (необязательно) — показывается на сайте для просмотра, без скачивания</label>'
+      +'<div class="cov"><span id="pf-pdfn" class="hint" style="flex:1;margin:0">'+esc(w.pdf&&w.pdf.pages?('Приложен: '+w.pdf.pages.length+' стр.'+(w.pdf.title?' · '+w.pdf.title:'')):'Файл не приложен')+'</span><button class="btn btn-lt btn-sm" id="pf-pdfb">Загрузить PDF</button>'+(w.pdf?'<button class="btn btn-lt btn-sm" id="pf-pdfx">Убрать</button>':'')+'</div>'
       +'<label>Обложка (карточка в списке)</label>'
       +'<div class="cov"><img id="pf-th" src="'+esc(w.th||'')+'" alt=""><button class="btn btn-lt btn-sm" id="pf-thb">Загрузить обложку</button></div>'
       +'<label id="pf-glab"></label>'
@@ -456,18 +457,25 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       +'<div class="fact"><button class="btn btn-red" id="pf-save">Готово</button><button class="btn btn-lt" id="pf-x">Свернуть</button></div>';
     function updGlab(){
       $('#pf-glab').textContent=w.f
-        ?'Фотографии проекта — сюда загружайте горизонтальные макеты, они выведутся бесшовной лентой без подписей'
-        :'Фотографии проекта и подписи к ним (подпись видна в полноэкранном просмотре)';
+        ?'Фотографии проекта — листаются в слайдшоу, подпись не показывается'
+        :'Фотографии проекта — листаются в слайдшоу, подпись видна под картинкой';
     }
     updGlab();
     drawG();
-    [['pf-t','t'],['pf-c','c'],['pf-ty','ty'],['pf-d','d']].forEach(function(p){
+    [['pf-t','t'],['pf-c','c'],['pf-ty','ty'],['pf-d','d'],['pf-be','be'],['pf-dp','dp']].forEach(function(p){
       $('#'+p[0]).addEventListener('input',function(){w[p[1]]=this.value;save(true);drawListKeep()});
     });
     $('#pf-f').addEventListener('change',function(){w.f=this.checked;save(true);drawListKeep();updGlab();drawG()});
     $('#pf-thb').addEventListener('click',function(){
       pick(false,function(src){w.th=src;$('#pf-th').src=src;save();drawListKeep()});
     });
+    $('#pf-pdfb').addEventListener('click',function(){
+      pickPdf(function(name,pdf){
+        w.pdf=pdf;save();openForm(i);
+      });
+    });
+    var pdfx=$('#pf-pdfx');
+    if(pdfx)pdfx.addEventListener('click',function(){delete w.pdf;save();openForm(i);toast('PDF убран')});
     $('#pf-addg').addEventListener('click',function(){
       pick(true,null,function(files){
         var n=files.length;
@@ -499,6 +507,70 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   }
   function drawListKeep(){var y=scrollY;drawList();scrollTo(0,y)}
   function closeForm(){editI=-1;$('#pform').style.display='none'}
+
+  var pdfCb=null,pdfBusy=false;
+  function pickPdf(cb){
+    if(pdfBusy)return;
+    pdfCb=cb;var inp=$('#fupdf');inp.value='';inp.click();
+  }
+  function loadPdfLib(cb){
+    if(window.pdfjsLib)return cb();
+    var sc=document.createElement('script');
+    sc.src='assets/vendor/pdf.min.js';
+    sc.onload=function(){
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc='assets/vendor/pdf.worker.min.js';
+      cb();
+    };
+    document.head.append(sc);
+  }
+  function renderPdfPages(file,cb,err){
+    var rd=new FileReader();
+    rd.onload=function(){
+      loadPdfLib(function(){
+        var task=window.pdfjsLib.getDocument({data:new Uint8Array(rd.result)});
+        task.promise.then(function(doc){
+          var total=Math.min(doc.numPages,60),out=[],n=0;
+          function next(){
+            if(n>=total){
+              if(!out.length){err('Не удалось прочитать страницы');return}
+              cb(file.name.replace(/\.pdf$/i,''),out,doc.numPages);
+              return;
+            }
+            doc.getPage(n+1).then(function(page){
+              var v1=page.getViewport({scale:1});
+              var scale=Math.min(1.6,1400/v1.width);
+              var v=page.getViewport({scale:scale});
+              var cv=document.createElement('canvas');
+              cv.width=Math.round(v.width);cv.height=Math.round(v.height);
+              page.render({canvasContext:cv.getContext('2d'),viewport:v}).promise.then(function(){
+                out.push(cv.toDataURL('image/jpeg',0.78));
+                n++;setTimeout(next,0);
+              }).catch(function(){n++;setTimeout(next,0)});
+            }).catch(function(){n++;setTimeout(next,0)});
+          }
+          next();
+        }).catch(function(){err('Не удалось открыть PDF')});
+      });
+    };
+    rd.onerror=function(){err('Файл не читается')};
+    rd.readAsArrayBuffer(file);
+  }
+  $('#fupdf').addEventListener('change',function(){
+    var f=this.files&&this.files[0];if(!f||!pdfCb)return;
+    if(f.size>25*1024*1024){toast('PDF больше 25 МБ');return}
+    var cb=pdfCb;pdfCb=null;pdfBusy=true;
+    toast('Готовлю страницы презентации');
+    renderPdfPages(f,function(title,pages,n){
+      pdfBusy=false;
+      var kb=Math.round(pages.join('').length/1024);
+      if(kb>6000){
+        toast('Страницы вышли тяжёлыми ('+Math.round(kb/1024)+' МБ). Сожмите PDF и загрузите снова');
+        return;
+      }
+      cb(title,{title:title,pages:pages,total:n});
+      toast('Презентация приложена: '+pages.length+' стр.');
+    },function(msg){pdfBusy=false;toast(msg)});
+  });
 
   var pickCb=null,pickFilesCb=null,pickHQf=false;
   function pick(multi,one,many,hq){
@@ -589,7 +661,6 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       var el=$('#ny-'+k);el.value=ny[k];
       el.oninput=function(){(DATA.ny||(DATA.ny={}))[k]=el.value;save(true)};
     });
-    $('#hr-avatar').src=DATA.hero.avatar||'assets/img/lucien-round.webp';
     $('#hr-d').src=DATA.hero.d||'assets/img/lena-hero-d.webp';
     $('#hr-m').src=DATA.hero.m||DATA.hero.d||'assets/img/lena-hero-m.webp';
     var def=window.HOME_DEFAULTS, cfg=DATA.home||{};
@@ -605,8 +676,6 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       el.oninput=function(){var h=DATA.home||(DATA.home={});var d=h.directions||(h.directions=[]);(d[i]||(d[i]={}))[key]=el.value;save(true)};
       dirs.append(label,el);
     })});
-    var lines=$('#lh-edit-lines');lines.value=(cfg.lucien||def.lucien).join('\n');
-    lines.oninput=function(){(DATA.home||(DATA.home={})).lucien=lines.value.split('\n').map(function(v){return v.trim()}).filter(Boolean);save(true)};
     $('#hr-alt').value=DATA.hero.alt||'';
     $('#ctaeb').value=DATA.cta.eb||'';
     $('#ctat').value=DATA.cta.title||'';
@@ -635,8 +704,6 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   $('#addst').addEventListener('click',function(){DATA.steps.push({t:'Новый этап',d:''});save(true);drawHm()});
   $('#ny-upload').addEventListener('click',function(){pick(false,function(src){(DATA.ny||(DATA.ny={})).image=src;drawHm();save()})});
   $('#ny-reset').addEventListener('click',function(){if(DATA.ny)delete DATA.ny.image;drawHm();save()});
-  $('#hr-avatar-add').addEventListener('click',function(){pick(false,function(src){DATA.hero.avatar=src;drawHm();save()},null,true)});
-  $('#hr-avatar-reset').addEventListener('click',function(){delete DATA.hero.avatar;drawHm();save()});
   $('#hr-db').addEventListener('click',function(){
     pick(false,function(src){DATA.hero.d=src;drawHm();save()},null,true);
   });

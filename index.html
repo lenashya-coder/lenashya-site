@@ -190,7 +190,7 @@ em{font-style:normal}
 .hero-swipe{display:none}
 @media (prefers-reduced-motion:reduce){.hero-swipe{animation:none}}
 
-/* ===== Новогодний блок с Люсьеном ===== */
+/* ===== Новогодний блок ===== */
 .ny{
   position:relative;
   margin-top:44px;
@@ -476,6 +476,37 @@ em{font-style:normal}
 .pj-g{margin-top:48px;display:flex;flex-direction:column}
 .pj-g figure{margin:0}
 .pj-g img{width:100%;display:block;background:var(--blue-weak)}
+/* ===== Слайдшоу проекта ===== */
+.pjs{margin-top:40px}
+.pjs-stage{position:relative;border-radius:18px;overflow:hidden;background:var(--blue-grad);aspect-ratio:16/10;touch-action:pan-y}
+.pjs-stage img{width:100%;height:100%;object-fit:contain;display:block;background:#f7f4ef;transition:opacity .25s}
+.pjs-stage.pjs-page{aspect-ratio:auto;background:#eae4dc;display:flex;justify-content:center;align-items:center;padding:clamp(10px,1.4vw,20px);max-height:76vh}
+.pjs-stage.pjs-page img{width:auto;max-width:100%;height:auto;max-height:74vh;object-fit:contain}
+.pjs-arrow{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,opacity .2s;box-shadow:0 8px 22px rgba(40,60,90,.16)}
+.pjs-arrow:hover{background:var(--red);color:#fff}
+.pjs-arrow[disabled]{opacity:.35;cursor:default}
+.pjs-arrow.prev{left:14px}
+.pjs-arrow.next{right:14px}
+.pjs-arrow svg{width:20px;height:20px}
+.pjs-count{position:absolute;right:14px;bottom:14px;background:rgba(42,26,22,.6);color:#fff;border-radius:999px;padding:6px 13px;font-size:12px;letter-spacing:.1em}
+.pjs-cap{margin-top:14px;font-size:14px;color:var(--ink-soft);min-height:20px}
+.pjs-dots{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.pjs-dot{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(65,86,111,.25);cursor:pointer;transition:background .2s,transform .2s}
+.pjs-dot.on{background:var(--red);transform:scale(1.3)}
+.pj-links{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.pj-link{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.pj-link.be{background:var(--grad-red);color:#fff;box-shadow:0 10px 24px rgba(95,13,27,.22)}
+.pj-link.dp{background:var(--blue-grad);color:var(--ink);border:1px solid rgba(65,86,111,.16)}
+.pj-link:hover{transform:translateY(-2px)}
+.pj-link svg{width:15px;height:15px}
+.pj-sec{margin-top:52px;font-weight:300;font-size:clamp(22px,2vw,30px);letter-spacing:.02em}
+.pj-sec-sub{margin-top:8px;font-size:13.5px;color:var(--ink-soft)}
+@media(max-width:640px){
+ .pjs-stage{aspect-ratio:3/2;border-radius:14px}
+ .pjs-arrow{width:42px;height:42px}
+ .pjs-arrow.prev{left:8px}.pjs-arrow.next{right:8px}
+ .pj-link{padding:13px 18px;font-size:10.5px}
+}
 .pj-nav{margin-top:64px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .pj-nl{
   display:flex;flex-direction:column;gap:8px;max-width:46%;
@@ -860,7 +891,7 @@ em{font-style:normal}
   .nosvc{padding:40px 24px}
 }
 </style>
-<link rel="stylesheet" href="assets/home-circle.css?v=c1">
+<link rel="stylesheet" href="assets/home-circle.css?v=c2">
 <link rel="stylesheet" href="assets/new-year.css">
 <link rel="stylesheet" href="assets/new-year-seamless.css">
 <link rel="stylesheet" href="assets/price.css?v=frost2">
@@ -905,10 +936,6 @@ em{font-style:normal}
     <div class="lhc-grid">
       <div class="lhc-card">
         <div class="lhc-top">
-          <div class="lhc-lucien">
-            <button type="button" id="lh-talk" aria-label="Поговорить с Люсьеном" aria-controls="lh-say" aria-expanded="false"><img class="lhc-avatar" id="lh-avatar" src="assets/img/lucien-avatar.webp" alt="Люсьен — кролик в синем свитере" width="88" height="88" draggable="false"></button>
-            <p id="lh-say" class="lh-say" role="status"></p>
-          </div>
           <p class="lhc-eyebrow" id="lh-eyebrow">Лена Мыльникова</p>
           <p class="lhc-role" id="lh-role"><span class="lhc-role-a">графический дизайнер</span> <span class="lhc-role-b"><span class="lhc-sep" aria-hidden="true">|</span> ai-креатор</span></p>
         </div>
@@ -945,11 +972,11 @@ em{font-style:normal}
       <span class="ny-fl ny-f3" aria-hidden="true">✦</span>
       <div class="ny-txt">
         <h2 id="ny-title">Волшебству быть!</h2>
-        <p id="ny-message">Люсьен уже на пороге Нового года. Пусть в 2027-м откроются нужные двери, а то, что давно задумано, случится — как по волшебству!</p>
+        <p id="ny-message">Новый год уже на пороге. Пусть в 2027-м откроются нужные двери, а то, что давно задумано, случится — как по волшебству!</p>
         <p class="ny-bold" id="ny-signoff">С наступающим 2027 годом и Рождеством!</p>
       </div>
       <div class="ny-img">
-        <img id="ny-image" src="assets/img/lucien-winter-door.webp" alt="Люсьен в синем свитере на заснеженной лестнице у золотой двери" loading="lazy">
+        <img id="ny-image" src="assets/img/ny-winter-door.webp" alt="Заснеженная лестница у золотой двери — новогодняя иллюстрация" loading="lazy">
       </div>
     </div>
   </section>
@@ -1210,7 +1237,6 @@ em{font-style:normal}
     var im=$('#hero-img'),so=$('#hero-src-m');
     if(!im)return;
     if(h.d)im.src=h.round||h.d;
-    if(h.avatar)$('#lh-avatar').src=h.avatar;
     if(h.alt!=null)im.alt=h.alt;
 
     var def=window.HOME_DEFAULTS,cfg=DATA.home||{};
@@ -1221,12 +1247,6 @@ em{font-style:normal}
       var v=(cfg.directions||[])[i]||{};
       el.textContent=v.t||def.directions[i].t;
     });
-    var btn=$('#lh-talk'),say=$('#lh-say'),lines=Array.isArray(cfg.lucien)?cfg.lucien.filter(Boolean):[];
-    if(!lines.length)lines=def.lucien;
-    var count=0,timer;
-    function hide(){clearTimeout(timer);say.textContent='';btn.setAttribute('aria-expanded','false')}
-    btn.addEventListener('click',function(){clearTimeout(timer);say.textContent=lines[count++%lines.length];btn.setAttribute('aria-expanded','true');timer=setTimeout(hide,4200)});
-    document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
   }
 
   /* --- редактируемые блоки: CTA на главной и этапы работы --- */
@@ -1460,20 +1480,103 @@ em{font-style:normal}
     if(!w){location.hash='#/portfolio';return}
     document.title=w.t+' — lenashya';
     var pills='<span class="pl">'+esc(w.c)+'</span>'+(w.ty?'<span class="pl">'+esc(w.ty)+'</span>':'');
-    var g=(w.g||[]).map(function(item){
-      return '<figure class="rv"><img src="'+esc(item.src)+'" alt="'+esc(w.t)+'" loading="lazy" draggable="false"></figure>';
-    }).join('');
+    var gal=(w.g||[]).filter(function(x){return x&&x.src});
     var pI=(i-1+DATA.projects.length)%DATA.projects.length,nI=(i+1)%DATA.projects.length;
+    var links='';
+    if(w.be)links+='<a class="pj-link be" href="'+esc(w.be)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 7.5c1.9 0 3.3 1.1 3.3 2.9 0 1-.5 1.7-1.2 2.1.9.4 1.5 1.2 1.5 2.3 0 1.9-1.5 3-3.6 3H4V7.5h5.5Zm-2.9 4.1h2.6c.8 0 1.3-.4 1.3-1.1 0-.7-.5-1.1-1.3-1.1H6.6v2.2Zm0 4.4h2.8c.9 0 1.4-.4 1.4-1.2s-.5-1.2-1.4-1.2H6.6v2.4ZM19 12.9c0-2.2-1.5-3.9-3.8-3.9-2.4 0-4 1.7-4 4.3s1.6 4.3 4.1 4.3c2 0 3.4-1 3.6-2.6h-2c-.2.5-.7.8-1.5.8-1 0-1.7-.6-1.8-1.7h5.4c0-.4 0-.8 0-1.2Zm-5.4-.6c.2-1 .8-1.5 1.6-1.5.9 0 1.5.6 1.6 1.5h-3.2Z"/></svg>Смотреть на Behance</a>';
+    if(w.dp)links+='<a class="pj-link dp" href="'+esc(w.dp)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 7h5.3c2 0 3.3 1 3.3 2.7 0 .9-.4 1.6-1.1 2 .9.4 1.5 1.2 1.5 2.3 0 1.9-1.4 3-3.6 3H4V7Zm2.4 4h2.4c.7 0 1.1-.4 1.1-1s-.4-1-1.1-1H6.4v2Zm0 4.3h2.6c.8 0 1.3-.4 1.3-1.1s-.5-1.1-1.3-1.1H6.4v2.2ZM15.7 7.6h5v1.4h-5V7.6Zm2.5 3.2c2.2 0 3.6 1.6 3.6 4v.5h-5.2c.1 1 .8 1.6 1.8 1.6.7 0 1.2-.3 1.4-.8h1.9c-.3 1.6-1.7 2.6-3.4 2.6-2.3 0-3.9-1.7-3.9-4s1.6-3.9 3.8-3.9Zm0 1.6c-.9 0-1.5.5-1.6 1.4h3.2c-.1-.9-.7-1.4-1.6-1.4Z"/></svg>Смотреть на Dprofile</a>';
+
+    var slide='';
+    if(gal.length){
+      slide='<div class="pjs" id="pjs">'
+        +'<div class="pjs-stage">'
+        +'<img id="pjs-img" src="'+esc(gal[0].src)+'" alt="'+esc(w.t)+'" draggable="false">'
+        +'<button class="pjs-arrow prev" id="pjs-prev" type="button" aria-label="Предыдущая картинка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>'
+        +'<button class="pjs-arrow next" id="pjs-next" type="button" aria-label="Следующая картинка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>'
+        +'<span class="pjs-count" id="pjs-count">1 / '+gal.length+'</span>'
+        +'</div>'
+        +'<p class="pjs-cap" id="pjs-cap"></p>'
+        +(gal.length>1?'<div class="pjs-dots" id="pjs-dots">'+gal.map(function(_,k){return '<button class="pjs-dot'+(k?'':' on')+'" type="button" data-k="'+k+'" aria-label="Картинка '+(k+1)+'"></button>'}).join('')+'</div>':'')
+        +'</div>';
+    }
+
+    var pdf='';
+    if(w.pdf&&w.pdf.pages&&w.pdf.pages.length){
+      pdf='<h2 class="pj-sec">Презентация проекта</h2>'
+        +'<p class="pj-sec-sub">Листайте страницы прямо на сайте</p>'
+        +'<div class="pjs"><div class="pjs-stage pjs-page">'
+        +'<img id="pdf-img" src="'+esc(w.pdf.pages[0])+'" alt="Страница презентации проекта" draggable="false">'
+        +'<button class="pjs-arrow prev" id="pdf-prev" type="button" aria-label="Предыдущая страница" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>'
+        +'<button class="pjs-arrow next" id="pdf-next" type="button" aria-label="Следующая страница"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>'
+        +'<span class="pjs-count" id="pdf-count">1 / '+w.pdf.pages.length+'</span>'
+        +'</div></div>';
+    }
+
     $('#pj').innerHTML=
       '<a class="pj-back" href="#/portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg>Все работы</a>'
       +'<h1 class="pj-h">'+esc(w.t)+'</h1>'
       +'<div class="pj-pills">'+pills+'</div>'
       +(w.d?'<p class="pj-d">'+esc(w.d)+'</p>':'')
-      +'<div class="pj-g">'+g+'</div>'
+      +(links?'<div class="pj-links">'+links+'</div>':'')
+      +slide
+      +pdf
       +'<div class="pj-nav">'
       +'<a class="pj-nl" href="#/project/'+pI+'"><small>Предыдущий проект</small><b>'+esc(DATA.projects[pI].t)+'</b></a>'
       +'<a class="pj-nl next" href="#/project/'+nI+'"><small>Следующий проект</small><b>'+esc(DATA.projects[nI].t)+'</b></a>'
       +'</div>';
+
+    initSlides(gal);
+    if(w.pdf&&w.pdf.pages&&w.pdf.pages.length)initPdf(w.pdf);
+  }
+
+  /* слайдшоу: стрелки, точки, свайп, клавиши */
+  function initSlides(gal){
+    if(!gal.length)return;
+    var k=0,im=$('#pjs-img'),cap=$('#pjs-cap'),cnt=$('#pjs-count'),
+        prev=$('#pjs-prev'),next=$('#pjs-next'),dots=$$('#pjs-dots .pjs-dot');
+    function upd(){
+      im.src=gal[k].src;
+      cap.textContent=gal[k].cap||'';
+      if(cnt)cnt.textContent=(k+1)+' / '+gal.length;
+      if(prev)prev.disabled=k===0;
+      if(next)next.disabled=k===gal.length-1;
+      dots.forEach(function(d,x){d.classList.toggle('on',x===k)});
+    }
+    function go(n){k=Math.max(0,Math.min(gal.length-1,n));upd()}
+    if(prev)prev.addEventListener('click',function(){go(k-1)});
+    if(next)next.addEventListener('click',function(){go(k+1)});
+    dots.forEach(function(d){d.addEventListener('click',function(){go(+d.getAttribute('data-k'))})});
+    var x0=null;
+    var st=$('.pjs-stage');
+    if(st){
+      st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+      st.addEventListener('touchend',function(e){
+        if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;
+        if(Math.abs(dx)>40)go(dx<0?k+1:k-1);
+      },{passive:true});
+    }
+    document.addEventListener('keydown',function(e){
+      if(!$('#pjs'))return;
+      if(e.key==='ArrowLeft')go(k-1);
+      if(e.key==='ArrowRight')go(k+1);
+    });
+    upd();
+  }
+
+  /* просмотр презентации: только картинки страниц, файла на сайте нет */
+  function initPdf(pdf){
+    var pages=(pdf&&pdf.pages)||[];
+    if(!pages.length)return;
+    var k=0,im=$('#pdf-img'),cnt=$('#pdf-count'),prev=$('#pdf-prev'),next=$('#pdf-next');
+    function upd(){
+      im.src=pages[k];
+      if(cnt)cnt.textContent=(k+1)+' / '+pages.length;
+      if(prev)prev.disabled=k===0;
+      if(next)next.disabled=k===pages.length-1;
+    }
+    if(prev)prev.addEventListener('click',function(){if(k>0){k--;upd()}});
+    if(next)next.addEventListener('click',function(){if(k<pages.length-1){k++;upd()}});
+    upd();
   }
 
   /* ================= ПОЛИТИКА ================= */
