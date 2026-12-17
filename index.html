@@ -313,9 +313,6 @@ em{font-style:normal}
 .wc-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(40,60,90,.14)}
 .wc-btn.be{background:var(--grad-red);color:#fff;border-color:transparent}
 .wc-btn svg{width:13px;height:13px;flex:none}
-.wcard-ribbon{position:absolute;top:0;left:18px;z-index:2;padding:9px 12px 11px;background:linear-gradient(145deg,#8f263b,#6f172b);color:#fff8f1;font-size:9px;line-height:1;letter-spacing:.09em;text-transform:uppercase;box-shadow:0 4px 12px #4a17201f;border-radius:0 0 5px 5px}
-.wcard-ribbon:after{content:"";position:absolute;bottom:-5px;left:0;width:100%;height:6px;background:linear-gradient(135deg,#6f172b 50%,transparent 51%) left/50% 100% no-repeat,linear-gradient(225deg,#6f172b 50%,transparent 51%) right/50% 100% no-repeat}
-.wcard-ribbon .heart{font-size:11px;margin-right:4px}
 .wcard-cov img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .wcard:hover .wcard-cov img{transform:scale(1.04)}
 .wcard-info{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:30px 32px}
@@ -449,20 +446,6 @@ em{font-style:normal}
 .pf-cov img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .pf-card:hover .pf-cov img{transform:scale(1.04)}
 
-.pf-star{
-  position:absolute;top:0;left:18px;z-index:2;
-  display:inline-flex;align-items:center;
-  padding:9px 12px 11px;
-  background:linear-gradient(145deg,#8f263b,#6f172b);color:#fff8f1;
-  border-radius:0 0 5px 5px;
-  font-size:9px;font-weight:500;line-height:1;letter-spacing:.09em;text-transform:uppercase;
-  box-shadow:0 4px 12px rgba(74,23,32,.12);
-}
-.pf-star:after{
-  content:"";position:absolute;bottom:-5px;left:0;width:100%;height:6px;
-  background:linear-gradient(135deg,#6f172b 50%,transparent 51%) left/50% 100% no-repeat,linear-gradient(225deg,#6f172b 50%,transparent 51%) right/50% 100% no-repeat;
-}
-.pf-star .heart{font-size:11px;margin-right:4px;line-height:1}
 
 .pf-info{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:26px 30px}
 .pf-name{font-size:20px;font-weight:500;line-height:1.2}
@@ -1474,7 +1457,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
       : '<img class="wc-s on" src="'+esc(first)+'" alt="'+esc(w.t)+'" loading="lazy" draggable="false">';
     var btns=cardBtns(w,i);
     return '<div class="wcard" data-i="'+i+'">'
-      +'<div class="wcard-cov">'+(w.f?'<span class="wcard-ribbon"><span class="heart">♥</span> Избранный проект</span>':'')
+      +'<div class="wcard-cov">'
       +slides
       +(gal.length>1?'<span class="wc-bar" aria-hidden="true"><i></i></span>':'')
       +'</div>'
@@ -1577,7 +1560,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
         +gal.slice(1).map(function(g){return '<img class="wc-s" src="'+esc(g.src)+'" alt="" loading="lazy" draggable="false">'}).join('');
       var btns=cardBtns(w,i);
       return '<div class="pf-card" data-i="'+i+'">'
-        +'<span class="pf-cov">'+(w.f?'<span class="pf-star"><span class="heart">♥</span> Избранный проект</span>':'')
+        +'<span class="pf-cov">'
         +slides
         +(gal.length>1?'<span class="wc-bar" aria-hidden="true"><i></i></span>':'')
         +'</span>'
