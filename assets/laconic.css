@@ -1,0 +1,93 @@
+/* Лаконичные проекты на главной: белое поле, крупный заголовок, скруглённые кадры */
+#projects{padding-top:clamp(8px,1.6vw,20px)}
+#projects .works-head{
+  margin-top:clamp(52px,6.6vw,92px);
+  align-items:flex-end;gap:20px;
+}
+#projects .works-title{
+  font-family:'Cera Pro',system-ui,sans-serif;
+  font-weight:600;font-size:clamp(34px,4.3vw,56px);line-height:1;
+  letter-spacing:-.035em;text-transform:none;color:#12151a;
+}
+#projects .works-title .scr{
+  font-family:inherit;font-style:normal;font-weight:inherit;
+  font-size:1em;letter-spacing:inherit;color:inherit;text-transform:none;
+}
+#projects .works-nav{gap:10px}
+#projects .works-nav .btn-red{
+  background:#f0f1f3;color:#12151a;box-shadow:none;
+  padding:15px 26px;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;
+  border-radius:999px;transition:background-color .2s,transform .2s;
+}
+#projects .works-nav .btn-red:hover{background:#e7e9ec;transform:none;box-shadow:none}
+#projects .car-btn{
+  width:46px;height:46px;padding:0;border-radius:50%;
+  background:#fff;color:#12151a;border:1px solid #e2e5e9;
+  font-size:0;letter-spacing:0;text-transform:none;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+#projects .car-btn::before{content:'→';font-size:16px;line-height:1}
+#projects #car-prev::before{content:'←'}
+#projects .car-btn:hover{background:#f4f5f7;transform:none}
+#projects .car-btn[disabled]{opacity:.35}
+
+#projects .works-track{
+  margin-top:clamp(22px,2.6vw,34px);
+  gap:clamp(18px,2vw,30px);
+  padding-bottom:0;
+}
+#projects .wcard{
+  flex:0 0 min(46%,520px);
+  background:transparent;border-radius:0;overflow:visible;
+}
+#projects .wcard:hover{transform:none;box-shadow:none}
+#projects .wcard-cov{
+  border-radius:clamp(18px,1.6vw,26px);
+  overflow:hidden;background:#f1f2f4;
+}
+#projects .wcard:hover .wcard-cov img{transform:scale(1.02)}
+#projects .wc-bar{display:none}
+#projects .wcard-info{
+  display:block;padding:18px 2px 0;
+}
+#projects .wcard-name{
+  font-family:'Cera Pro',system-ui,sans-serif;
+  font-size:clamp(17px,1.35vw,21px);font-weight:500;line-height:1.3;
+  letter-spacing:-.01em;color:#12151a;
+}
+#projects .wcard-tag{
+  margin-top:6px;font-size:12px;font-weight:400;letter-spacing:.02em;
+  text-transform:none;color:#8d9298;
+}
+#projects .wcard-btns{padding:14px 0 0;gap:8px}
+#projects .wc-btn{
+  padding:10px 16px;border-radius:999px;font-size:11px;letter-spacing:.06em;
+  text-transform:none;background:#f2f3f5;color:#2c3138;border:1px solid transparent;
+}
+#projects .wc-btn:hover{background:#e8eaed;box-shadow:none;transform:none}
+#projects .wc-btn.be{background:#12151a;color:#fff}
+#projects .wc-btn.be:hover{background:#282d34}
+
+@media (max-width:900px){
+  #projects .wcard{flex:0 0 78%}
+}
+@media (max-width:760px){
+  #projects .works-head{flex-direction:column;align-items:flex-start;gap:16px}
+  #projects .works-title{text-align:left}
+  #projects .works-nav{width:100%;justify-content:flex-start;gap:8px}
+  #projects .works-nav .btn-red{margin-right:auto}
+}
+@media (max-width:560px){
+  #projects .works-title{font-size:31px}
+  #projects .works-nav .btn-red{padding:13px 22px;font-size:13px}
+  #projects .car-btn{width:42px;height:42px}
+  #projects .wcard{flex:0 0 86%}
+}
+
+@media (max-width:760px){
+  #projects .works-nav{flex:none;order:0}
+  #projects .works-nav .btn-red{flex:none;width:auto;order:0}
+  #projects .works-nav .car-btn{flex:0 0 44px;width:44px;height:44px;order:0}
+  #projects .works-nav{width:100%;flex-wrap:nowrap;justify-content:flex-start;gap:8px}
+  #projects .works-nav .btn-red{margin-right:auto}
+}
