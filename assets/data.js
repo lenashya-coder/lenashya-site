@@ -91,19 +91,8 @@ window.SITE = {
    ],
    "pdf": {
     "title": "ДНК ФАКТОРИ — кейс",
-    "pages": [
-     "assets/pdf/dnk/dnk-01.jpg",
-     "assets/pdf/dnk/dnk-02.jpg",
-     "assets/pdf/dnk/dnk-03.jpg",
-     "assets/pdf/dnk/dnk-04.jpg",
-     "assets/pdf/dnk/dnk-05.jpg",
-     "assets/pdf/dnk/dnk-06.jpg",
-     "assets/pdf/dnk/dnk-07.jpg",
-     "assets/pdf/dnk/dnk-08.jpg",
-     "assets/pdf/dnk/dnk-09.jpg",
-     "assets/pdf/dnk/dnk-10.jpg",
-     "assets/pdf/dnk/dnk-11.jpg"
-    ]
+    "src": "assets/pdf/dnk/dnk-faktori.pdf",
+    "total": 11
    },
    "be": "https://www.behance.net/elenamylnikova",
    "dp": "https://dprofile.ru/lenashya"

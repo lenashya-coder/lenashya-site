@@ -1433,19 +1433,45 @@ button.pj-link{cursor:pointer;font-family:inherit}
     $$(root+' .wc-pdf').forEach(function(b){
       b.addEventListener('click',function(){
         var w=DATA.projects[+b.getAttribute('data-i')];
-        if(!w||!w.pdf)return;
-        glbOpen(w.pdf.pages.map(function(src,k){
-          return{src:src,cap:'Страница '+(k+1)+' из '+w.pdf.pages.length,cat:'Презентация проекта',title:w.t}
-        }),0);
+        if(w)openPdf(w);
       });
     });
   }
   function cardBtns(w,i){
     var b='';
-    if(w.be)b+='<a class="wc-btn be" href="'+esc(w.be)+'" target="_blank" rel="noopener">'+IC_BE+'Behance</a>';
-    if(w.dp)b+='<a class="wc-btn" href="'+esc(w.dp)+'" target="_blank" rel="noopener">'+IC_DP+'Dprofile</a>';
-    if(w.pdf&&w.pdf.pages&&w.pdf.pages.length)b+='<button class="wc-btn wc-pdf" type="button" data-i="'+i+'">'+IC_ON+'Смотреть онлайн</button>';
+    if(w.be)b+='<a class="wc-btn be" href="'+esc(w.be)+'" target="_blank" rel="noopener">Смотреть на Behance</a>';
+    if(w.dp)b+='<a class="wc-btn" href="'+esc(w.dp)+'" target="_blank" rel="noopener">Смотреть на Dprofile</a>';
+    if(hasPdf(w))b+='<button class="wc-btn wc-pdf" type="button" data-i="'+i+'">Смотреть онлайн</button>';
     return b;
+  }
+  function hasPdf(w){
+    return !!(w&&w.pdf&&((w.pdf.src)||(w.pdf.pages&&w.pdf.pages.length)));
+  }
+  /* PDF, загруженный в админке, открываем как файл: blob-ссылка в новой вкладке */
+  function openPdf(w){
+    if(!hasPdf(w))return;
+    if(w.pdf.src&&!/^data:/.test(w.pdf.src)){
+      var a=document.createElement('a');
+      a.href=w.pdf.src;a.target='_blank';a.rel='noopener';
+      document.body.appendChild(a);a.click();a.remove();
+      return;
+    }
+    if(w.pdf.src){
+      try{
+        var parts=w.pdf.src.split(','),mime=(parts[0].match(/:(.*?);/)||[])[1]||'application/pdf';
+        var bin=atob(parts[1]),n=bin.length,arr=new Uint8Array(n);
+        for(var k=0;k<n;k++)arr[k]=bin.charCodeAt(k);
+        var url=URL.createObjectURL(new Blob([arr],{type:mime}));
+        var a=document.createElement('a');
+        a.href=url;a.target='_blank';a.rel='noopener';
+        document.body.appendChild(a);a.click();a.remove();
+        setTimeout(function(){URL.revokeObjectURL(url)},60000);
+        return;
+      }catch(e){}
+    }
+    glbOpen(w.pdf.pages.map(function(src,k){
+      return{src:src,cap:'Страница '+(k+1)+' из '+w.pdf.pages.length,cat:'Презентация проекта',title:w.t}
+    }),0);
   }
   function figCard(i){
     var w=DATA.projects[i];
@@ -1462,7 +1488,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
       +(gal.length>1?'<span class="wc-bar" aria-hidden="true"><i></i></span>':'')
       +'</div>'
       +'<div class="wcard-info"><div><div class="wcard-name">'+esc(w.t)+'</div>'
-      +'<div class="wcard-tag">'+esc(w.c)+(w.ty?' · '+esc(w.ty):'')+(gal.length?' · '+gal.length+' фото':'')+'</div></div>'
+      +'<div class="wcard-tag">'+esc(w.c)+(w.ty?' · '+esc(w.ty):'')+'</div></div>'
       +'</div>'
       +(btns?'<div class="wcard-btns">'+btns+'</div>':'')
       +'</div>';
@@ -1565,7 +1591,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
         +(gal.length>1?'<span class="wc-bar" aria-hidden="true"><i></i></span>':'')
         +'</span>'
         +'<span class="pf-info"><span><span class="pf-name">'+esc(w.t)+'</span>'
-        +'<span class="pf-tag" style="display:block">'+esc(w.c)+(gal.length?' · '+gal.length+' фото':'')+'</span></span>'
+        +'<span class="pf-tag" style="display:block">'+esc(w.c)+'</span></span>'
         +'</span>'
         +(btns?'<div class="wcard-btns">'+btns+'</div>':'')
         +'</div>';
@@ -1583,9 +1609,9 @@ button.pj-link{cursor:pointer;font-family:inherit}
     var gal=(w.g||[]).filter(function(x){return x&&x.src});
     var pI=(i-1+DATA.projects.length)%DATA.projects.length,nI=(i+1)%DATA.projects.length;
     var links='';
-    if(w.be)links+='<a class="pj-link be" href="'+esc(w.be)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 7.5c1.9 0 3.3 1.1 3.3 2.9 0 1-.5 1.7-1.2 2.1.9.4 1.5 1.2 1.5 2.3 0 1.9-1.5 3-3.6 3H4V7.5h5.5Zm-2.9 4.1h2.6c.8 0 1.3-.4 1.3-1.1 0-.7-.5-1.1-1.3-1.1H6.6v2.2Zm0 4.4h2.8c.9 0 1.4-.4 1.4-1.2s-.5-1.2-1.4-1.2H6.6v2.4ZM19 12.9c0-2.2-1.5-3.9-3.8-3.9-2.4 0-4 1.7-4 4.3s1.6 4.3 4.1 4.3c2 0 3.4-1 3.6-2.6h-2c-.2.5-.7.8-1.5.8-1 0-1.7-.6-1.8-1.7h5.4c0-.4 0-.8 0-1.2Zm-5.4-.6c.2-1 .8-1.5 1.6-1.5.9 0 1.5.6 1.6 1.5h-3.2Z"/></svg>Смотреть на Behance</a>';
-    if(w.dp)links+='<a class="pj-link dp" href="'+esc(w.dp)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 7h5.3c2 0 3.3 1 3.3 2.7 0 .9-.4 1.6-1.1 2 .9.4 1.5 1.2 1.5 2.3 0 1.9-1.4 3-3.6 3H4V7Zm2.4 4h2.4c.7 0 1.1-.4 1.1-1s-.4-1-1.1-1H6.4v2Zm0 4.3h2.6c.8 0 1.3-.4 1.3-1.1s-.5-1.1-1.3-1.1H6.4v2.2ZM15.7 7.6h5v1.4h-5V7.6Zm2.5 3.2c2.2 0 3.6 1.6 3.6 4v.5h-5.2c.1 1 .8 1.6 1.8 1.6.7 0 1.2-.3 1.4-.8h1.9c-.3 1.6-1.7 2.6-3.4 2.6-2.3 0-3.9-1.7-3.9-4s1.6-3.9 3.8-3.9Zm0 1.6c-.9 0-1.5.5-1.6 1.4h3.2c-.1-.9-.7-1.4-1.6-1.4Z"/></svg>Смотреть на Dprofile</a>';
-    if(w.pdf&&w.pdf.pages&&w.pdf.pages.length)links+='<button class="pj-link on" id="pj-online" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10l2 2h6.5A1.5 1.5 0 0 1 20 7.5v9A1.5 1.5 0 0 1 18.5 18h-13A1.5 1.5 0 0 1 4 16.5v-11Z"/><path d="M9 12.5h6M9 15.5h4"/></svg>Смотреть онлайн</button>';
+    if(w.be)links+='<a class="pj-link be" href="'+esc(w.be)+'" target="_blank" rel="noopener">Смотреть на Behance</a>';
+    if(w.dp)links+='<a class="pj-link dp" href="'+esc(w.dp)+'" target="_blank" rel="noopener">Смотреть на Dprofile</a>';
+    if(hasPdf(w))links+='<button class="pj-link on" id="pj-online" type="button">Смотреть онлайн</button>';
 
     var slide='';
     if(gal.length){
@@ -1602,18 +1628,6 @@ button.pj-link{cursor:pointer;font-family:inherit}
         +'</div>';
     }
 
-    var pdf='';
-    if(w.pdf&&w.pdf.pages&&w.pdf.pages.length){
-      pdf='<h2 class="pj-sec" id="pj-pdf">Презентация проекта</h2>'
-        +'<p class="pj-sec-sub">Листайте страницы прямо на сайте</p>'
-        +'<div class="pjs"><div class="pjs-stage pjs-page">'
-        +'<img id="pdf-img" src="'+esc(w.pdf.pages[0])+'" alt="Страница презентации проекта" draggable="false">'
-        +'<button class="pjs-arrow prev" id="pdf-prev" type="button" aria-label="Предыдущая страница" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>'
-        +'<button class="pjs-arrow next" id="pdf-next" type="button" aria-label="Следующая страница"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>'
-        +'<span class="pjs-count" id="pdf-count">1 / '+w.pdf.pages.length+'</span>'
-        +'</div></div>';
-    }
-
     $('#pj').innerHTML=
       '<a class="pj-back" href="#/portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg>Все работы</a>'
       +'<h1 class="pj-h">'+esc(w.t)+'</h1>'
@@ -1621,7 +1635,6 @@ button.pj-link{cursor:pointer;font-family:inherit}
       +(w.d?'<p class="pj-d">'+esc(w.d)+'</p>':'')
       +slide
       +(links?'<div class="pj-links">'+links+'</div>':'')
-      +pdf
       +(DATA.projects.length>1
         ?'<div class="pj-nav">'
           +'<a class="pj-nl" href="#/project/'+pI+'"><small>Предыдущий проект</small><b>'+esc(DATA.projects[pI].t)+'</b></a>'
@@ -1630,12 +1643,8 @@ button.pj-link{cursor:pointer;font-family:inherit}
         :'');
 
     initSlides(gal);
-    if(w.pdf&&w.pdf.pages&&w.pdf.pages.length)initPdf(w.pdf);
     var on=$('#pj-online');
-    if(on)on.addEventListener('click',function(){
-      var t=$('#pj-pdf');
-      if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
-    });
+    if(on)on.addEventListener('click',function(){openPdf(w)});
   }
 
   /* слайдшоу: стрелки, точки, свайп, клавиши */
@@ -1707,21 +1716,6 @@ button.pj-link{cursor:pointer;font-family:inherit}
   }
 
   /* просмотр презентации: только картинки страниц, файла на сайте нет */
-  function initPdf(pdf){
-    var pages=(pdf&&pdf.pages)||[];
-    if(!pages.length)return;
-    var k=0,im=$('#pdf-img'),cnt=$('#pdf-count'),prev=$('#pdf-prev'),next=$('#pdf-next');
-    function upd(){
-      im.src=pages[k];
-      if(cnt)cnt.textContent=(k+1)+' / '+pages.length;
-      if(prev)prev.disabled=k===0;
-      if(next)next.disabled=k===pages.length-1;
-    }
-    if(prev)prev.addEventListener('click',function(){if(k>0){k--;upd()}});
-    if(next)next.addEventListener('click',function(){if(k<pages.length-1){k++;upd()}});
-    upd();
-  }
-
   /* ================= ПОЛИТИКА ================= */
   function drawPolicy(){
     var el=$('#pol');if(!el)return;

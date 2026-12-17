@@ -463,8 +463,8 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       +'<label>Описание</label><textarea id="pf-d">'+esc(w.d||'')+'</textarea>'
       +'<div class="frow"><div><label>Ссылка на Behance (необязательно)</label><input id="pf-be" value="'+esc(w.be||'')+'" placeholder="https://www.behance.net/..."></div>'
       +'<div><label>Ссылка на Dprofile (необязательно)</label><input id="pf-dp" value="'+esc(w.dp||'')+'" placeholder="https://dprofile.ru/..."></div></div>'
-      +'<label>PDF-презентация проекта (необязательно) — показывается на сайте для просмотра, без скачивания</label>'
-      +'<div class="cov"><span id="pf-pdfn" class="hint" style="flex:1;margin:0">'+esc(w.pdf&&w.pdf.pages?('Приложен: '+w.pdf.pages.length+' стр.'+(w.pdf.title?' · '+w.pdf.title:'')):'Файл не приложен')+'</span><button class="btn btn-lt btn-sm" id="pf-pdfb">Загрузить PDF</button>'+(w.pdf?'<button class="btn btn-lt btn-sm" id="pf-pdfx">Убрать</button>':'')+'</div>'
+      +'<label>PDF-презентация проекта (необязательно) — откроется по кнопке «Смотреть онлайн»</label>'
+      +'<div class="cov"><span id="pf-pdfn" class="hint" style="flex:1;margin:0">'+esc(w.pdf?('Приложен: '+(w.pdf.title||'презентация')+(w.pdf.src?' · '+Math.round(w.pdf.src.length/1365)+' КБ':'')):'Файл не приложен')+'</span><button class="btn btn-lt btn-sm" id="pf-pdfb">Загрузить PDF</button>'+(w.pdf?'<button class="btn btn-lt btn-sm" id="pf-pdfx">Убрать</button>':'')+'</div>'
       +'<label>Обложка (карточка в списке)</label>'
       +'<div class="cov"><img id="pf-th" src="'+esc(w.th||'')+'" alt=""><button class="btn btn-lt btn-sm" id="pf-thb">Загрузить обложку</button></div>'
       +'<label id="pf-glab"></label>'
@@ -573,19 +573,18 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   }
   $('#fupdf').addEventListener('change',function(){
     var f=this.files&&this.files[0];if(!f||!pdfCb)return;
-    if(f.size>25*1024*1024){toast('PDF больше 25 МБ');return}
+    if(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){toast('Нужен файл PDF');return}
+    if(f.size>7*1024*1024){toast('PDF больше 7 МБ — сожмите и загрузите снова');return}
     var cb=pdfCb;pdfCb=null;pdfBusy=true;
-    toast('Готовлю страницы презентации');
-    renderPdfPages(f,function(title,pages,n){
+    toast('Прикладываю презентацию');
+    var rd=new FileReader();
+    rd.onload=function(){
       pdfBusy=false;
-      var kb=Math.round(pages.join('').length/1024);
-      if(kb>6000){
-        toast('Страницы вышли тяжёлыми ('+Math.round(kb/1024)+' МБ). Сожмите PDF и загрузите снова');
-        return;
-      }
-      cb(title,{title:title,pages:pages,total:n});
-      toast('Презентация приложена: '+pages.length+' стр.');
-    },function(msg){pdfBusy=false;toast(msg)});
+      cb(f.name.replace(/\.pdf$/i,''),{title:f.name.replace(/\.pdf$/i,''),src:rd.result,total:0});
+      toast('Презентация приложена');
+    };
+    rd.onerror=function(){pdfBusy=false;toast('Файл не читается')};
+    rd.readAsDataURL(f);
   });
 
   var pickCb=null,pickFilesCb=null,pickHQf=false;
