@@ -21,17 +21,21 @@
 .hwin-ava{
   width:clamp(56px,5vw,72px);height:clamp(56px,5vw,72px);
   border-radius:50%;object-fit:cover;object-position:50% 34%;
-  border:1px solid rgba(246,241,233,.45);
-  box-shadow:0 10px 30px rgba(8,11,16,.55);
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 10px 26px rgba(96,74,50,.28);
   flex:none;
 }
 .hwin-id-txt{display:flex;flex-direction:column;gap:5px;min-width:0}
 .hwin-shade{
   position:absolute;inset:0;
   background:
-    linear-gradient(to bottom,rgba(6,8,12,.42) 0%,rgba(6,8,12,.3) 40%,rgba(6,8,12,.46) 70%,rgba(6,8,12,.72) 100%),
-    linear-gradient(to right,rgba(6,8,12,.9) 0%,rgba(6,8,12,.72) 34%,rgba(6,8,12,.24) 62%,rgba(6,8,12,.06) 100%),
-    linear-gradient(to bottom,rgba(7,9,14,.78) 0%,rgba(7,9,14,.34) 22%,rgba(7,9,14,.2) 46%,rgba(7,9,14,.62) 76%,rgba(7,9,14,.95) 100%);
+    /* тёплая бежевая пелена снизу — на ней читается текст */
+    linear-gradient(to bottom,rgba(40,32,24,0) 28%,rgba(74,58,40,.22) 46%,rgba(208,193,174,.72) 66%,rgba(235,225,214,.96) 84%,#ebe1d6 100%),
+    /* усиление под текстовым блоком слева */
+    linear-gradient(102deg,rgba(232,221,209,.88) 0%,rgba(232,221,209,.62) 32%,rgba(232,221,209,.2) 55%,rgba(232,221,209,0) 72%),
+    /* затемнение сверху под шапку */
+    linear-gradient(to bottom,rgba(8,10,14,.52) 0%,rgba(8,10,14,.2) 15%,rgba(8,10,14,0) 28%),
+    linear-gradient(to right,rgba(8,10,14,.18) 0%,rgba(8,10,14,0) 55%);
 }
 .hwin-body{
   position:relative;z-index:2;
@@ -41,55 +45,55 @@
   width:min(1440px,100%);
   margin:0 auto;
   padding:0 clamp(20px,5vw,72px) clamp(30px,5.2vh,58px);
-  color:#f6f1e9;
+  color:#2b2320;
 }
 .hwin-eyebrow{
   margin:0;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
-  color:rgba(246,241,233,.9);line-height:1.2;
+  color:#5c534a;line-height:1.2;
 }
 body .hwin-role{
   margin:0;font-size:clamp(13px,1.05vw,15px);font-weight:300;letter-spacing:.01em;
-  color:rgba(246,241,233,.78);line-height:1.25;
+  color:#6b6055;line-height:1.25;
 }
-.hwin-role .lhc-sep{color:rgba(246,241,233,.34)}
+.hwin-role .lhc-sep{color:rgba(92,83,74,.4)}
 .hwin-role .lhc-role-a,.hwin-role .lhc-role-b{color:inherit}
 .hwin-h{
   margin:clamp(6px,1.2vw,14px) 0 clamp(4px,.8vw,10px);
   max-width:20ch;
   font-family:'Cera Pro',system-ui,sans-serif;
   font-weight:300;font-size:clamp(33px,4.6vw,66px);
-  line-height:1;letter-spacing:-.035em;color:#fdfaf5;
-  text-shadow:0 2px 26px rgba(8,11,16,.55);
+  line-height:1;letter-spacing:-.035em;color:#2b2320;
+  text-shadow:0 1px 20px rgba(255,255,255,.45);
   text-wrap:balance;
 }
 .hwin-h em{
   font-family:var(--script),cursive;font-style:normal;font-weight:400;
-  font-size:1.1em;letter-spacing:0;color:#b3cef6;display:inline-block;
+  font-size:1.1em;letter-spacing:0;color:#2f5f9e;display:inline-block;
 }
-.hwin-sub{margin:clamp(6px,.9vw,12px) 0 0;max-width:36ch;font-size:clamp(12.5px,1.02vw,15px);line-height:1.55;color:rgba(246,241,233,.66)}
+.hwin-sub{margin:clamp(6px,.9vw,12px) 0 0;max-width:36ch;font-size:clamp(12.5px,1.02vw,15px);line-height:1.55;color:#6b6055}
 .hwin-dirs{
   display:flex;flex-wrap:wrap;gap:6px clamp(14px,1.6vw,26px);
   margin:clamp(8px,1.4vw,16px) 0 0;padding:clamp(14px,1.6vw,20px) 0 0;
-  border-top:1px solid rgba(246,241,233,.16);
+  border-top:1px solid rgba(92,83,74,.22);
 }
 .hwin-dirs a{
-  font-size:clamp(12px,1vw,14px);color:rgba(246,241,233,.8);
+  font-size:clamp(12px,1vw,14px);color:#5c534a;
   border-bottom:1px solid transparent;padding-bottom:1px;transition:color .25s,border-color .25s;
 }
-.hwin-dirs a:hover{color:#cfe0fb;border-color:#cfe0fb}
+.hwin-dirs a:hover{color:#2f5f9e;border-color:#2f5f9e}
 .hwin-btns{display:flex;flex-wrap:wrap;align-items:center;gap:12px clamp(16px,2vw,26px);margin-top:clamp(10px,1.6vw,18px)}
 .hwin-main{
   display:inline-flex;align-items:center;gap:10px;white-space:nowrap;
-  background:#b3cef6;color:#132a4a;border-radius:999px;
+  background:#2f5f9e;color:#fdfaf5;border-radius:999px;
   padding:15px 28px;font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
   transition:transform .25s,box-shadow .25s;
 }
-.hwin-main:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(179,206,246,.4)}
+.hwin-main:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(47,95,158,.3)}
 .hwin-ghost{
-  font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(246,241,233,.8);
-  border-bottom:1px solid rgba(246,241,233,.3);padding-bottom:2px;transition:color .25s,border-color .25s;
+  font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#5c534a;
+  border-bottom:1px solid rgba(92,83,74,.4);padding-bottom:2px;transition:color .25s,border-color .25s;
 }
-.hwin-ghost:hover{color:#fdfaf5;border-color:#fdfaf5}
+.hwin-ghost:hover{color:#2b2320;border-color:#2b2320}
 
 /* панель поверх фотографии */
 /* на главной панель лежит поверх окна на всех ширинах */
@@ -119,7 +123,8 @@ body[data-page="home"] .hd.on-dark .hd-pill,
 
 .hwin-shade{
     background:
-      linear-gradient(to bottom,rgba(9,12,17,.68) 0%,rgba(9,12,17,.18) 13%,rgba(9,12,17,0) 20%,rgba(9,12,17,0) 44%,rgba(9,12,17,.55) 56%,rgba(9,12,17,.92) 68%,rgba(9,12,17,.98) 100%);
+      linear-gradient(to bottom,rgba(8,10,14,.55) 0%,rgba(8,10,14,.14) 12%,rgba(8,10,14,0) 22%),
+      linear-gradient(to bottom,rgba(40,32,24,0) 20%,rgba(120,100,78,.28) 34%,rgba(208,193,174,.85) 50%,rgba(235,225,214,.97) 64%,#ebe1d6 100%);
   }
   .hwin-h{max-width:15ch;font-size:clamp(31px,9.2vw,44px)}
   .hwin-sub{font-size:13px;max-width:36ch}

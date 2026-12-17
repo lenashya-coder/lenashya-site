@@ -1210,7 +1210,14 @@ button.pj-link{cursor:pointer;font-family:inherit}
     try{var s=localStorage.getItem('lnh_site_v1');if(s)DATA=JSON.parse(s)}catch(e){}
   }
 
-  /* --- фото на первом экране: из редактора (DATA.hero) или штатное --- */
+  /* --- фото на первом экране: из редактора (DATA.hero) или штатный набор работ --- */
+  var HERO_WORKS=[
+    'assets/img/hero/work-01.webp',
+    'assets/img/hero/work-02.webp',
+    'assets/img/hero/work-03.webp',
+    'assets/img/hero/work-04.webp',
+    'assets/img/hero/work-05.webp'
+  ];
   function drawHero(){
     var h=DATA.hero||{};
     var box=$('#hero-slides'),av=$('#hero-ava');
@@ -1218,7 +1225,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
     if(box){
       var list=(h.slides&&h.slides.length)?h.slides.slice():[];
       if(!list.length&&h.d)list=[h.d];
-      if(!list.length)list=['assets/img/window-facade-d.webp'];
+      if(!list.length)list=HERO_WORKS;
       var sig=list.join('|');
       if(box.getAttribute('data-sig')!==sig){
         box.setAttribute('data-sig',sig);
