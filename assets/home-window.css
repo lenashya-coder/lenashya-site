@@ -29,10 +29,10 @@
 .hwin-shade{
   position:absolute;inset:0;
   background:
-    /* тёплая бежевая пелена снизу — на ней читается текст */
-    linear-gradient(to bottom,rgba(40,32,24,0) 28%,rgba(74,58,40,.22) 46%,rgba(208,193,174,.72) 66%,rgba(235,225,214,.96) 84%,#ebe1d6 100%),
-    /* усиление под текстовым блоком слева */
-    linear-gradient(102deg,rgba(232,221,209,.88) 0%,rgba(232,221,209,.62) 32%,rgba(232,221,209,.2) 55%,rgba(232,221,209,0) 72%),
+    /* тёплая бежевая пелена только у низа — фото остаётся видно */
+    linear-gradient(to bottom,rgba(40,32,24,0) 40%,rgba(110,92,72,.18) 52%,rgba(212,199,182,.66) 68%,rgba(235,225,214,.94) 84%,#ebe1d6 100%),
+    /* подсветка под текстом слева */
+    linear-gradient(100deg,rgba(235,225,214,.86) 0%,rgba(235,225,214,.66) 26%,rgba(235,225,214,.3) 46%,rgba(235,225,214,0) 62%),
     /* затемнение сверху под шапку */
     linear-gradient(to bottom,rgba(8,10,14,.52) 0%,rgba(8,10,14,.2) 15%,rgba(8,10,14,0) 28%),
     linear-gradient(to right,rgba(8,10,14,.18) 0%,rgba(8,10,14,0) 55%);
@@ -124,7 +124,7 @@ body[data-page="home"] .hd.on-dark .hd-pill,
 .hwin-shade{
     background:
       linear-gradient(to bottom,rgba(8,10,14,.55) 0%,rgba(8,10,14,.14) 12%,rgba(8,10,14,0) 22%),
-      linear-gradient(to bottom,rgba(40,32,24,0) 20%,rgba(120,100,78,.28) 34%,rgba(208,193,174,.85) 50%,rgba(235,225,214,.97) 64%,#ebe1d6 100%);
+      linear-gradient(to bottom,rgba(40,32,24,0) 34%,rgba(120,100,78,.24) 46%,rgba(208,195,178,.8) 60%,rgba(235,225,214,.97) 78%,#ebe1d6 100%);
   }
   .hwin-h{max-width:15ch;font-size:clamp(31px,9.2vw,44px)}
   .hwin-sub{font-size:13px;max-width:36ch}
