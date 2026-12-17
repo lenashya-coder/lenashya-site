@@ -64,7 +64,7 @@ body .hwin-role{
 }
 .hwin-h em{
   font-family:var(--script),cursive;font-style:normal;font-weight:400;
-  font-size:1.1em;letter-spacing:0;color:#f6d5a6;display:inline-block;
+  font-size:1.1em;letter-spacing:0;color:#b3cef6;display:inline-block;
 }
 .hwin-sub{margin:clamp(6px,.9vw,12px) 0 0;max-width:36ch;font-size:clamp(12.5px,1.02vw,15px);line-height:1.55;color:rgba(246,241,233,.66)}
 .hwin-dirs{
@@ -76,15 +76,15 @@ body .hwin-role{
   font-size:clamp(12px,1vw,14px);color:rgba(246,241,233,.8);
   border-bottom:1px solid transparent;padding-bottom:1px;transition:color .25s,border-color .25s;
 }
-.hwin-dirs a:hover{color:#f3cf9d;border-color:#f3cf9d}
+.hwin-dirs a:hover{color:#cfe0fb;border-color:#cfe0fb}
 .hwin-btns{display:flex;flex-wrap:wrap;align-items:center;gap:12px clamp(16px,2vw,26px);margin-top:clamp(10px,1.6vw,18px)}
 .hwin-main{
   display:inline-flex;align-items:center;gap:10px;white-space:nowrap;
-  background:#f3cf9d;color:#2b1710;border-radius:999px;
+  background:#b3cef6;color:#132a4a;border-radius:999px;
   padding:15px 28px;font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;
   transition:transform .25s,box-shadow .25s;
 }
-.hwin-main:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(0,0,0,.45)}
+.hwin-main:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(179,206,246,.4)}
 .hwin-ghost{
   font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(246,241,233,.8);
   border-bottom:1px solid rgba(246,241,233,.3);padding-bottom:2px;transition:color .25s,border-color .25s;
@@ -107,9 +107,9 @@ body[data-page="home"] .hd.on-dark .hd-pill,
 .hd.on-dark .hd-logo .lg-dark{display:none}
 .hd.on-dark .hd-logo .lg-light{display:block}
 .hd.on-dark .hd-nav a{color:rgba(246,241,233,.82)}
-.hd.on-dark .hd-nav a:hover,.hd.on-dark .hd-nav a.act{color:#f3cf9d}
+.hd.on-dark .hd-nav a:hover,.hd.on-dark .hd-nav a.act{color:#cfe0fb}
 .hd.on-dark .hd-cta{background:rgba(255,255,255,.12);color:#fdfaf5;border:1px solid rgba(255,255,255,.24);box-shadow:none}
-.hd.on-dark .hd-cta:hover{background:#f3cf9d;color:#2b1710;border-color:#f3cf9d}
+.hd.on-dark .hd-cta:hover{background:#b3cef6;color:#132a4a;border-color:#b3cef6}
 .hd.on-dark .hd-burger{color:#f6f1e9}
 
 
