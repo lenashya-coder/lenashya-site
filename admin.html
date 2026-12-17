@@ -615,6 +615,9 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
           +'<select class="price-accent-edit" data-b="'+bi+'" data-r="'+ri+'" data-f="accent" aria-label="Выделение строки">'
           +[['','Обычная строка'],['wine','Бордовым'],['compare','В сравнении']].map(function(o){return '<option value="'+o[0]+'"'+((r.accent||'')===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')
           +'</select>'
+          +'<select class="price-accent-edit" data-b="'+bi+'" data-r="'+ri+'" data-f="noteStyle" aria-label="Как показывать примечание">'
+          +[['','«Что входит» (сворачивать)'],['desc','Пояснение (видно сразу)']].map(function(o){return '<option value="'+o[0]+'"'+((r.noteStyle||'')===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')
+          +'</select>'
           +'</div>';
       }).join('');
       return '<div class="sv-b">'

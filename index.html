@@ -1712,23 +1712,25 @@ button.pj-link{cursor:pointer;font-family:inherit}
     var catalog=DATA.priceRevision===window.SITE.priceRevision?DATA:window.SITE;
     function rowHTML(r,i,extra){
       var favorite=r.favorite===true;
-      var note=r.note?'<p class="price-note">'+esc(r.note)+'</p>':'';
+      var plain=r.noteStyle==='desc';
+      var note=r.note?(plain
+          ?'<p class="price-note price-note--desc">'+esc(r.note)+'</p>'
+          :'<details><summary>Что входит</summary><p class="price-note">'+esc(r.note)+'</p></details>'):'';
       var cls=r.accent==='wine'?' price-item--wine':(favorite?' price-item--favorite':(r.tag?' price-item--spot':''));
       var desc='';
       if(r.cap)desc='<span class="price-tag">'+esc(r.cap)+'</span>';
-      return '<li class="price-item'+cls+(extra||'')+'">'
+      return '<li class="price-item'+cls+(plain?' price-item--desc':'')+(extra||'')+'">'
         +'<div class="price-head"><span class="price-item-name">'+desc+esc(r.name)+'</span>'
         +'<span class="price-meta">'+(r.price?'<b class="price-amount">'+esc(r.price)+'</b>':'')
         +(r.term?'<span class="price-term">'+esc(r.term)+'</span>':'')+'</span></div>'
-        /* описание всегда спрятано — в списке только название и цена */
-        +(note?'<details><summary>Что входит</summary>'+note+'</details>':'')
+        +note
         +'</li>';
     }
     $('#sv-grid').innerHTML=(catalog.services||[]).map(function(b,bi){
       var rows=b.rows||[],plain=[],compare=[];
       rows.forEach(function(r,i){(r.accent==='compare'?compare:plain).push([r,i])});
-      var compareHTML=compare.length?'<div class="price-compare" role="group" aria-label="Сравнение пакетов">'
-        +'<span class="price-compare-kicker">Сравнение пакетов</span><div class="price-compare-grid">'
+      var compareHTML=compare.length?'<div class="price-compare" role="group" aria-label="Пакеты">'
+        +'<div class="price-compare-grid">'
         +compare.map(function(x,k){var r=x[0];
           return '<article class="price-compare-card'+(k?' price-compare-card--alt':'')+'">'
             +'<h4>'+esc(r.name)+'</h4><b class="price-compare-price">'+esc(r.price||'')+'</b>'
