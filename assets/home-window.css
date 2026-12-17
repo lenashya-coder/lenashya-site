@@ -55,7 +55,7 @@ body .hwin-role{
 .hwin-role .lhc-role-a,.hwin-role .lhc-role-b{color:inherit}
 .hwin-h{
   margin:clamp(6px,1.2vw,14px) 0 clamp(4px,.8vw,10px);
-  max-width:15ch;
+  max-width:20ch;
   font-family:'Cera Pro',system-ui,sans-serif;
   font-weight:300;font-size:clamp(33px,4.6vw,66px);
   line-height:1;letter-spacing:-.035em;color:#fdfaf5;
@@ -121,7 +121,7 @@ body[data-page="home"] .hd.on-dark .hd-pill,
     background:
       linear-gradient(to bottom,rgba(9,12,17,.68) 0%,rgba(9,12,17,.18) 13%,rgba(9,12,17,0) 20%,rgba(9,12,17,0) 44%,rgba(9,12,17,.55) 56%,rgba(9,12,17,.92) 68%,rgba(9,12,17,.98) 100%);
   }
-  .hwin-h{max-width:12ch;font-size:clamp(32px,9.6vw,46px)}
+  .hwin-h{max-width:15ch;font-size:clamp(31px,9.2vw,44px)}
   .hwin-sub{font-size:13px;max-width:36ch}
 }
 @media(max-width:360px){
