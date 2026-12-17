@@ -141,7 +141,8 @@ window.SITE = {
      "accent": "wine"
     }
    ],
-   "feature": true
+   "feature": true,
+   "img": "assets/img/price/identika.jpg"
   },
   {
    "title": "Упаковка",
@@ -170,7 +171,8 @@ window.SITE = {
      "tag": ""
     }
    ],
-   "feature": false
+   "feature": false,
+   "img": "assets/img/price/upakovka.jpg"
   },
   {
    "title": "Полиграфия",
@@ -236,7 +238,8 @@ window.SITE = {
      "tag": ""
     }
    ],
-   "feature": false
+   "feature": false,
+   "img": "assets/img/price/poligrafia.jpg"
   },
   {
    "title": "Контент и комьюнити",
@@ -290,7 +293,8 @@ window.SITE = {
      "tag": ""
     }
    ],
-   "feature": false
+   "feature": false,
+   "img": "assets/img/price/content.jpg"
   },
   {
    "title": "Экспо",
@@ -314,7 +318,8 @@ window.SITE = {
      "tag": ""
     }
    ],
-   "feature": false
+   "feature": false,
+   "img": "assets/img/price/expo.jpg"
   }
  ],
  "soon": "",
