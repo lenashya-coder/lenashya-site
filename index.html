@@ -936,12 +936,31 @@ em{font-style:normal}
 
   <!-- Первый экран: окно с тёплым светом -->
   <section class="hwin" aria-labelledby="lh-title">
-    <figure class="hwin-bg">
-      <picture>
-        <source media="(max-width:820px)" srcset="assets/img/window-m.webp">
-        <img id="hero-img" src="assets/img/window-d.webp" alt="Ночной заснеженный фасад, в одном окне горит тёплый свет" fetchpriority="high">
-      </picture>
-    </figure>
+    <div class="hwin-bg">
+      <svg class="hwin-svg svg-d" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ночной заснеженный фасад, в одном окне горит тёплый свет">
+        <defs>
+          <clipPath id="winClip-d"><rect x="686" y="136" width="274" height="496" rx="3"/></clipPath>
+                    <filter id="hueb-d"><feColorMatrix type="saturate" values="0.9"/><feColorMatrix type="hueRotate" values="-58"/></filter>
+          <filter id="huec-d"><feColorMatrix type="saturate" values="0.85"/><feColorMatrix type="hueRotate" values="-140"/></filter>
+        </defs>
+        <image id="hero-img-d" href="assets/img/window-d.webp" x="0" y="0" width="1600" height="900"/>
+        <g clip-path="url(#winClip-d)">
+          <image class="gl b" href="assets/img/window-d.webp" x="0" y="0" width="1600" height="900" filter="url(#hueb-d)"/>
+          <image class="gl c" href="assets/img/window-d.webp" x="0" y="0" width="1600" height="900" filter="url(#huec-d)"/>
+        </g>
+      </svg>
+      <svg class="hwin-svg svg-m" viewBox="0 0 1000 1333" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ночной заснеженный фасад, в одном окне горит тёплый свет">
+        <defs>
+          <filter id="hueb-m"><feColorMatrix type="saturate" values="0.9"/><feColorMatrix type="hueRotate" values="-58"/></filter>
+          <filter id="huec-m"><feColorMatrix type="saturate" values="0.85"/><feColorMatrix type="hueRotate" values="-140"/></filter>
+        </defs>
+        <image id="hero-img-m" href="assets/img/window-m.webp" x="0" y="0" width="1000" height="1333"/>
+        <g clip-path="url(#winClip-m)">
+          <image class="gl b" href="assets/img/window-m.webp" x="0" y="0" width="1000" height="1333" filter="url(#hueb-m)"/>
+          <image class="gl c" href="assets/img/window-m.webp" x="0" y="0" width="1000" height="1333" filter="url(#huec-m)"/>
+        </g>
+      </svg>
+    </div>
     <div class="hwin-shade" aria-hidden="true"></div>
     <div class="hwin-body">
       <p class="hwin-eyebrow" id="lh-eyebrow">Лена Мыльникова</p>
