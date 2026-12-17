@@ -67,6 +67,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
 .sn-opt.on{border-color:var(--red);background:#fdf6f7;box-shadow:0 6px 18px rgba(172,34,56,.10)}
 .cov{display:flex;gap:18px;align-items:flex-start;margin-top:8px}
 .cov img{width:180px;height:120px;object-fit:cover;border-radius:12px;background:var(--blue-weak)}
+.cov-round img{width:120px;height:120px;border-radius:50%}
 .gi{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:14px;padding:10px;margin-top:10px}
 .gi img{width:90px;height:60px;object-fit:cover;border-radius:8px;flex:none;background:var(--blue-weak)}
 .gi input{flex:1}
@@ -149,6 +150,8 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       <div class="cov"><img id="hr-d" src="" alt=""><button class="btn btn-lt btn-sm" id="hr-db">Загрузить фото</button></div>
       <label style="margin-top:18px">Телефон — вертикальный кадр по желанию</label>
       <div class="cov"><img id="hr-m" src="" alt=""><button class="btn btn-lt btn-sm" id="hr-mb">Загрузить фото</button></div>
+      <label style="margin-top:18px">Аватарка на первом экране</label>
+      <div class="cov cov-round"><img id="hr-av" src="" alt=""><button class="btn btn-lt btn-sm" id="hr-avb">Загрузить аватарку</button></div>
       <label style="margin-top:18px">Подпись к фото (для поисковиков, необязательно)</label>
       <input id="hr-alt" placeholder="Ночной заснеженный фасад, в одном окне горит тёплый свет">
       <div class="fact"><button class="btn btn-lt" id="hr-rst">Вернуть фон по умолчанию</button></div>
@@ -662,8 +665,8 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       var el=$('#ny-'+k);el.value=ny[k];
       el.oninput=function(){(DATA.ny||(DATA.ny={}))[k]=el.value;save(true)};
     });
-    $('#hr-d').src=DATA.hero.d||'assets/img/window-d.webp';
-    $('#hr-m').src=DATA.hero.m||DATA.hero.d||'assets/img/window-m.webp';
+    $('#hr-d').src=DATA.hero.d||'assets/img/window-facade-d.webp';
+    $('#hr-m').src=DATA.hero.m||DATA.hero.d||'assets/img/window-facade-m.webp';
     var def=window.HOME_DEFAULTS, cfg=DATA.home||{};
     var hh=$('#lh-hh');hh.value=cfg.hero||def.hero;
     hh.oninput=function(){(DATA.home||(DATA.home={})).hero=hh.value;save(true)};
@@ -679,6 +682,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       el.oninput=function(){var h=DATA.home||(DATA.home={});var d=h.directions||(h.directions=[]);(d[i]||(d[i]={}))[key]=el.value;save(true)};
       dirs.append(label,el);
     })});
+    $('#hr-av').src=DATA.hero.ava||'assets/img/lena-round.webp';
     $('#hr-alt').value=DATA.hero.alt||'';
     $('#ctaeb').value=DATA.cta.eb||'';
     $('#ctat').value=DATA.cta.title||'';
@@ -713,10 +717,13 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   $('#hr-mb').addEventListener('click',function(){
     pick(false,function(src){DATA.hero.m=src;drawHm();save()},null,true);
   });
+  $('#hr-avb').addEventListener('click',function(){
+    pick(false,function(src){DATA.hero.ava=src;drawHm();save()},null,true);
+  });
   $('#hr-alt').addEventListener('input',function(){DATA.hero.alt=this.value.trim();save(true)});
   $('#hr-rst').addEventListener('click',function(){
     if(!confirm('Вернуть для первого экрана фото по умолчанию?'))return;
-    delete DATA.hero.d;delete DATA.hero.m;delete DATA.hero.alt;drawHm();save();
+    delete DATA.hero.d;delete DATA.hero.m;delete DATA.hero.alt;delete DATA.hero.ava;drawHm();save();
   });
   $('#ctaeb').addEventListener('input',function(){DATA.cta.eb=this.value;save(true)});
   $('#ctat').addEventListener('input',function(){DATA.cta.title=this.value;save(true)});

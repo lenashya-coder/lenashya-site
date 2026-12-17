@@ -328,9 +328,10 @@ window.SITE = {
   },
   "snow": true,
   "hero": {
-    "d": "assets/img/window-d.webp",
-    "m": "assets/img/window-m.webp",
-    "alt": "Ночной заснеженный фасад, в одном окне горит тёплый свет"
+    "d": "assets/img/window-facade-d.webp",
+    "m": "assets/img/window-facade-m.webp",
+    "ava": "assets/img/lena-round.webp",
+    "alt": "Заснеженный ночной фасад с тёплыми окнами"
   },
   "snowLevel": "heavy",
   "links": {
