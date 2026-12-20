@@ -1,0 +1,33 @@
+/* LENASHYA rabbit chat — isolated widget */
+#lenashya-chat{--lc-ink:#2a1a16;--lc-muted:#786d68;--lc-paper:#fcfaf7;--lc-red:#8f1d30;--lc-line:#eee5df;--lc-blue:#e9f0fa;font-family:'Cera Pro','Manrope',-apple-system,sans-serif;position:fixed;right:26px;bottom:26px;z-index:90;color:var(--lc-ink)}
+#lenashya-chat *{box-sizing:border-box}
+#lenashya-chat .lc-launch{width:72px;height:72px;border:3px solid rgba(255,255,255,.92);border-radius:50%;padding:0;overflow:hidden;box-shadow:0 10px 32px rgba(42,26,22,.22);background:#eee5df;display:grid;place-items:center;transition:transform .2s}
+#lenashya-chat .lc-launch:hover{transform:translateY(-3px)}
+#lenashya-chat .lc-launch img{width:100%;height:100%;object-fit:cover}
+#lenashya-chat .lc-panel{position:absolute;right:0;bottom:88px;width:min(390px,calc(100vw - 32px));height:min(590px,calc(100dvh - 132px));background:var(--lc-paper);border:1px solid rgba(80,48,38,.10);border-radius:24px;box-shadow:0 22px 70px rgba(42,26,22,.22);display:none;overflow:hidden;flex-direction:column}
+#lenashya-chat.is-open .lc-panel{display:flex;animation:lc-in .22s ease both}
+@keyframes lc-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+#lenashya-chat .lc-head{display:flex;align-items:center;gap:12px;padding:17px 18px;background:linear-gradient(120deg,#f5eee8,#eee8e2);border-bottom:1px solid var(--lc-line)}
+#lenashya-chat .lc-avatar{width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;background:#e6ded6}
+#lenashya-chat .lc-avatar img{width:100%;height:100%;object-fit:cover}
+#lenashya-chat .lc-head-copy{min-width:0;flex:1}
+#lenashya-chat .lc-head-copy strong{display:block;font-size:15px;font-weight:600;line-height:1.25}
+#lenashya-chat .lc-head-copy span{display:block;font-size:11px;color:var(--lc-muted);margin-top:3px}
+#lenashya-chat .lc-close{font-size:23px;color:#786d68;padding:5px 8px;line-height:1}
+#lenashya-chat .lc-messages{padding:18px 15px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:11px;overscroll-behavior:contain}
+#lenashya-chat .lc-msg{max-width:88%;padding:12px 14px;border-radius:16px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+#lenashya-chat .lc-msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--lc-line);border-bottom-left-radius:5px}
+#lenashya-chat .lc-msg.user{align-self:flex-end;background:#e9e1d9;border-bottom-right-radius:5px}
+#lenashya-chat .lc-quick{display:flex;gap:7px;flex-wrap:wrap;padding:0 15px 12px}
+#lenashya-chat .lc-quick button{border:1px solid #ded3cb;border-radius:999px;padding:8px 11px;font-size:11px;color:#594b45;background:transparent}
+#lenashya-chat .lc-compose{display:flex;align-items:flex-end;gap:8px;padding:12px;border-top:1px solid var(--lc-line);background:#fff}
+#lenashya-chat .lc-compose textarea{font:13px/1.4 inherit;min-height:42px;max-height:100px;resize:none;flex:1;border:0;outline:0;background:transparent;padding:10px 7px;color:var(--lc-ink);width:100%}
+#lenashya-chat .lc-send{width:42px;height:42px;flex:none;border-radius:50%;background:var(--lc-red);color:#fff;font-size:18px}
+#lenashya-chat .lc-note{padding:0 15px 10px;background:#fff;color:#8b807a;font-size:10px;line-height:1.4}
+#lenashya-chat .lc-lead{display:grid;gap:8px;padding:12px;background:#fff;border:1px solid var(--lc-line);border-radius:14px}
+#lenashya-chat .lc-lead input,#lenashya-chat .lc-lead textarea{width:100%;border:1px solid var(--lc-line);border-radius:10px;padding:10px 11px;font:12px 'Cera Pro','Manrope',sans-serif;color:var(--lc-ink);background:#fff}
+#lenashya-chat .lc-lead textarea{min-height:68px;resize:vertical}
+#lenashya-chat .lc-lead button{background:var(--lc-red);color:#fff;border-radius:999px;padding:11px;font:600 11px 'Cera Pro','Manrope',sans-serif;letter-spacing:.06em}
+#lenashya-chat .lc-status{font-size:11px;color:var(--lc-muted)}
+@media(max-width:600px){#lenashya-chat{right:14px;bottom:14px}#lenashya-chat .lc-launch{width:64px;height:64px}#lenashya-chat .lc-panel{right:-2px;bottom:78px;width:calc(100vw - 24px);height:min(620px,calc(100dvh - 108px));border-radius:21px}}
+@media(prefers-reduced-motion:reduce){#lenashya-chat .lc-panel{animation:none}}
