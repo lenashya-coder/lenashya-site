@@ -30,10 +30,10 @@
   --bg:#fcfaf7;
   --ink:#2a1a16;
   --ink-soft:#6b5c58;
-  --red:#ac2238;
-  --red-deep-1:#aa2137;
-  --red-deep-2:#5f0d1b;
-  --grad-red:linear-gradient(135deg,#aa2137 0%,#8c1a2c 45%,#5f0d1b 100%);
+  --red:#12151a;
+  --red-deep-1:#1b2129;
+  --red-deep-2:#0a0d11;
+  --grad-red:linear-gradient(135deg,#1c222b 0%,#12161c 48%,#0a0d11 100%);
   --blue:#90abce;
   --blue-btn:#b3cef6;
   --blue-weak:#e9f0fa;
@@ -41,7 +41,7 @@
   --blue-card:#dce8fa;
   --blue-word:#c5d1e4;
   --sans:'Cera Pro','Manrope',-apple-system,'Segoe UI',sans-serif;
-  --script:'Kalissa',cursive;
+  --script:'Cera Pro','Manrope',system-ui,sans-serif;
   --r-lg:30px;
   --r-md:24px;
   --r-sm:18px;
@@ -227,7 +227,7 @@ em{font-style:normal}
   margin-top:76px;
   display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
 }
-.works-title{font-weight:300;font-size:clamp(38px,3.6vw,64px);line-height:1.05;color:var(--blue);text-transform:uppercase;letter-spacing:.04em}
+.works-title{font-weight:400;font-size:clamp(34px,3.4vw,58px);line-height:1.05;color:#12151a;text-transform:none;letter-spacing:-.02em}
 .works-title .scr{font-family:var(--script);text-transform:none;font-size:1.15em;letter-spacing:0}
 .works-nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .btn-red{background:var(--grad-red);color:#fff;padding:16px 34px}
@@ -547,7 +547,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
 .mqw{overflow:hidden;flex:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .mqt{display:flex;gap:30px;width:max-content;animation:mqs 32s linear infinite}
 .mq:hover .mqt{animation-play-state:paused}
-.mqt b{font-weight:400;font-size:16.5px;white-space:nowrap;color:#5f0d1b;letter-spacing:.02em}
+.mqt b{font-weight:400;font-size:16.5px;white-space:nowrap;color:#12151a;letter-spacing:.02em}
 .mqt i{font-style:normal;color:var(--blue);font-size:12px;align-self:center}
 @keyframes mqs{to{transform:translateX(-50%)}}
 
@@ -555,7 +555,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
 .sv-lead{margin-top:24px;font-size:16px;color:var(--ink-soft);max-width:64ch}
 .sv-grid{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
 .sv-card{background:var(--blue-grad);border-radius:var(--r-md);padding:36px 34px;position:relative}
-.sv-num{font-weight:300;font-size:44px;line-height:1;color:var(--blue);letter-spacing:.02em}
+.sv-num{font-weight:300;font-size:44px;line-height:1;color:#12151a;letter-spacing:.02em}
 .sv-card h3{margin-top:14px;font-size:21px;font-weight:500}
 .sv-card ul{list-style:none;margin-top:22px}
 .sv-card li{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-top:1px solid rgba(65,86,111,.08)}
@@ -613,11 +613,11 @@ button.pj-link{cursor:pointer;font-family:inherit}
 .cond .cd:nth-child(3){grid-column:span 2}
 .cond .cd:nth-child(4){grid-column:span 3}
 .cond .cd:nth-child(5){grid-column:span 3}
-.cd i{display:block;font-weight:300;font-size:34px;color:var(--blue);line-height:1;font-style:normal}
+.cd i{display:block;font-weight:300;font-size:34px;color:#12151a;line-height:1;font-style:normal}
 .cd h4{margin-top:14px;font-size:19px;font-weight:500}
 .cd p{margin-top:12px;font-size:14.5px;color:var(--ink-soft);line-height:1.6}
 #terms{scroll-margin-top:104px}
-.h-sub{margin-top:88px;font-weight:300;font-size:clamp(30px,3vw,48px);line-height:1.08;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)}
+.h-sub{margin-top:88px;font-weight:400;font-size:clamp(28px,2.8vw,44px);line-height:1.1;text-transform:none;letter-spacing:-.02em;color:#12151a}
 .h-sub .scr{font-family:var(--script);text-transform:none;font-size:1.15em;letter-spacing:0}
 
 /* ===== Политика конфиденциальности ===== */
@@ -886,6 +886,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
 <link rel="stylesheet" href="assets/new-year.css">
 <link rel="stylesheet" href="assets/new-year-seamless.css">
 <link rel="stylesheet" href="assets/price.css?v=frost2">
+<link rel="stylesheet" href="assets/simple.css?v=s1">
 <link rel="stylesheet" href="assets/laconic.css?v=l1">
 </head>
 <body data-page="home">
@@ -896,7 +897,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
     <div class="hd-pill">
       <a class="hd-logo" href="#/" data-scroll="#top"><img class="lg-dark" src="assets/img/logo.svg" alt="lenashya — на главную"><img class="lg-light" src="assets/img/logo-white.svg" alt="" aria-hidden="true"></a>
       <nav class="hd-nav" aria-label="Основная навигация">
-        <a href="#/portfolio" data-nav="portfolio">Портфолио</a>
+        <a href="#/" data-scroll="#projects">Портфолио</a>
         <a href="#/coop" data-nav="coop">Сотрудничество</a>
         <a href="#/" data-scroll="#contacts" data-nav="contacts">Контакты</a>
       </nav>
@@ -909,7 +910,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
 <div class="mnav" id="mnav" aria-hidden="true">
   <button class="mnav-x" id="mnav-x">Закрыть</button>
   <a href="#/" data-scroll="#top">Главная</a>
-  <a href="#/portfolio">Портфолио</a>
+  <a href="#/" data-scroll="#projects">Портфолио</a>
   <a href="#/coop">Сотрудничество</a>
   <a href="#/" data-scroll="#contacts">Контакты</a>
 </div>
@@ -920,9 +921,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
 <div class="pg on" id="pg-home">
 
   <!-- Первый экран: окно с тёплым светом -->
-  <section class="hwin" aria-labelledby="lh-title">
-    <div class="hwin-bg" id="hero-slides"></div>
-    <div class="hwin-shade" aria-hidden="true"></div>
+  <section class="hwin hwin--simple" aria-labelledby="lh-title">
     <div class="hwin-body">
       <div class="hwin-id">
         <img class="hwin-ava" id="hero-ava" src="assets/img/lena-round.webp" alt="Лена Мыльникова" draggable="false">
@@ -940,7 +939,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
         <a href="#/coop">Экспо</a>
       </nav>
       <div class="hwin-btns">
-        <a class="hwin-main" href="#/portfolio">Смотреть портфолио <span aria-hidden="true">→</span></a>
+        <a class="hwin-main" href="#/" data-scroll="#projects">Смотреть портфолио <span aria-hidden="true">→</span></a>
         <a class="hwin-ghost" href="#cta" data-scroll="#cta">Обсудить проект</a>
       </div>
     </div>
@@ -969,7 +968,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
     <div class="works-head rv">
       <h2 class="works-title">Проекты</h2>
       <div class="works-nav">
-        <a class="btn btn-red" href="#/portfolio">Смотреть все</a>
+        <button class="btn btn-red" id="allw-open" type="button">Смотреть все</button>
         <button class="car-btn" id="car-prev" type="button" disabled>Назад</button>
         <button class="car-btn" id="car-next" type="button">Далее</button>
       </div>
@@ -985,10 +984,6 @@ button.pj-link{cursor:pointer;font-family:inherit}
     <div class="plat-grid rv">
       <a class="plat-card" href="https://dprofile.ru/lenashya" target="_blank" rel="noopener">
         <img src="assets/img/dprofile.svg" alt="Dprofile">
-        <span class="plat-btn">Смотреть</span>
-      </a>
-      <a class="plat-card" href="https://www.behance.net/elenamylnikova" target="_blank" rel="noopener">
-        <img src="assets/img/behance.svg" alt="Behance" class="plat-be">
         <span class="plat-btn">Смотреть</span>
       </a>
     </div>
@@ -1136,6 +1131,16 @@ button.pj-link{cursor:pointer;font-family:inherit}
 </div>
 
 </main>
+
+<div class="aw" id="aw" role="dialog" aria-modal="true" aria-labelledby="aw-title" aria-hidden="true">
+  <div class="aw-box">
+    <div class="aw-head">
+      <p class="aw-title" id="aw-title">Все проекты</p>
+      <button class="aw-x" id="aw-x" type="button" aria-label="Закрыть"></button>
+    </div>
+    <div class="aw-grid" id="aw-grid"></div>
+  </div>
+</div>
 
 <footer class="ftr">
   <div class="ftr-giant"><img src="assets/img/logo-white.svg" alt="" aria-hidden="true"></div>
@@ -1395,9 +1400,9 @@ button.pj-link{cursor:pointer;font-family:inherit}
   /* --- шапка: тёмная поверх окна на главной, обычная при скролле --- */
   var hd=$('.hd');
   function hdUpd(){
-    var hw=$('.hwin'),onHome=page==='home'&&!!hw,sc=scrollY||document.documentElement.scrollTop;
-    hd.classList.toggle('on-dark',onHome&&sc<24);
-    hd.classList.toggle('hd-solid',!onHome||sc>=24);
+    var sc=scrollY||document.documentElement.scrollTop;
+    hd.classList.remove('on-dark');
+    hd.classList.toggle('hd-solid',true);
   }
   addEventListener('scroll',hdUpd,{passive:true});
   addEventListener('resize',hdUpd);
@@ -1425,7 +1430,6 @@ button.pj-link{cursor:pointer;font-family:inherit}
   }
   function cardBtns(w,i){
     var b='';
-    if(w.be)b+='<a class="wc-btn be" href="'+esc(w.be)+'" target="_blank" rel="noopener">Смотреть на Behance</a>';
     if(w.dp)b+='<a class="wc-btn" href="'+esc(w.dp)+'" target="_blank" rel="noopener">Смотреть на Dprofile</a>';
     if(hasPdf(w))b+='<button class="wc-btn wc-pdf" type="button" data-i="'+i+'">Смотреть онлайн</button>';
     return b;
@@ -1595,7 +1599,6 @@ button.pj-link{cursor:pointer;font-family:inherit}
     var gal=(w.g||[]).filter(function(x){return x&&x.src});
     var pI=(i-1+DATA.projects.length)%DATA.projects.length,nI=(i+1)%DATA.projects.length;
     var links='';
-    if(w.be)links+='<a class="pj-link be" href="'+esc(w.be)+'" target="_blank" rel="noopener">Смотреть на Behance</a>';
     if(w.dp)links+='<a class="pj-link dp" href="'+esc(w.dp)+'" target="_blank" rel="noopener">Смотреть на Dprofile</a>';
     if(hasPdf(w))links+='<button class="pj-link on" id="pj-online" type="button">Смотреть онлайн</button>';
 
@@ -1615,7 +1618,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
     }
 
     $('#pj').innerHTML=
-      '<a class="pj-back" href="#/portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg>Все работы</a>'
+      '<a class="pj-back" href="#/" data-scroll="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg>Все работы</a>'
       +'<h1 class="pj-h">'+esc(w.t)+'</h1>'
       +'<div class="pj-pills">'+pills+'</div>'
       +(w.d?'<p class="pj-d">'+esc(w.d)+'</p>':'')
@@ -2017,6 +2020,38 @@ button.pj-link{cursor:pointer;font-family:inherit}
     im.src=ny.image||window.NY_DEFAULTS.image;im.alt=ny.alt;
   })();
   drawLinks();
+  /* --- окно «Все проекты» --- */
+  function awCard(w,i){
+    var gal=(w.g||[]).filter(function(x){return x&&x.src});
+    var img=(w.th||(gal[0]&&gal[0].src)||'');
+    var b='';
+    if(w.dp)b+='<a class="aw-btn aw-btn--dark" href="'+esc(w.dp)+'" target="_blank" rel="noopener">Смотреть на Dprofile</a>';
+    if(hasPdf(w))b+='<button class="aw-btn" type="button" data-pdf="'+i+'">Смотреть онлайн</button>';
+    return '<div class="aw-card">'
+      +'<a class="aw-cov" href="#/project/'+i+'"><img src="'+esc(img)+'" alt="'+esc(w.t)+'" loading="lazy" draggable="false"></a>'
+      +'<span class="aw-name">'+esc(w.t)+'</span>'
+      +'<span class="aw-tag">'+esc(w.c)+(w.ty?' · '+esc(w.ty):'')+'</span>'
+      +(b?'<div class="aw-btns">'+b+'</div>':'')
+      +'</div>';
+  }
+  function drawAll(){
+    var g=$('#aw-grid');if(!g)return;
+    g.innerHTML=DATA.projects.map(awCard).join('');
+    $$('#aw-grid [data-pdf]').forEach(function(el){
+      el.addEventListener('click',function(){var w=DATA.projects[+el.getAttribute('data-pdf')];if(w)openPdf(w)});
+    });
+  }
+  var aw=$('#aw');
+  function openAll(){drawAll();aw.classList.add('on');aw.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+  function closeAll(){aw.classList.remove('on');aw.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+  (function(){
+    var b=$('#allw-open'),x=$('#aw-x');
+    if(b)b.addEventListener('click',openAll);
+    if(x)x.addEventListener('click',closeAll);
+    if(aw)aw.addEventListener('click',function(e){if(e.target===aw)closeAll()});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&aw.classList.contains('on'))closeAll()});
+  })();
+
   drawHome();
   drawClients();
   route();
