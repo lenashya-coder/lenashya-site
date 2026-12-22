@@ -179,3 +179,13 @@ body[data-page="home"] .hd .hd-cta:hover{box-shadow:0 10px 24px rgba(38,58,90,.2
   padding:12px 20px;box-shadow:0 10px 24px rgba(38,58,90,.12);
 }
 .hhero--ny .hhero-ghost:hover{background:#fff;border-color:#b3263a;box-shadow:0 14px 30px rgba(38,58,90,.2)}
+
+/* ---------- голубой первый экран: шапка без чёрного ---------- */
+body[data-page="home"] .hd .hd-cta{
+  background:var(--blue-grad);color:#16324f;
+  box-shadow:0 8px 20px rgba(38,58,90,.18);
+}
+body[data-page="home"] .hd .hd-cta:hover{box-shadow:0 10px 24px rgba(38,58,90,.28)}
+body[data-page="home"] .hd .hd-nav a{color:#16324f}
+body[data-page="home"] .hd .hd-nav a:hover,
+body[data-page="home"] .hd .hd-nav a.act{color:#16324f;opacity:1}
