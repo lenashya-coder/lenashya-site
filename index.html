@@ -27,13 +27,13 @@
 @font-face{font-family:'Kalissa';font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/KA.woff2) format('woff2')}
 
 :root{
-  --bg:#fcfaf7;
-  --ink:#2a1a16;
-  --ink-soft:#6b5c58;
-  --red:#ac2238;
-  --red-deep-1:#aa2137;
-  --red-deep-2:#5f0d1b;
-  --grad-red:linear-gradient(135deg,#aa2137 0%,#8c1a2c 45%,#5f0d1b 100%);
+  --bg:#f8fbfe;
+  --ink:#14181d;
+  --ink-soft:#5d6874;
+  --red:#1f4a7a;
+  --red-deep-1:#2b5f95;
+  --red-deep-2:#123a63;
+  --grad-red:linear-gradient(150deg,#2f6699 0%,#1f4a7a 46%,#123a63 100%);
   --blue:#90abce;
   --blue-btn:#b3cef6;
   --blue-weak:#e9f0fa;
@@ -82,7 +82,7 @@ em{font-style:normal}
   background:rgba(255,255,255,.55);
   -webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);
   border:1px solid rgba(255,255,255,.7);
-  box-shadow:0 8px 28px rgba(95,13,27,.08);
+  box-shadow:0 8px 28px rgba(20,45,80,.08);
   border-radius:999px;
   padding:12px 14px 12px 32px;
 }
@@ -102,7 +102,7 @@ em{font-style:normal}
   font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
   transition:transform .2s, box-shadow .2s;white-space:nowrap;
 }
-.hd-cta:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(95,13,27,.4)}
+.hd-cta:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(20,45,80,.4)}
 .hd-burger{display:none;color:var(--ink);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:10px 18px}
 
 /* ===== Снег ===== */
@@ -231,7 +231,7 @@ em{font-style:normal}
 .works-title .scr{font-family:var(--script);text-transform:none;font-size:1.15em;letter-spacing:0}
 .works-nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .btn-red{background:var(--grad-red);color:#fff;padding:16px 34px}
-.btn-red:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(95,13,27,.35)}
+.btn-red:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,45,80,.35)}
 .car-btn{
   background:var(--blue);color:#fff;
   border-radius:999px;padding:12px 26px;
@@ -250,7 +250,7 @@ em{font-style:normal}
   background:var(--blue-grad);border-radius:24px;padding:76px 56px;
   transition:transform .25s, box-shadow .25s;
 }
-.plat-card:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(95,13,27,.12)}
+.plat-card:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(20,45,80,.12)}
 .plat-card img{height:44px;width:auto;display:block}
 .plat-card img.plat-be{height:33px} /* в макете Behance ниже: 29 против 39 у Dprofile */
 .plat-btn{
@@ -259,7 +259,7 @@ em{font-style:normal}
   font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
   transition:transform .2s, box-shadow .2s;white-space:nowrap;
 }
-.plat-card:hover .plat-btn{transform:translateY(-1px);box-shadow:0 8px 22px rgba(95,13,27,.4)}
+.plat-card:hover .plat-btn{transform:translateY(-1px);box-shadow:0 8px 22px rgba(20,45,80,.4)}
 @media (max-width:900px){
   .plat-grid{grid-template-columns:1fr}
   .plat-card{padding:40px 32px}
@@ -302,7 +302,7 @@ em{font-style:normal}
 .wcard:hover .wcard-cov img{transform:scale(1.04)}
 .wcard-info{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:30px 32px}
 .wcard-name{font-size:22px;font-weight:500;line-height:1.2}
-.wcard-tag{margin-top:6px;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#8a7c78}
+.wcard-tag{margin-top:6px;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#7d90a5}
 
 
 /* ===== Соцсети ===== */
@@ -329,7 +329,7 @@ em{font-style:normal}
   min-height:132px;
   transition:transform .2s, box-shadow .2s;
 }
-.soc:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(95,13,27,.35)}
+.soc:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(20,45,80,.35)}
 .soc-name{font-size:21px;font-weight:500}
 .soc-desc{font-size:14px;font-weight:400;color:rgba(255,255,255,.78)}
 .soc-link{
@@ -434,7 +434,7 @@ em{font-style:normal}
 
 .pf-info{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:26px 30px}
 .pf-name{font-size:20px;font-weight:500;line-height:1.2}
-.pf-tag{margin-top:5px;font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#8a7c78}
+.pf-tag{margin-top:5px;font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#7d90a5}
 .pf-arr{
   flex:none;width:48px;height:48px;border-radius:50%;
   border:1.5px solid var(--red);color:var(--red);
@@ -479,7 +479,7 @@ em{font-style:normal}
 .pjs-dot.on{background:var(--red);transform:scale(1.3)}
 .pj-links{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
 .pj-link{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:transform .2s,box-shadow .2s}
-.pj-link.be{background:var(--grad-red);color:#fff;box-shadow:0 10px 24px rgba(95,13,27,.22)}
+.pj-link.be{background:var(--grad-red);color:#fff;box-shadow:0 10px 24px rgba(20,45,80,.22)}
 .pj-link.dp{background:var(--blue-grad);color:var(--ink);border:1px solid rgba(65,86,111,.16)}
 .pj-link.on{background:#fff;color:var(--ink);border:1px solid rgba(65,86,111,.28)}
 .pj-link:hover{transform:translateY(-2px)}
@@ -500,7 +500,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
   transition:transform .2s, box-shadow .2s;
 }
 .pj-nl:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(40,60,90,.12)}
-.pj-nl small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8a7c78;font-weight:600}
+.pj-nl small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7d90a5;font-weight:600}
 .pj-nl b{font-size:17px;font-weight:500}
 .pj-nl.next{margin-left:auto;text-align:right}
 
@@ -539,7 +539,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
   display:flex;align-items:center;gap:26px;
   padding:16px 16px 16px 30px;
   border-radius:999px;background:#fff;
-  border:1px solid #f0ece6;
+  border:1px solid #e7eef7;
   box-shadow:0 10px 30px -18px rgba(90,13,26,.25);
   overflow:hidden;
 }
@@ -547,7 +547,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
 .mqw{overflow:hidden;flex:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .mqt{display:flex;gap:30px;width:max-content;animation:mqs 32s linear infinite}
 .mq:hover .mqt{animation-play-state:paused}
-.mqt b{font-weight:400;font-size:16.5px;white-space:nowrap;color:#5f0d1b;letter-spacing:.02em}
+.mqt b{font-weight:400;font-size:16.5px;white-space:nowrap;color:#123a63;letter-spacing:.02em}
 .mqt i{font-style:normal;color:var(--blue);font-size:12px;align-self:center}
 @keyframes mqs{to{transform:translateX(-50%)}}
 
@@ -561,10 +561,10 @@ button.pj-link{cursor:pointer;font-family:inherit}
 .sv-card li{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-top:1px solid rgba(65,86,111,.08)}
 .sv-card li:first-child{border-top:0}
 .sv-nm{font-size:14.5px;font-weight:500;line-height:1.35}
-.sv-nm small{display:block;margin-top:3px;font-size:12px;font-weight:400;color:#8a7c78;line-height:1.45}
+.sv-nm small{display:block;margin-top:3px;font-size:12px;font-weight:400;color:#7d90a5;line-height:1.45}
 .sv-ld{flex:1;border-bottom:1.5px dotted rgba(65,86,111,.3);transform:translateY(-4px)}
 .sv-pr{flex:none;font-size:14.5px;font-weight:600;color:var(--red);white-space:nowrap}
-.sv-soon{margin-top:34px;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#8a7c78;text-align:center}
+.sv-soon{margin-top:34px;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#7d90a5;text-align:center}
 /* выделенный блок «Нужной услуги нет в прайсе?» */
 .nosvc{
   margin-top:56px;
@@ -587,22 +587,22 @@ button.pj-link{cursor:pointer;font-family:inherit}
 /* ===== Страница «Для будущих клиентов» ===== */
 /* этапы работы: таймлайн с авто-анимацией */
 .tl{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,2vw,30px);padding-top:52px;margin-top:60px}
-.tlb{position:absolute;left:0;right:0;top:11px;height:2px;background:rgba(172,34,56,.16)}
+.tlb{position:absolute;left:0;right:0;top:11px;height:2px;background:rgba(31,74,122,.16)}
 .tlb i{position:absolute;left:0;top:0;height:100%;width:var(--p,0%);background:var(--grad-red);transition:width .8s cubic-bezier(.3,.7,.2,1)}
 .ti{position:relative;cursor:pointer;opacity:.5;transition:opacity .4s}
 .ti.on,.ti.done{opacity:1}
 .ti u{
   position:absolute;top:-52px;left:0;width:24px;height:24px;border-radius:50%;
-  background:var(--bg);border:2px solid rgba(172,34,56,.35);transition:.4s;
+  background:var(--bg);border:2px solid rgba(31,74,122,.35);transition:.4s;
 }
-.ti.on u,.ti.done u{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px rgba(172,34,56,.12)}
+.ti.on u,.ti.done u{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px rgba(31,74,122,.12)}
 .ti span{display:block;font-weight:300;font-size:44px;line-height:1;color:var(--red);margin-bottom:12px}
 .ti b{display:block;font-weight:500;font-size:17px;margin-bottom:6px}
 .ti p{font-size:13.5px;color:var(--ink-soft);line-height:1.55;max-width:240px}
 /* условия работы */
 .cond{margin-top:48px;display:grid;grid-template-columns:repeat(6,1fr);gap:26px}
 .cond .cd{
-  background:#fff;border:1px solid #f0ece6;border-radius:var(--r-md);
+  background:#fff;border:1px solid #e7eef7;border-radius:var(--r-md);
   padding:34px 32px;
   box-shadow:0 12px 32px -22px rgba(90,13,26,.25);
   transition:transform .25s, box-shadow .25s;
@@ -711,7 +711,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
   font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
   transition:transform .2s, box-shadow .2s;
 }
-.ckb .p:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(95,13,27,.35)}
+.ckb .p:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(20,45,80,.35)}
 .ckb .o{
   border:1px solid rgba(42,26,22,.2);color:var(--ink);border-radius:999px;padding:11px 18px;
   font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
@@ -770,7 +770,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
   body[data-page="home"] .hd:not(.hd-solid) .hd-logo{display:none}
   .hd.hd-solid .hd-pill{
     background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.7);
-    box-shadow:0 8px 28px rgba(95,13,27,.08);
+    box-shadow:0 8px 28px rgba(20,45,80,.08);
     -webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);
   }
   .hd.hd-solid .lg-dark{display:block}
@@ -779,7 +779,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
   /* на внутренних страницах шапка сразу стеклянная, контент ниже */
   body[data-page]:not([data-page="home"]) .hd-pill{
     background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.7);
-    box-shadow:0 8px 28px rgba(95,13,27,.08);
+    box-shadow:0 8px 28px rgba(20,45,80,.08);
     -webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);
   }
   body[data-page]:not([data-page="home"]) .hd-logo .lg-dark{display:block}
@@ -891,6 +891,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
 <link rel="stylesheet" href="assets/laconic.css?v=l1">
 <link rel="stylesheet" href="assets/price-deck.css?v=p3">
 <link rel="stylesheet" href="assets/winter-red.css?v=w7">
+<link rel="stylesheet" href="assets/silver.css?v=s1">
 </head>
 <body data-page="home">
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -951,20 +952,30 @@ button.pj-link{cursor:pointer;font-family:inherit}
     </div>
   </section>
 
-  <!-- Новогоднее поздравление -->
-  <section class="wrap">
-    <div class="ny ny-winter rv">
-      <span class="ny-glow" aria-hidden="true"></span>
-      <span class="ny-fl ny-f1" aria-hidden="true">✦</span>
-      <span class="ny-fl ny-f2" aria-hidden="true">✦</span>
-      <span class="ny-fl ny-f3" aria-hidden="true">✦</span>
-      <div class="ny-txt">
-        <h2 id="ny-title">Волшебству быть!</h2>
-        <p id="ny-message">Новый год уже на пороге. Пусть в 2027-м откроются нужные двери, а то, что давно задумано, случится — как по волшебству!</p>
-        <p class="ny-bold" id="ny-signoff">С наступающим 2027 годом и Рождеством!</p>
-      </div>
-      <div class="ny-img">
-        <img id="ny-image" src="assets/img/ny-winter-door.webp" alt="Заснеженная лестница у золотой двери — новогодняя иллюстрация" loading="lazy">
+  <!-- Новогоднее поздравление в конверте -->
+  <section class="wrap env-wrap">
+    <div class="env" id="env">
+      <button class="env-body" type="button" id="env-open" aria-expanded="false" aria-controls="env-letter">
+        <span class="env-inner">
+          <span class="env-seal" aria-hidden="true">✦</span>
+          <span class="env-hint">Ой, тут что-то есть — откройте!</span>
+          <span class="env-from">Лена · lenashya</span>
+        </span>
+        <span class="env-tgl" aria-hidden="true">Письмо для вас</span>
+      </button>
+      <div class="env-letter" id="env-letter" role="region" aria-label="Новогоднее поздравление">
+        <button class="env-close" type="button" id="env-close" aria-label="Закрыть письмо"></button>
+        <div class="env-letter-grid">
+          <div class="env-letter-txt">
+            <span class="env-kicker" aria-hidden="true">2027</span>
+            <h2 id="ny-title">Волшебству быть!</h2>
+            <p id="ny-message">Новый год уже на пороге. Пусть в 2027-м откроются нужные двери, а то, что давно задумано, случится — как по волшебству!</p>
+            <p class="ny-bold" id="ny-signoff">С наступающим 2027 годом и Рождеством!</p>
+          </div>
+          <figure class="env-photo">
+            <img id="ny-image" src="assets/img/ny-winter-door.webp" alt="Заснеженная лестница у золотой двери — новогодняя иллюстрация" loading="lazy">
+          </figure>
+        </div>
       </div>
     </div>
   </section>
@@ -2145,6 +2156,22 @@ button.pj-link{cursor:pointer;font-family:inherit}
     var ny=Object.assign({},window.NY_DEFAULTS,DATA.ny||{}), im=$('#ny-image');
     ['title','message','signoff'].forEach(function(k){$('#ny-'+k).textContent=ny[k]});
     im.src=ny.image||window.NY_DEFAULTS.image;im.alt=ny.alt;
+  })();
+  /* --- конверт с поздравлением --- */
+  (function(){
+    var env=$('#env'),op=$('#env-open'),cl=$('#env-close');
+    if(!env||!op)return;
+    function setOpen(on){
+      env.classList.toggle('open',on);
+      op.setAttribute('aria-expanded',on?'true':'false');
+      if(on){ if(cl)cl.focus({preventScroll:true}); }
+      else { op.focus({preventScroll:true}); }
+    }
+    op.addEventListener('click',function(){setOpen(true)});
+    if(cl)cl.addEventListener('click',function(){setOpen(false)});
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&env.classList.contains('open'))setOpen(false);
+    });
   })();
   drawLinks();
   /* --- окно «Все проекты» --- */

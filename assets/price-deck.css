@@ -92,7 +92,7 @@
 @keyframes pmIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pm-box{animation:none}}
 .pm-close{
-  position:absolute;top:clamp(14px,1.8vw,22px);right:clamp(14px,1.8vw,22px);
+  position:sticky;float:right;top:0;margin:-10px -10px 0 0;z-index:5;
   width:40px;height:40px;border-radius:50%;cursor:pointer;
   background:#f4f7fc;border:1px solid #e3ebf7;color:#16324f;font-size:0;
   display:inline-flex;align-items:center;justify-content:center;
