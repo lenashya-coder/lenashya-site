@@ -1242,6 +1242,8 @@ button.pj-link{cursor:pointer;font-family:inherit}
     var h=DATA.hero||{};
     var box=$('#hero-slides'),av=$('#hero-ava');
     if(av&&h.ava)av.src=h.ava;
+    var bg=$('#hero-photo');
+    if(bg&&h.photo)bg.src=h.photo;
     if(box){
       var list=(h.slides&&h.slides.length)?h.slides.slice():[];
       if(!list.length&&h.d)list=[h.d];

@@ -155,6 +155,9 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       <div class="fact" style="margin-top:10px"><button class="btn btn-lt" id="hr-add">Добавить кадры</button></div>
       <label style="margin-top:18px">Аватарка на первом экране</label>
       <div class="cov cov-round"><img id="hr-av" src="" alt=""><button class="btn btn-lt btn-sm" id="hr-avb">Загрузить аватарку</button></div>
+      <label style="margin-top:18px">Фон первого экрана</label>
+      <p class="hint">Фото на весь блок под карточкой. Лучше горизонтальное, от 1920 px по ширине: лицо в верхней половине, левый нижний угол свободен — там карточка.</p>
+      <div class="cov"><img id="hr-photo" src="" alt=""><button class="btn btn-lt btn-sm" id="hr-photob">Загрузить фон</button></div>
       <label style="margin-top:18px">Подпись к кадрам (для поисковиков, необязательно)</label>
       <input id="hr-alt" placeholder="Работы Лены Мыльниковой">
       <div class="fact"><button class="btn btn-lt" id="hr-rst">Вернуть кадры по умолчанию</button></div>
@@ -402,7 +405,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       im.onload=function(){
         try{
           /* Для длинных портретных изображений сохраняем пропорции и уменьшаем вес для хранения в редакторе. */
-          var M=2200,w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;
+          var M=(q>=.93)?2400:2200,w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;
           if(w>M||h>M){var k=M/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
           var cv=document.createElement('canvas');cv.width=w;cv.height=h;
           var ctx=cv.getContext('2d');
@@ -725,6 +728,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       dirs.append(label,el);
     })});
     $('#hr-av').src=DATA.hero.ava||'assets/img/lena-round.webp';
+    $('#hr-photo').src=DATA.hero.photo||'assets/img/lena-hero.webp';
     $('#hr-alt').value=DATA.hero.alt||'';
     $('#ctaeb').value=DATA.cta.eb||'';
     $('#ctat').value=DATA.cta.title||'';
@@ -764,10 +768,13 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   $('#hr-avb').addEventListener('click',function(){
     pick(false,function(src){DATA.hero.ava=src;drawHm();save()},null,true);
   });
+  $('#hr-photob').addEventListener('click',function(){
+    pick(false,function(src){DATA.hero.photo=src;drawHm();save()},null,true);
+  });
   $('#hr-alt').addEventListener('input',function(){DATA.hero.alt=this.value.trim();save(true)});
   $('#hr-rst').addEventListener('click',function(){
     if(!confirm('Вернуть для первого экрана фото по умолчанию?'))return;
-    delete DATA.hero.d;delete DATA.hero.m;delete DATA.hero.alt;delete DATA.hero.ava;DATA.hero.slides=[];drawHm();save();
+    delete DATA.hero.d;delete DATA.hero.m;delete DATA.hero.alt;delete DATA.hero.ava;delete DATA.hero.photo;DATA.hero.slides=[];drawHm();save();
   });
   $('#ctaeb').addEventListener('input',function(){DATA.cta.eb=this.value;save(true)});
   $('#ctat').addEventListener('input',function(){DATA.cta.title=this.value;save(true)});
