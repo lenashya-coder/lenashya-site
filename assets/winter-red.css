@@ -122,3 +122,26 @@ body[data-page="home"]{
 .price-foot li{position:relative;padding-left:12px;font-size:13px;line-height:1.7;color:#9aa6b6}
 .price-foot li::before{content:'*';position:absolute;left:0;color:#b9c7d8}
 @media(max-width:640px){.price-foot li{font-size:12px}}
+
+/* ---- «Волшебству быть!»: зимний блок на голубом, не на тёмном ---- */
+.ny.ny-winter{
+  background:linear-gradient(118deg,#dce8fa 0%,#eaf2fe 46%,#f6fafd 100%);
+  color:#16324f;
+  box-shadow:0 18px 50px rgba(38,58,90,.10);
+}
+.ny-winter .ny-txt h2{color:#16324f;text-shadow:none}
+.ny-winter .ny-txt p{color:#5b6b80}
+.ny-winter .ny-txt .ny-bold{color:#8c1a2c}
+.ny-winter .ny-glow{opacity:.5;background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,0) 72%)}
+.ny-winter .ny-fl{color:rgba(172,34,56,.45)}
+.ny-winter .ny-img::after{display:none}
+.ny-winter .ny-img img{
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 10%,#000 38%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 10%,#000 38%);
+}
+@media(max-width:900px){
+  .ny-winter .ny-img img{
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.4) 8%,#000 26%);
+    mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.4) 8%,#000 26%);
+  }
+}
