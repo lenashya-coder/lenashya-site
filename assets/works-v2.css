@@ -257,3 +257,23 @@ body[data-page="home"] .hd:not(.hd-solid) .hd-logo{display:none!important}
 /* пока шапка прозрачная, навигация прижата вправо — место слева отдано крупному логотипу */
 body[data-page="home"] .hd:not(.hd-solid) .hd-pill{justify-content:flex-end;gap:clamp(16px,2vw,32px)}
 body[data-page="home"] .hd:not(.hd-solid) .hd-nav{margin-left:auto}
+
+/* логотип на первом экране — как в подвале: во всю ширину блока, над головой */
+.hhero-logo{
+  left:0;right:0;top:clamp(14px,2.2vh,30px);
+  display:block;text-align:center;pointer-events:none;
+  filter:none;
+}
+.hhero-logo img{
+  width:100%;max-width:1440px;height:auto;margin:0 auto;
+  display:block;opacity:.92;
+  filter:drop-shadow(0 8px 26px rgba(20,45,80,.22));
+}
+@media(max-width:900px){
+  .hhero-logo{left:0;top:calc(env(safe-area-inset-top,0) + 6px)}
+  .hhero-logo img{width:100%;height:auto}
+}
+
+@media(max-width:900px){
+  .hhero-logo{top:calc(env(safe-area-inset-top,0) + 52px)}
+}
