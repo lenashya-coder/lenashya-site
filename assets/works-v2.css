@@ -235,3 +235,25 @@ body[data-page="home"] .hd.hd-solid .hd-logo .lg-silver{display:none}
   body[data-page="home"] .hd:not(.hd-solid) .hd-logo{display:none}
   body[data-page="home"] .hd.hd-solid .hd-logo .lg-silver{display:none}
 }
+
+/* ---------- 10. логотип поверх фото: белый, крупный, потом уходит в плашку ---------- */
+.hhero-logo{
+  position:absolute;z-index:3;left:clamp(18px,2.6vw,42px);top:clamp(18px,2.6vh,38px);
+  line-height:0;display:block;
+  filter:drop-shadow(0 6px 18px rgba(20,45,80,.28));
+  transition:opacity .45s ease,transform .45s ease;
+}
+.hhero-logo img{height:clamp(34px,3.4vw,56px);width:auto;display:block}
+body[data-page="home"] .hd:not(.hd-solid) .hd-logo{display:none}
+body[data-page="home"] .hd.hd-solid .hhero-logo{opacity:0;transform:translateY(-6px);pointer-events:none}
+@media(max-width:900px){
+  .hhero-logo{left:16px;top:calc(env(safe-area-inset-top,0) + 14px)}
+  .hhero-logo img{height:30px}
+}
+
+/* на первом экране главной маленький логотип в шапке не нужен — там крупный белый поверх фото */
+body[data-page="home"] .hd:not(.hd-solid) .hd-logo{display:none!important}
+
+/* пока шапка прозрачная, навигация прижата вправо — место слева отдано крупному логотипу */
+body[data-page="home"] .hd:not(.hd-solid) .hd-pill{justify-content:flex-end;gap:clamp(16px,2vw,32px)}
+body[data-page="home"] .hd:not(.hd-solid) .hd-nav{margin-left:auto}
