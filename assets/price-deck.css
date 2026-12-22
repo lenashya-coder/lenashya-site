@@ -1,0 +1,183 @@
+/* Прайс карточками: карусель категорий в фокусе + окно с ценами */
+
+/* ---------- сцена с карточками ---------- */
+.pdeck-wrap{position:relative;margin:clamp(26px,3.6vw,44px) 0 0}
+.pdeck{
+  display:flex;gap:clamp(14px,1.6vw,24px);
+  overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  --pcw:clamp(228px,25vw,326px);
+  --pdp:clamp(4px,1.4vw,20px);
+  padding:clamp(10px,1.4vw,22px) var(--pdp) clamp(16px,2vw,26px);
+  scroll-padding-inline:var(--pdp);
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.pdeck::-webkit-scrollbar{display:none}
+.pcard{
+  position:relative;flex:0 0 auto;
+  width:var(--pcw);
+  aspect-ratio:3/4;
+  border:0;padding:0;margin:0;
+  border-radius:clamp(18px,1.8vw,26px);
+  overflow:hidden;cursor:pointer;
+  scroll-snap-align:start;
+  background:#16324f;
+  color:#fff;text-align:left;
+  transform:translateY(6px) scale(.965);opacity:.58;
+  transition:transform .55s cubic-bezier(.22,.8,.24,1),opacity .45s ease,box-shadow .45s ease;
+  box-shadow:0 10px 26px rgba(38,58,90,.12);
+  isolation:isolate;
+}
+.pcard.on{transform:translateY(0) scale(1);opacity:1;box-shadow:0 22px 54px rgba(38,58,90,.22)}
+.pcard:hover{transform:translateY(3px) scale(.985);opacity:.94}
+.pcard.on:hover{transform:translateY(-2px) scale(1.01);opacity:1}
+.pcard-img{position:absolute;inset:0;z-index:0}
+.pcard-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease}
+.pcard:hover .pcard-img img{transform:scale(1.04)}
+.pcard-shade{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(10,20,35,.28) 0%,rgba(10,20,35,0) 34%,rgba(10,20,35,.10) 54%,rgba(10,20,35,.72) 100%);
+}
+.pcard--plain .pcard-img{background:linear-gradient(150deg,#16324f 0%,#274a6e 48%,#b3cef6 100%)}
+.pcard-top{position:absolute;z-index:2;top:clamp(12px,1.4vw,18px);left:clamp(12px,1.4vw,18px);right:clamp(12px,1.4vw,18px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pcard-num{
+  display:inline-flex;align-items:center;height:24px;padding:0 11px;border-radius:999px;
+  background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.38);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font-size:10px;letter-spacing:.16em;color:#fff;
+}
+.pcard-ico{
+  width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.34);color:#fff;font-size:12px;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.pcard-bot{position:absolute;z-index:2;left:clamp(14px,1.6vw,22px);right:clamp(14px,1.6vw,22px);bottom:clamp(14px,1.6vw,22px)}
+.pcard-h{
+  display:block;margin:0;font-weight:400;font-size:clamp(19px,1.75vw,25px);line-height:1.1;
+  letter-spacing:-.02em;color:#fff;
+}
+.pcard-sub{display:block;margin:7px 0 0;font-size:11px;line-height:1.3;color:rgba(255,255,255,.66);letter-spacing:.04em}
+
+/* шапка-стрелок */
+.pdeck-nav{display:flex;align-items:center;gap:10px;margin:0 0 clamp(6px,1vw,12px)}
+.pdeck-nav .pdn{
+  width:44px;height:44px;border-radius:50%;flex:none;cursor:pointer;
+  background:#fff;border:1px solid #dbe5f2;color:#16324f;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.pdeck-nav .pdn:hover{background:#eef4fd;border-color:#b3cef6;transform:translateY(-1px)}
+.pdeck-nav .pdn[disabled]{opacity:.4;cursor:default;transform:none}
+.pdeck-nav .pdn::before{content:'';width:8px;height:8px;border-top:1.6px solid currentColor;border-right:1.6px solid currentColor;transform:rotate(45deg);margin-left:-2px}
+.pdeck-nav #pd-prev::before{transform:rotate(-135deg);margin-left:2px}
+.pdeck-hint{margin-left:auto;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0c6}
+
+/* ---------- окно с ценами ---------- */
+.pm{
+  position:fixed;inset:0;z-index:80;display:none;
+  align-items:center;justify-content:center;padding:clamp(10px,2.4vw,36px);
+  background:rgba(14,26,42,.45);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.pm.on{display:flex}
+.pm-box{
+  position:relative;width:min(760px,100%);max-height:88svh;overflow:auto;
+  overscroll-behavior:contain;
+  background:#fff;border-radius:clamp(20px,2.4vw,30px);
+  padding:clamp(24px,3.4vw,46px);
+  box-shadow:0 40px 100px rgba(14,26,42,.32);
+  animation:pmIn .38s cubic-bezier(.2,.8,.24,1) both;
+}
+@keyframes pmIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pm-box{animation:none}}
+.pm-close{
+  position:absolute;top:clamp(14px,1.8vw,22px);right:clamp(14px,1.8vw,22px);
+  width:40px;height:40px;border-radius:50%;cursor:pointer;
+  background:#f4f7fc;border:1px solid #e3ebf7;color:#16324f;font-size:0;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.pm-close::before{content:'✕';font-size:14px}
+.pm-close:hover{background:#e9f1fb}
+.pm-kicker{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#a8b6c9}
+.pm-h{margin:10px 0 0;font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1.05;letter-spacing:-.03em;color:#16324f}
+.pm-lead{margin:12px 0 0;font-size:14px;line-height:1.55;color:#7c8899;max-width:56ch}
+
+.pm-list{list-style:none;margin:clamp(22px,2.6vw,32px) 0 0;padding:0}
+.pm-row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px clamp(18px,3vw,44px);
+  padding:clamp(16px,1.9vw,22px) 0;border-top:1px solid #eaf0f9;
+}
+.pm-row:last-child{border-bottom:1px solid #eaf0f9}
+.pm-name{font-size:clamp(16px,1.5vw,18.5px);line-height:1.32;color:#22303f;font-weight:400}
+.pm-name .pm-tag{
+  display:inline-block;margin-bottom:6px;padding:3px 9px;border-radius:999px;
+  background:#eef4fd;color:#5d7ea6;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+}
+.pm-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}
+.pm-price{font-size:clamp(16px,1.5vw,18.5px);color:#8d1f36;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pm-term{font-size:11.5px;color:#9fb0c6;white-space:nowrap}
+.pm-note{margin:10px 0 0;font-size:13px;line-height:1.55;color:#8a94a4;grid-column:1/-1;max-width:64ch}
+.pm-row details{margin-top:8px;grid-column:1/-1}
+.pm-row summary{
+  cursor:pointer;list-style:none;width:fit-content;
+  font-size:12px;letter-spacing:.02em;color:#93a3b8;
+  padding:2px 0;
+}
+.pm-row summary::-webkit-details-marker{display:none}
+.pm-row summary::after{content:' ›'}
+.pm-row details[open] summary{color:#8d1f36}
+.pm-row details[open] summary::after{content:' ˅'}
+.pm-row details .pm-note{margin-top:8px}
+.pm-foot{margin:clamp(20px,2.4vw,28px) 0 0;font-size:12px;line-height:1.6;color:#a3aebc}
+
+/* на странице остаются только сноски */
+.price-editorial .price-nav{display:none}
+.price-closing{margin-top:clamp(20px,2.6vw,30px)}
+
+@media(max-width:900px){
+  .pdeck{--pcw:clamp(206px,62vw,300px);--pdp:12px}
+  .pcard{opacity:.72}
+  .pcard.on{opacity:1}
+  .pdeck-nav #pd-prev,.pdeck-nav #pd-next{width:40px;height:40px}
+  .pm-box{max-height:94svh;border-radius:22px}
+  .pm-close{width:36px;height:36px}
+}
+
+/* ---------- проекты: та же «колода», карточки горизонтальные ---------- */
+#projects .works-track{
+  --pw:min(58%,720px);
+  display:flex;gap:clamp(14px,1.8vw,26px);
+  padding:clamp(8px,1.2vw,18px) calc((100% - var(--pw)) / 2) clamp(14px,1.8vw,24px);
+  scroll-snap-type:x mandatory;scroll-padding-inline:calc((100% - var(--pw)) / 2);
+  overflow-x:auto;overflow-y:hidden;
+}
+#projects .wcard{
+  flex:0 0 var(--pw);
+  cursor:pointer;
+  scroll-snap-align:start;
+  border-radius:clamp(18px,1.8vw,26px);
+  background:#eef3fb;
+  transform:scale(.9);opacity:.55;
+  transition:transform .55s cubic-bezier(.22,.8,.24,1),opacity .45s ease,box-shadow .45s ease;
+  box-shadow:0 10px 26px rgba(38,58,90,.10);
+}
+#projects .wcard.on{transform:scale(1);opacity:1;box-shadow:0 22px 54px rgba(38,58,90,.20)}
+#projects .wcard:hover{transform:scale(.94);opacity:.8;box-shadow:0 12px 30px rgba(38,58,90,.14)}
+#projects .wcard.on:hover{transform:scale(1.012);opacity:1}
+#projects .wcard-cov{border-radius:0;background:#e8eef8}
+#projects .wcard-info{padding:16px 4px 0}
+#projects .wcard-btns{padding:12px 4px 0;gap:8px}
+@media(max-width:900px){
+  #projects .works-track{--pw:min(84%,560px)}
+  #projects .wcard{opacity:.7}
+  #projects .wcard.on{opacity:1}
+}
+
+/* один проект — карточка крупнее, чтобы не было «сироты» */
+#projects .works-track:has(> .wcard:only-child){--pw:min(92%,1020px)}
+#projects .works-track:has(> .wcard:only-child) .wcard{transform:none;opacity:1;box-shadow:none}
+#projects .works-track:has(> .wcard:only-child) .wcard:hover{transform:none;opacity:1;box-shadow:none}
+@media(max-width:900px){
+  #projects .works-track:has(> .wcard:only-child){--pw:calc(100% - 24px)}
+}

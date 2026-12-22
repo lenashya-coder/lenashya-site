@@ -629,11 +629,24 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
         +'<button class="btn btn-lt btn-sm" data-addr="'+bi+'">+ Строка</button>'
         +'<button class="icb" data-rmb="'+bi+'" title="Удалить блок">×</button></div>'
         +'<label class="price-block-feature"><input type="checkbox" data-price-feature="'+bi+'"'+(b.feature?' checked':'')+'> Выделить блок как основной</label>'
+        +'<div class="sv-r" style="grid-template-columns:1fr auto;margin-top:10px;align-items:center">'
+        +'<input data-bimg="'+bi+'" value="'+esc(b.img||'')+'" placeholder="Фото карточки (ссылка на картинку)">'
+        +'<button class="btn btn-lt btn-sm" data-bimgup="'+bi+'">Загрузить фото</button>'
+        +'<input data-blead="'+bi+'" value="'+esc(b.subtitle||'')+'" placeholder="Подпись на карточке, например «5 услуг»" style="grid-column:1/-1">'
+        +'</div>'
         +'<div class="sv-lab"><span>Услуга</span><span>Примечание</span><span>Цена</span><span></span></div>'
         +rows
         +'</div>';
     }).join('');
     $$('#slist [data-price-feature]').forEach(function(inp){inp.onchange=function(){DATA.services[+inp.getAttribute('data-price-feature')].feature=inp.checked;save(true)}});
+    $$('#slist [data-bimg]').forEach(function(inp){inp.oninput=function(){DATA.services[+inp.getAttribute('data-bimg')].img=inp.value.trim();save(true)}});
+    $$('#slist [data-bimgup]').forEach(function(b){
+      b.onclick=function(){
+        var bi=+b.getAttribute('data-bimgup');
+        pick(false,function(src){DATA.services[bi].img=src;save();drawSvc()},null,false);
+      };
+    });
+    $$('#slist [data-blead]').forEach(function(inp){inp.oninput=function(){DATA.services[+inp.getAttribute('data-blead')].subtitle=inp.value;save(true)}});
     $$('#slist [data-f]').forEach(function(inp){
       inp.addEventListener(inp.tagName==='SELECT'?'change':'input',function(){
         DATA.services[+inp.getAttribute('data-b')].rows[+inp.getAttribute('data-r')][inp.getAttribute('data-f')]=inp.value;save(true);

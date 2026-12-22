@@ -889,7 +889,8 @@ button.pj-link{cursor:pointer;font-family:inherit}
 <link rel="stylesheet" href="assets/simple.css?v=s1">
 <link rel="stylesheet" href="assets/hero-photo.css?v=h5">
 <link rel="stylesheet" href="assets/laconic.css?v=l1">
-<link rel="stylesheet" href="assets/winter-red.css?v=w6">
+<link rel="stylesheet" href="assets/price-deck.css?v=p2">
+<link rel="stylesheet" href="assets/winter-red.css?v=w7">
 </head>
 <body data-page="home">
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -1092,7 +1093,15 @@ button.pj-link{cursor:pointer;font-family:inherit}
     </div>
     <section class="price-editorial" aria-label="Услуги и цены">
       <nav id="price-nav" class="price-nav" aria-label="Разделы прайса"></nav>
-      <div class="sv-grid price-grid" id="sv-grid" tabindex="-1"></div>
+      <div class="pdeck-nav" id="pdeck-nav">
+        <button class="pdn" id="pd-prev" type="button" aria-label="Предыдущая категория"></button>
+        <button class="pdn" id="pd-next" type="button" aria-label="Следующая категория"></button>
+        <span class="pdeck-hint">Выберите категорию</span>
+      </div>
+      <div class="pdeck-wrap">
+        <div class="pdeck" id="pdeck" role="list"></div>
+      </div>
+      <div class="sv-grid price-grid" id="sv-grid" tabindex="-1" hidden></div>
       <p class="price-closing" id="price-closing" hidden></p>
       <ul class="price-foot">
         <li id="pf-iter">2 итерации правок в каждом этапе</li>
@@ -1101,6 +1110,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
       </ul>
       <p class="sv-soon" id="sv-soon"></p>
     </section>
+
     <div class="nosvc rv">
       <div>
         <h2>Нужной услуги <em class="scr">нет в прайсе?</em></h2>
@@ -1491,7 +1501,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
         +gal.slice(1).map(function(g){return '<img class="wc-s" src="'+esc(g.src)+'" alt="" loading="lazy" draggable="false">'}).join('')
       : '<img class="wc-s on" src="'+esc(first)+'" alt="'+esc(w.t)+'" loading="lazy" draggable="false">';
     var btns=cardBtns(w,i);
-    return '<div class="wcard" data-i="'+i+'">'
+    return '<div class="wcard" data-i="'+i+'" role="link" tabindex="0" aria-label="'+esc(w.t)+' — открыть проект">'
       +'<div class="wcard-cov">'
       +slides
       +(gal.length>1?'<span class="wc-bar" aria-hidden="true"><i></i></span>':'')
@@ -1545,16 +1555,37 @@ button.pj-link{cursor:pointer;font-family:inherit}
 
   /* --- карусель проектов --- */
   var track=$('#track'),prevB=$('#car-prev'),nextB=$('#car-next');
-  function step(){var c=track.querySelector('.wcard');return c?c.getBoundingClientRect().width+34:400}
+  function step(){var c=track.querySelector('.wcard');return c?c.getBoundingClientRect().width+24:400}
   function carUpd(){
     var max=track.scrollWidth-track.clientWidth-4;
     prevB.disabled=track.scrollLeft<=4;
     nextB.disabled=track.scrollLeft>=max;
+    /* центральная карточка — крупнее, крайние приглушены */
+    var cards=Array.prototype.slice.call(track.querySelectorAll('.wcard'));
+    if(!cards.length)return;
+    var mid=track.scrollLeft+track.clientWidth/2,best=0,bd=1e9;
+    cards.forEach(function(el,k){
+      var c=el.offsetLeft+el.offsetWidth/2,d=Math.abs(c-mid);
+      if(d<bd){bd=d;best=k}
+    });
+    cards.forEach(function(el,k){el.classList.toggle('on',k===best)});
   }
   prevB.addEventListener('click',function(){track.scrollBy({left:-step(),behavior:'smooth'})});
   nextB.addEventListener('click',function(){track.scrollBy({left:step(),behavior:'smooth'})});
   track.addEventListener('scroll',carUpd,{passive:true});
   window.addEventListener('resize',carUpd);
+  /* клик по кадру открывает проект, кнопки внутри работают как есть */
+  track.addEventListener('click',function(e){
+    if(e.target.closest('a,button'))return;
+    var c=e.target.closest('.wcard');
+    if(c)location.hash='#/project/'+c.getAttribute('data-i');
+  });
+  track.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    if(e.target.closest('a,button'))return;
+    var c=e.target.closest('.wcard');
+    if(c){e.preventDefault();location.hash='#/project/'+c.getAttribute('data-i')}
+  });
 
   /* ================= ПОРТФОЛИО ================= */
   var curCat='Избранные';
@@ -1738,50 +1769,125 @@ button.pj-link{cursor:pointer;font-family:inherit}
     el.innerHTML=html;
   }
 
-  /* ================= УСЛУГИ ================= */
+  /* ================= УСЛУГИ: карточки категорий + окно с ценами ================= */
+  var deckK=0;
+  function pluralRu(n,a,b,c){
+    var n10=n%10,n100=n%100;
+    if(n10===1&&n100!==11)return a;
+    if(n10>=2&&n10<=4&&(n100<10||n100>=20))return b;
+    return c;
+  }
+  function priceModalOpen(bi,trigger){
+    var catalog=DATA.priceRevision===window.SITE.priceRevision?DATA:window.SITE;
+    var b=(catalog.services||[])[bi];if(!b)return;
+    var pm=$('#pm');
+    $('#pm-kicker').textContent='Прайс · '+String(bi+1).padStart(2,'0');
+    $('#pm-h').textContent=b.title;
+    $('#pm-lead').textContent=b.lead||'';
+    $('#pm-lead').hidden=!b.lead;
+    var rows=b.rows||[];
+    $('#pm-list').innerHTML=rows.map(function(r){
+      var term=r.term?'<span class="pm-term">'+esc(r.term)+'</span>':'';
+      var tag=r.tag?'<span class="pm-tag">'+esc(r.tag)+'</span><br>':'';
+      var note='';
+      if(r.note){
+        var plain=r.noteStyle==='desc'||r.note.length<150;
+        note=plain
+          ? '<p class="pm-note">'+esc(r.note)+'</p>'
+          : '<details><summary>Что входит</summary><p class="pm-note">'+esc(r.note)+'</p></details>';
+      }
+      var price=r.price?'<b class="pm-price">'+esc(r.price)+'</b>':'';
+      return '<li class="pm-row'+(r.accent==='wine'?' pm-row--hi':'')+'">'
+        +'<span class="pm-name">'+tag+esc(r.name)+'</span>'
+        +'<span class="pm-meta">'+price+term+'</span>'
+        +note+'</li>';
+    }).join('');
+    $('#pm-foot').textContent=catalog.priceClosing||'';
+    $('#pm-foot').hidden=!catalog.priceClosing;
+    pm.classList.add('on');pm.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    pm._trigger=trigger||null;
+    var box=pm.querySelector('.pm-box');box.scrollTop=0;
+    $('#pm-close').focus({preventScroll:true});
+  }
+  function priceModalClose(){
+    var pm=$('#pm');if(!pm)return;
+    pm.classList.remove('on');pm.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    if(pm._trigger)try{pm._trigger.focus({preventScroll:true})}catch(e){}
+  }
+  (function(){
+    var pm=$('#pm');if(!pm)return;
+    $('#pm-close').addEventListener('click',priceModalClose);
+    pm.addEventListener('click',function(e){if(e.target===pm)priceModalClose()});
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&pm.classList.contains('on'))priceModalClose();
+    });
+  })();
+
   function drawServices(){
     var catalog=DATA.priceRevision===window.SITE.priceRevision?DATA:window.SITE;
-    function rowHTML(r,i,extra){
-      var favorite=r.favorite===true;
-      var plain=r.noteStyle==='desc';
-      var note=r.note?(plain
-          ?'<p class="price-note price-note--desc">'+esc(r.note)+'</p>'
-          :'<details><summary>Что входит</summary><p class="price-note">'+esc(r.note)+'</p></details>'):'';
-      var cls=r.accent==='wine'?' price-item--wine':(favorite?' price-item--favorite':(r.tag?' price-item--spot':''));
-      var desc='';
-      if(r.cap)desc='<span class="price-tag">'+esc(r.cap)+'</span>';
-      return '<li class="price-item'+cls+(plain?' price-item--desc':'')+(extra||'')+'">'
-        +'<div class="price-head"><span class="price-item-name">'+desc+esc(r.name)+'</span>'
-        +'<span class="price-meta">'+(r.price?'<b class="price-amount">'+esc(r.price)+'</b>':'')
-        +(r.term?'<span class="price-term">'+esc(r.term)+'</span>':'')+'</span></div>'
-        +note
-        +'</li>';
-    }
-    $('#sv-grid').innerHTML=(catalog.services||[]).map(function(b,bi){
-      var rows=b.rows||[],plain=[],compare=[];
-      rows.forEach(function(r,i){(r.accent==='compare'?compare:plain).push([r,i])});
-      var compareHTML=compare.length?'<div class="price-compare" role="group" aria-label="Пакеты">'
-        +'<div class="price-compare-grid">'
-        +compare.map(function(x,k){var r=x[0];
-          return '<article class="price-compare-card'+(k?' price-compare-card--alt':'')+'">'
-            +'<h4>'+esc(r.name)+'</h4><b class="price-compare-price">'+esc(r.price||'')+'</b>'
-            +(r.term?'<span class="price-term">'+esc(r.term)+'</span>':'')
-            +(r.note?'<details><summary>Что входит</summary><p class="price-note">'+esc(r.note)+'</p></details>':'')+'</article>'}).join('')
-        +'</div></div>':'';
-      return '<section class="price-group">'
-        +'<div class="price-group__main">'
-        +'<div class="price-head-block"><span class="price-kicker">'+String(bi+1).padStart(2,'0')+'</span>'
-        +'<h3 id="price-group-'+bi+'" tabindex="-1">'+esc(b.title)+'</h3></div>'
-        +compareHTML
-        +'<ul class="price-list">'+plain.map(function(x){return rowHTML(x[0],x[1])}).join('')+'</ul>'
-        +'</div></section>';
+    var list=catalog.services||[];
+    var deck=$('#pdeck');
+    deck.innerHTML=list.map(function(b,bi){
+      var rows=b.rows||[];
+      var sub=b.subtitle||(rows.length?rows.length+' '+pluralRu(rows.length,'услуга','услуги','услуг'):'');
+      var img=b.img?'<img src="'+esc(b.img)+'" alt="'+esc(b.title)+'" loading="lazy" draggable="false">':'';
+      return '<button class="pcard'+(b.img?'':' pcard--plain')+'" type="button" role="listitem" data-bi="'+bi+'" aria-label="'+esc(b.title)+' — открыть цены">'
+        +'<span class="pcard-img">'+img+'</span>'
+        +'<span class="pcard-shade" aria-hidden="true"></span>'
+        +'<span class="pcard-top"><span class="pcard-num">'+String(bi+1).padStart(2,'0')+'</span>'
+        +'<span class="pcard-ico" aria-hidden="true">→</span></span>'
+        +'<span class="pcard-bot"><span class="pcard-h">'+esc(b.title)+'</span>'
+        +(sub?'<span class="pcard-sub">'+esc(sub)+'</span>':'')+'</span>'
+        +'</button>';
     }).join('');
-    var nav=$('#price-nav');
-    nav.innerHTML=(catalog.services||[]).map(function(b,i){return '<button type="button" data-price-target="price-group-'+i+'">'+esc(b.title)+'</button>'}).join('');
-    function goTo(el){if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}}
-    nav.onclick=function(e){var btn=e.target.closest('[data-price-target]');if(btn)goTo(document.getElementById(btn.dataset.priceTarget))};
-    var closing=$('#price-closing');closing.textContent=catalog.priceClosing||'';closing.hidden=!closing.textContent;
-    $('#sv-soon').textContent=catalog.soon||'';
+
+    /* навигация по колоде */
+    var prev=$('#pd-prev'),next=$('#pd-next');
+    function cards(){return Array.prototype.slice.call(deck.querySelectorAll('.pcard'))}
+    function focusCard(i,scroll){
+      var cs=cards();if(!cs.length)return;
+      deckK=Math.max(0,Math.min(cs.length-1,i));
+      cs.forEach(function(el,k){el.classList.toggle('on',k===deckK)});
+      if(scroll){
+        var el=cs[deckK];
+        deck.scrollTo({left:el.offsetLeft-24,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+      }
+      if(prev)prev.disabled=deckK<=0;
+      if(next)next.disabled=deckK>=cs.length-1;
+    }
+    if(prev)prev.onclick=function(){focusCard(deckK-1,true)};
+    if(next)next.onclick=function(){focusCard(deckK+1,true)};
+    deck.querySelectorAll('.pcard').forEach(function(el){
+      el.addEventListener('click',function(){
+        var bi=+el.getAttribute('data-bi');
+        focusCard(bi,true);
+        priceModalOpen(bi,el);
+      });
+    });
+    /* центральная карточка подсвечивается при прокрутке */
+    var raf=null;
+    deck.addEventListener('scroll',function(){
+      if(raf)return;
+      raf=requestAnimationFrame(function(){
+        raf=null;
+        var cs=cards(),anchor=deck.scrollLeft+24,best=0,bd=1e9;
+        cs.forEach(function(el,k){
+          var d=Math.abs(el.offsetLeft-anchor);
+          if(d<bd){bd=d;best=k}
+        });
+        if(best!==deckK)focusCard(best,false);
+      });
+    },{passive:true});
+    focusCard(0,false);
+
+    /* старый линейный прайс больше не показываем */
+    var grid=$('#sv-grid');if(grid){grid.innerHTML='';grid.hidden=true}
+    var nav=$('#price-nav');if(nav)nav.innerHTML='';
+    var closing=$('#price-closing');
+    if(closing){closing.textContent=catalog.priceClosing||'';closing.hidden=true}
+    var soon=$('#sv-soon');if(soon)soon.textContent=catalog.soon||'';
   }
 
   /* --- бегущая строка «Мне доверяют» --- */
@@ -2078,5 +2184,16 @@ button.pj-link{cursor:pointer;font-family:inherit}
   hdUpd();
 })();
 </script>
+<!-- Окно с ценами категории -->
+    <div class="pm" id="pm" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pm-h">
+      <div class="pm-box">
+        <button class="pm-close" id="pm-close" type="button" aria-label="Закрыть"></button>
+        <span class="pm-kicker" id="pm-kicker"></span>
+        <h2 class="pm-h" id="pm-h"></h2>
+        <p class="pm-lead" id="pm-lead"></p>
+        <ul class="pm-list" id="pm-list"></ul>
+        <p class="pm-foot" id="pm-foot"></p>
+      </div>
+    </div>
 </body>
 </html>
