@@ -277,3 +277,9 @@ body[data-page="home"] .hd:not(.hd-solid) .hd-nav{margin-left:auto}
 @media(max-width:900px){
   .hhero-logo{top:calc(env(safe-area-inset-top,0) + 52px)}
 }
+
+/* пока шапка прозрачная на главной — меню не показываем, логотип чуть выше */
+@media(max-width:900px){
+  body[data-page="home"] .hd:not(.hd-solid) .hd-burger{display:none}
+  .hhero-logo{top:calc(env(safe-area-inset-top,0) + 22px)}
+}
