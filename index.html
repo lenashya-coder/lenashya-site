@@ -887,6 +887,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
 <link rel="stylesheet" href="assets/new-year-seamless.css">
 <link rel="stylesheet" href="assets/price.css?v=frost2">
 <link rel="stylesheet" href="assets/simple.css?v=s1">
+<link rel="stylesheet" href="assets/hero-photo.css?v=h1">
 <link rel="stylesheet" href="assets/laconic.css?v=l1">
 </head>
 <body data-page="home">
@@ -920,27 +921,30 @@ button.pj-link{cursor:pointer;font-family:inherit}
 <!-- ================= ГЛАВНАЯ ================= -->
 <div class="pg on" id="pg-home">
 
-  <!-- Первый экран: окно с тёплым светом -->
-  <section class="hwin hwin--simple" aria-labelledby="lh-title">
-    <div class="hwin-body">
-      <div class="hwin-id">
-        <img class="hwin-ava" id="hero-ava" src="assets/img/lena-round.webp" alt="Лена Мыльникова" draggable="false">
-        <div class="hwin-id-txt">
-          <p class="hwin-eyebrow" id="lh-eyebrow">Лена Мыльникова</p>
-          <p class="hwin-role" id="lh-role"><span class="lhc-role-a">графический дизайнер</span> <span class="lhc-role-b"><span class="lhc-sep" aria-hidden="true">|</span> ai-креатор</span></p>
+  <!-- Первый экран: фото на весь блок + стеклянная карточка -->
+  <section class="hhero" aria-labelledby="lh-title">
+    <div class="hhero-bg" aria-hidden="true">
+      <img id="hero-photo" src="assets/img/lena-hero.webp" alt="" draggable="false">
+    </div>
+    <div class="hhero-card">
+      <div class="hhero-id">
+        <img class="hhero-ava" id="hero-ava" src="assets/img/lena-ava.webp" alt="Лена Мыльникова" draggable="false">
+        <div class="hhero-id-txt">
+          <p class="hhero-name" id="lh-eyebrow">Лена Мыльникова</p>
+          <p class="hhero-role" id="lh-role"><span class="lhc-role-a">графический дизайнер</span> <span class="lhc-role-b"><span class="lhc-sep" aria-hidden="true">|</span> ai-креатор</span></p>
         </div>
       </div>
-      <h1 class="hwin-h" id="lh-title">Если ещё не заказали дизайн —<br><em>закажите!</em></h1>
-      <nav class="hwin-dirs" aria-label="Направления">
+      <h1 class="hhero-h" id="lh-title">Если ещё не заказали дизайн —<br><em>закажите!</em></h1>
+      <nav class="hhero-dirs" aria-label="Направления">
         <a href="#/coop">Айдентика</a>
         <a href="#/coop">Бренд-стратегия</a>
         <a href="#/coop">Полиграфия</a>
         <a href="#/coop">Контент и комьюнити</a>
         <a href="#/coop">Экспо</a>
       </nav>
-      <div class="hwin-btns">
-        <a class="hwin-main" href="#/" data-scroll="#projects">Смотреть портфолио <span aria-hidden="true">→</span></a>
-        <a class="hwin-ghost" href="#cta" data-scroll="#cta">Обсудить проект</a>
+      <div class="hhero-btns">
+        <a class="hhero-main" href="#/" data-scroll="#projects">Смотреть портфолио <span aria-hidden="true">→</span></a>
+        <a class="hhero-ghost" href="#cta" data-scroll="#cta">Обсудить проект</a>
       </div>
     </div>
   </section>
@@ -1251,7 +1255,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
     if(hh){var hv=cfg.hero||def.hero||'';if(hv){hh.textContent='';hv.split(/(\*[^*]+\*)/).forEach(function(part){if(!part)return;if(part.charAt(0)==='*'&&part.length>2){var em=document.createElement('em');em.textContent=part.slice(1,-1);hh.append(em)}else{hh.append(document.createTextNode(part))}})}}
     if(eb)eb.textContent=cfg.eyebrow||def.eyebrow;
     if(role){var rv=cfg.role||def.role||'графический дизайнер | ai-креатор';role.textContent='';rv.split('|').forEach(function(part,i){if(i){var sep=document.createElement('span');sep.className='lhc-sep';sep.setAttribute('aria-hidden','true');sep.textContent='|';role.append(sep)}var sp=document.createElement('span');sp.className=i?'lhc-role-b':'lhc-role-a';sp.textContent=part.trim();role.append(sp)})}
-    $$('.hwin-dirs a').forEach(function(el,i){
+    $$('.hhero-dirs a').forEach(function(el,i){
       var v=(cfg.directions||[])[i]||{};
       el.textContent=v.t||def.directions[i].t;
     });
