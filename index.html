@@ -889,7 +889,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
 <link rel="stylesheet" href="assets/simple.css?v=s1">
 <link rel="stylesheet" href="assets/hero-photo.css?v=h5">
 <link rel="stylesheet" href="assets/laconic.css?v=l1">
-<link rel="stylesheet" href="assets/price-deck.css?v=p2">
+<link rel="stylesheet" href="assets/price-deck.css?v=p3">
 <link rel="stylesheet" href="assets/winter-red.css?v=w7">
 </head>
 <body data-page="home">
@@ -1816,14 +1816,15 @@ button.pj-link{cursor:pointer;font-family:inherit}
     document.body.style.overflow='';
     if(pm._trigger)try{pm._trigger.focus({preventScroll:true})}catch(e){}
   }
-  (function(){
+  /* окно может быть отрисовано позже скрипта — вешаем обработчики на документ */
+  document.addEventListener('click',function(e){
+    var pm=$('#pm');if(!pm||!pm.classList.contains('on'))return;
+    if(e.target.closest('#pm-close')||e.target===pm)priceModalClose();
+  });
+  document.addEventListener('keydown',function(e){
     var pm=$('#pm');if(!pm)return;
-    $('#pm-close').addEventListener('click',priceModalClose);
-    pm.addEventListener('click',function(e){if(e.target===pm)priceModalClose()});
-    document.addEventListener('keydown',function(e){
-      if(e.key==='Escape'&&pm.classList.contains('on'))priceModalClose();
-    });
-  })();
+    if(e.key==='Escape'&&pm.classList.contains('on'))priceModalClose();
+  });
 
   function drawServices(){
     var catalog=DATA.priceRevision===window.SITE.priceRevision?DATA:window.SITE;

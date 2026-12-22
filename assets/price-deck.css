@@ -1,7 +1,7 @@
 /* Прайс карточками: карусель категорий в фокусе + окно с ценами */
 
 /* ---------- сцена с карточками ---------- */
-.pdeck-wrap{position:relative;margin:clamp(26px,3.6vw,44px) 0 0}
+.pdeck-wrap{position:relative;margin:clamp(26px,3.6vw,44px) 0 0;overflow-x:clip}
 .pdeck{
   display:flex;gap:clamp(14px,1.6vw,24px);
   overflow-x:auto;overflow-y:hidden;
@@ -181,3 +181,6 @@
 @media(max-width:900px){
   #projects .works-track:has(> .wcard:only-child){--pw:calc(100% - 24px)}
 }
+
+/* страховка от горизонтального скролла из-за декора */
+#pg-coop{overflow-x:clip}
