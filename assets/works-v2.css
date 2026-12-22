@@ -221,3 +221,17 @@
   .cph-photo img{aspect-ratio:3/4}
   .cph-btns .cph-btn{width:100%;justify-content:center}
 }
+
+/* ---------- 8. заголовок площадок — заглавными ---------- */
+.plat-title{text-transform:uppercase;letter-spacing:.01em;font-size:clamp(22px,2.2vw,38px);line-height:1.12}
+@media(max-width:900px){.plat-head .works-title{font-size:clamp(20px,5.2vw,28px)}}
+
+/* ---------- 9. серебряный логотип в шапке на главной ---------- */
+.hd-logo .lg-silver{display:none}
+body[data-page="home"] .hd:not(.hd-solid) .hd-logo .lg-dark{display:none}
+body[data-page="home"] .hd:not(.hd-solid) .hd-logo .lg-silver{display:block}
+body[data-page="home"] .hd.hd-solid .hd-logo .lg-silver{display:none}
+@media(max-width:900px){
+  body[data-page="home"] .hd:not(.hd-solid) .hd-logo{display:none}
+  body[data-page="home"] .hd.hd-solid .hd-logo .lg-silver{display:none}
+}
