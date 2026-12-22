@@ -990,6 +990,10 @@ button.pj-link{cursor:pointer;font-family:inherit}
         <img src="assets/img/dprofile.svg" alt="Dprofile">
         <span class="plat-btn">Смотреть</span>
       </a>
+      <a class="plat-card" href="https://www.behance.net/elenamylnikova" target="_blank" rel="noopener">
+        <img src="assets/img/behance.svg" alt="Behance" class="plat-be">
+        <span class="plat-btn">Смотреть</span>
+      </a>
     </div>
   </section>
 
@@ -1434,6 +1438,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
   }
   function cardBtns(w,i){
     var b='';
+    if(w.be)b+='<a class="wc-btn be" href="'+esc(w.be)+'" target="_blank" rel="noopener">Смотреть на Behance</a>';
     if(w.dp)b+='<a class="wc-btn" href="'+esc(w.dp)+'" target="_blank" rel="noopener">Смотреть на Dprofile</a>';
     if(hasPdf(w))b+='<button class="wc-btn wc-pdf" type="button" data-i="'+i+'">Смотреть онлайн</button>';
     return b;
@@ -1603,6 +1608,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
     var gal=(w.g||[]).filter(function(x){return x&&x.src});
     var pI=(i-1+DATA.projects.length)%DATA.projects.length,nI=(i+1)%DATA.projects.length;
     var links='';
+    if(w.be)links+='<a class="pj-link be" href="'+esc(w.be)+'" target="_blank" rel="noopener">Смотреть на Behance</a>';
     if(w.dp)links+='<a class="pj-link dp" href="'+esc(w.dp)+'" target="_blank" rel="noopener">Смотреть на Dprofile</a>';
     if(hasPdf(w))links+='<button class="pj-link on" id="pj-online" type="button">Смотреть онлайн</button>';
 

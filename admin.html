@@ -461,7 +461,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       +'<div class="frow"><div><label>Тип работ (необязательно)</label><input id="pf-ty" value="'+esc(w.ty||'')+'" placeholder="Этикетка, упаковка"></div>'
       +'<div><label class="chk" style="margin-top:34px"><input type="checkbox" id="pf-f" '+(w.f?'checked':'')+'> Избранный проект — показывать в подборке на главной</label></div></div>'
       +'<label>Описание</label><textarea id="pf-d">'+esc(w.d||'')+'</textarea>'
-      +'<div class="frow"><div>'
+      +'<div class="frow"><div><label>Ссылка на Behance (необязательно)</label><input id="pf-be" value="'+esc(w.be||'')+'" placeholder="https://www.behance.net/..."></div>'
       +'<div><label>Ссылка на Dprofile (необязательно)</label><input id="pf-dp" value="'+esc(w.dp||'')+'" placeholder="https://dprofile.ru/..."></div></div>'
       +'<label>PDF-презентация проекта (необязательно) — откроется по кнопке «Смотреть онлайн»</label>'
       +'<div class="cov"><span id="pf-pdfn" class="hint" style="flex:1;margin:0">'+esc(w.pdf?('Приложен: '+(w.pdf.title||'презентация')+(w.pdf.src?' · '+Math.round(w.pdf.src.length/1365)+' КБ':'')):'Файл не приложен')+'</span><button class="btn btn-lt btn-sm" id="pf-pdfb">Загрузить PDF</button>'+(w.pdf?'<button class="btn btn-lt btn-sm" id="pf-pdfx">Убрать</button>':'')+'</div>'
@@ -478,7 +478,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
     }
     updGlab();
     drawG();
-    [['pf-t','t'],['pf-c','c'],['pf-ty','ty'],['pf-d','d'],['pf-dp','dp']].forEach(function(p){
+    [['pf-t','t'],['pf-c','c'],['pf-ty','ty'],['pf-d','d'],['pf-be','be'],['pf-dp','dp']].forEach(function(p){
       $('#'+p[0]).addEventListener('input',function(){w[p[1]]=this.value;save(true);drawListKeep()});
     });
     $('#pf-f').addEventListener('change',function(){w.f=this.checked;save(true);drawListKeep();updGlab();drawG()});
