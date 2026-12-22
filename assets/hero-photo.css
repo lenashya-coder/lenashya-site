@@ -90,18 +90,20 @@
 .hhero-btns{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:2px}
 .hhero-main{
   display:inline-flex;align-items:center;gap:10px;white-space:nowrap;
-  background:#fff;color:#16324f;border-radius:999px;
+  background:var(--blue-grad);color:#16324f;border-radius:999px;
   padding:13px 22px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
   transition:transform .25s, box-shadow .25s;
-  box-shadow:0 10px 24px rgba(38,58,90,.16);
+  box-shadow:0 10px 24px rgba(38,58,90,.2);
 }
-.hhero-main:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(38,58,90,.26)}
+.hhero-main:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(38,58,90,.3)}
 .hhero-ghost{
-  font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#16324f;
-  border-bottom:1px solid rgba(22,50,79,.35);padding-bottom:2px;
-  transition:border-color .25s;
+  display:inline-flex;align-items:center;
+  background:#fff;color:#16324f;border:1px solid #fff;border-radius:999px;
+  padding:12px 20px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  transition:transform .25s, box-shadow .25s, border-color .25s;
+  box-shadow:0 10px 24px rgba(38,58,90,.14);
 }
-.hhero-ghost:hover{border-color:#16324f}
+.hhero-ghost:hover{transform:translateY(-1px);border-color:#b3cef6;box-shadow:0 14px 30px rgba(38,58,90,.24)}
 
 /* мобильная версия: фото сверху, карточка поверх нижнего края */
 @media (max-width:820px){
