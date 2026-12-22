@@ -2,14 +2,14 @@
 .price-editorial{max-width:1000px;margin:clamp(34px,5vw,64px) auto 0;color:#2f2a33}
 .price-nav{display:flex;flex-wrap:wrap;gap:6px clamp(12px,2vw,24px);margin:0 0 clamp(20px,3vw,32px);padding-bottom:12px;border-bottom:1px solid #dde5f2}
 .price-nav button{min-height:0;border:0;border-radius:0;background:none!important;padding:0;cursor:pointer;color:#7c93b0;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;transition:color .2s}
-.price-nav button:hover,.price-nav button:focus-visible{color:#12151a}
+.price-nav button:hover,.price-nav button:focus-visible{color:#8d1f36}
 
 .sv-grid.price-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(26px,3.4vw,40px)}
 .price-group{display:block;padding:0;border:0;border-radius:0;background:none!important;min-width:0;scroll-margin-top:110px}
 .price-thumb{display:none!important}
 .price-head-block{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .price-group .price-kicker{color:#a8b6c9;font-size:10px;letter-spacing:.2em}
-.price-group h3{font-weight:400;font-size:clamp(20px,2vw,26px);line-height:1.15;letter-spacing:.01em;color:#12151a;margin:0}
+.price-group h3{font-weight:400;font-size:clamp(20px,2vw,26px);line-height:1.15;letter-spacing:.01em;color:#34557c;margin:0}
 
 .price-list{list-style:none;margin:0;padding:0;min-width:0}
 .price-item{padding:9px 0;border-bottom:1px solid #eaf0f9;min-width:0}
@@ -18,7 +18,7 @@
 .price-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:baseline}
 .price-item-name{font-size:16px;line-height:1.35;color:#2f2a33;overflow-wrap:anywhere}
 .price-meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:0}
-.price-amount{font-size:15px;font-weight:400;color:#12151a;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price-amount{font-size:15px;font-weight:400;color:#8d1f36;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .price-term{background:none;padding:0;color:#a2b0c3;font-size:11.5px;white-space:nowrap}
 .price-term-k{display:none}
 .price-tag{display:block;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a8b6c9;margin-bottom:2px}
@@ -31,10 +31,10 @@
 .price-item summary::-webkit-details-marker{display:none}
 .price-item summary:after{content:" ›"}
 .price-item details[open] summary:after{content:" ˅"}
-.price-item details[open] summary{color:#12151a}
+.price-item details[open] summary{color:#8d1f36}
 .price-item details .price-note{max-width:66ch;margin-top:6px;font-size:13.5px}
 
-.price-item--wine .price-item-name{color:#12151a}
+.price-item--wine .price-item-name{color:#8d1f36}
 .price-item--spot,.price-item--favorite{background:none!important;border-left:0!important;border-radius:0!important;margin:0!important;padding:11px 0!important}
 .price-item--spot .price-item-name{font-weight:500}
 
@@ -45,11 +45,11 @@
 .price-compare-card summary{cursor:pointer;color:#a8b6c9;font-size:11.5px;list-style:none;width:fit-content}
 .price-compare-card summary::-webkit-details-marker{display:none}
 .price-compare-card summary:after{content:" ›"}
-.price-compare-card details[open] summary{color:#12151a}
+.price-compare-card details[open] summary{color:#8d1f36}
 .price-compare-card details[open] summary:after{content:" ˅"}
 .price-compare-card details .price-note{margin-top:6px}
-.price-compare-card h4{font-weight:400;font-size:15.5px;line-height:1.25;color:#12151a}
-.price-compare-price{display:block;color:#12151a;font-size:16px;font-weight:500;margin:5px 0 7px}
+.price-compare-card h4{font-weight:400;font-size:15.5px;line-height:1.25;color:#3f5f86}
+.price-compare-price{display:block;color:#8d1f36;font-size:16px;font-weight:500;margin:5px 0 7px}
 .price-compare-card .price-note{font-size:13px;line-height:1.5;color:#7c7684}
 
 .price-closing{max-width:60ch;margin:clamp(24px,4vw,44px) auto 0;padding:18px 20px;border-radius:14px;background:#f2f6fd;text-align:center;font-size:14px;line-height:1.55;color:#5a6473}
