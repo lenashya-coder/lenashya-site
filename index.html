@@ -893,6 +893,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
 <link rel="stylesheet" href="assets/winter-red.css?v=w7">
 <link rel="stylesheet" href="assets/silver.css?v=s1">
 <link rel="stylesheet" href="assets/works-v2.css?v=w1">
+<link rel="stylesheet" href="assets/flat-v3.css?v=f1">
 <link rel="stylesheet" href="assets/env-card.css?v=e3">
 </head>
 <body data-page="home">
@@ -1078,20 +1079,26 @@ button.pj-link{cursor:pointer;font-family:inherit}
 
 <!-- ================= ОКНО ПРОЕКТА ================= -->
 <div class="pjv" id="pjv" role="dialog" aria-modal="true" aria-labelledby="pjv-h" aria-hidden="true">
-  <div class="pjv-box">
+  <div class="pjv-shell">
     <button class="pjv-x" id="pjv-x" type="button" aria-label="Закрыть"></button>
-    <div class="pjv-stage" id="pjv-stage"></div>
-    <div class="pjv-bar" aria-hidden="true"><i id="pjv-bar"></i></div>
-    <div class="pjv-head">
-      <div class="pjv-txt">
-        <span class="pjv-kicker" id="pjv-kicker"></span>
-        <h2 class="pjv-h" id="pjv-h"></h2>
-        <div class="pjv-pills" id="pjv-pills"></div>
-        <p class="pjv-d" id="pjv-d"></p>
+    <div class="pjv-box">
+      <div class="pjv-stage" id="pjv-stage">
+        <div class="pjv-shots" id="pjv-shots"></div>
+        <button class="pjv-arrow prev" id="pjv-prev" type="button" aria-label="Предыдущая картинка" hidden></button>
+        <button class="pjv-arrow next" id="pjv-next" type="button" aria-label="Следующая картинка" hidden></button>
       </div>
-      <div class="pjv-btns" id="pjv-btns"></div>
+      <div class="pjv-bar" aria-hidden="true"><i id="pjv-bar"></i></div>
+      <div class="pjv-head">
+        <div class="pjv-txt">
+          <span class="pjv-kicker" id="pjv-kicker"></span>
+          <h2 class="pjv-h" id="pjv-h"></h2>
+          <div class="pjv-pills" id="pjv-pills"></div>
+          <p class="pjv-d" id="pjv-d"></p>
+        </div>
+        <div class="pjv-btns" id="pjv-btns"></div>
+      </div>
+      <a class="pjv-more" href="#" id="pjv-more">Описание проекта целиком →</a>
     </div>
-    <a class="pjv-more" href="#" id="pjv-more">Описание проекта целиком →</a>
   </div>
 </div>
 
@@ -1150,11 +1157,6 @@ button.pj-link{cursor:pointer;font-family:inherit}
       </div>
       <div class="sv-grid price-grid" id="sv-grid" tabindex="-1" hidden></div>
       <p class="price-closing" id="price-closing" hidden></p>
-      <ul class="price-foot">
-        <li id="pf-iter">2 итерации правок в каждом этапе</li>
-        <li id="pf-pay">предоплата 50% / 100%</li>
-        <li id="pf-ad">адаптация под все экраны</li>
-      </ul>
       <p class="sv-soon" id="sv-soon"></p>
     </section>
 
@@ -1557,7 +1559,6 @@ button.pj-link{cursor:pointer;font-family:inherit}
       +'<div class="wcard-info"><div><div class="wcard-name">'+esc(w.t)+'</div>'
       +'<div class="wcard-tag">'+esc(w.c)+(w.ty?' · '+esc(w.ty):'')+'</div></div>'
       +'</div>'
-      +(btns?'<div class="wcard-btns">'+btns+'</div>':'')
       +'</div>';
   }
 
@@ -1638,7 +1639,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
   /* ================= ОКНО ПРОЕКТА (без ухода со страницы) ================= */
   var pjv=$('#pjv'),pjvTimer=null,pjvK=0,pjvGal=[],pjvOpenI=-1,pjvStill=matchMedia('(prefers-reduced-motion:reduce)');
   function pjvRender(){
-    var im=$$('#pjv-stage img');
+    var im=$$('#pjv-shots img');
     if(!im.length)return;
     pjvK=Math.max(0,Math.min(im.length-1,pjvK));
     im.forEach(function(el,k){el.classList.toggle('on',k===pjvK)});
@@ -1671,12 +1672,12 @@ button.pj-link{cursor:pointer;font-family:inherit}
     $('#pjv-pills').innerHTML=(w.c?'<span>'+esc(w.c)+'</span>':'')+(w.ty?'<span>'+esc(w.ty)+'</span>':'');
     var d=(w.d||'').split('\n')[0];
     $('#pjv-d').textContent=d;$('#pjv-d').hidden=!d;
-    $('#pjv-stage').innerHTML=pjvGal.map(function(src,k){
+    $('#pjv-shots').innerHTML=pjvGal.map(function(src,k){
       return '<img class="'+(k?'':'on')+'" src="'+esc(src)+'" alt="'+esc(w.t)+'" draggable="false">';
-    }).join('')
-      +(pjvGal.length>1?'<button class="pjv-arrow prev" id="pjv-prev" type="button" aria-label="Предыдущая картинка"></button>'+
-        '<button class="pjv-arrow next" id="pjv-next" type="button" aria-label="Следующая картинка"></button>'+
-        '<span class="pjv-count" id="pjv-count">1 / '+pjvGal.length+'</span>':'');
+    }).join('');
+    var pv=$('#pjv-prev'),nx=$('#pjv-next');
+    if(pv)pv.hidden=pjvGal.length<2;
+    if(nx)nx.hidden=pjvGal.length<2;
     var b='';
     if(w.be)b+='<a class="pjv-btn" href="'+esc(w.be)+'" target="_blank" rel="noopener">Behance</a>';
     if(w.dp)b+='<a class="pjv-btn" href="'+esc(w.dp)+'" target="_blank" rel="noopener">Dprofile</a>';
@@ -1685,9 +1686,6 @@ button.pj-link{cursor:pointer;font-family:inherit}
     $('#pjv-btns').innerHTML=b;
     var pdf=$('#pjv-pdf');
     if(pdf)pdf.addEventListener('click',function(){openPdf(w)});
-    var p=$('#pjv-prev'),n=$('#pjv-next');
-    if(p)p.addEventListener('click',function(){pjvK=(pjvK-1+pjvGal.length)%pjvGal.length;pjvRender()});
-    if(n)n.addEventListener('click',function(){pjvK=(pjvK+1)%pjvGal.length;pjvRender()});
     $('#pjv-more').setAttribute('href','#/project/'+i);
     pjv.classList.add('on');pjv.setAttribute('aria-hidden','false');
     document.body.style.overflow='hidden';
@@ -1704,6 +1702,11 @@ button.pj-link{cursor:pointer;font-family:inherit}
     if(back)try{back.focus({preventScroll:true})}catch(e){}
   }
   if(pjv){
+    (function(){
+      var p=$('#pjv-prev'),n=$('#pjv-next');
+      if(p)p.addEventListener('click',function(){if(!pjvGal.length)return;pjvK=(pjvK-1+pjvGal.length)%pjvGal.length;pjvRender();pjvTick()});
+      if(n)n.addEventListener('click',function(){if(!pjvGal.length)return;pjvK=(pjvK+1)%pjvGal.length;pjvRender();pjvTick()});
+    })();
     document.addEventListener('click',function(e){
       var b=e.target.closest('[data-pjv]');
       if(b){e.preventDefault();e.stopPropagation();pjvOpen(+b.getAttribute('data-pjv'));return}
@@ -1971,8 +1974,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
       return '<button class="pcard'+(b.img?'':' pcard--plain')+'" type="button" role="listitem" data-bi="'+bi+'" aria-label="'+esc(b.title)+' — открыть цены">'
         +'<span class="pcard-img">'+img+'</span>'
         +'<span class="pcard-shade" aria-hidden="true"></span>'
-        +'<span class="pcard-top"><span class="pcard-num">'+String(bi+1).padStart(2,'0')+'</span>'
-        +'<span class="pcard-ico" aria-hidden="true">→</span></span>'
+        +'<span class="pcard-top"><span class="pcard-ico" aria-hidden="true">→</span></span>'
         +'<span class="pcard-bot"><span class="pcard-h">'+esc(b.title)+'</span>'
         +(sub?'<span class="pcard-sub">'+esc(sub)+'</span>':'')+'</span>'
         +'</button>';

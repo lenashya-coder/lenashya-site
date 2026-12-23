@@ -1,0 +1,200 @@
+/* Правки 23.12: единые заголовки, скругления, без теней, окно проекта.
+   Подключается последним — правит уже существующие блоки. */
+
+/* ---------- 1. заголовки: один размер и один регистр ---------- */
+.works-title,
+.plat-title,
+.pin-h,
+.social-title,
+.h-sub{
+  font-size:clamp(30px,3.2vw,46px)!important;
+  font-weight:400!important;
+  line-height:1.08;
+  letter-spacing:-.025em;
+  text-transform:none;
+}
+.plat-title{letter-spacing:-.025em}
+@media(max-width:900px){
+  .works-title,
+  .plat-title,
+  .pin-h,
+  .social-title,
+  .h-sub,
+  .plat-head .works-title{font-size:clamp(26px,6vw,34px)!important}
+}
+
+/* ---------- 2. скругления: превью карточек ---------- */
+#projects .wcard-cov{border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.wcard-cov{border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.pf-cov{border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.pcard{border-radius:clamp(20px,2vw,28px)}
+.pjv-stage{border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+
+/* ---------- 3. теней нет: плоские карточки с тонкой окантовкой ---------- */
+.wcard,
+.wcard:hover,
+.wcard.on,
+.wcard-go,
+.wcard-go:hover,
+.pf-card,
+.pf-card:hover,
+.pcard,
+.pcard.on,
+.pcard:hover,
+.pcard.on:hover,
+.plat-card,
+.plat-card:hover,
+.plat-card:hover .plat-btn,
+.pin-blk,
+.pin-btn,
+.pin-btn:hover,
+.cph-photo,
+.cph-btn,
+.cph-btn:hover,
+.cph-btn.ghost,
+.cph-badge,
+.pm-box,
+.pjv-box,
+.pjv-btn,
+.pjv-btn:hover,
+.wc-btn,
+.wc-btn:hover,
+.soc,
+.soc:hover,
+.btn,
+.btn-blue,
+.btn-ghost,
+.btn-red,
+.car-btn,
+.rlz,
+.chip,
+.chips,
+.ti,
+.cd,
+.nosvc,
+.cta,
+.sv,
+.ab-img,
+#projects .wcard,
+#projects .wcard.on,
+#projects .wcard:hover,
+#projects .wcard.on:hover{
+  box-shadow:none!important;
+}
+/* карточки держат форму тонкой окантовкой вместо тени */
+.wcard,
+.pf-card,
+.pin-blk,
+.plat-card,
+.soc,
+.cph-btn,
+.cph-btn.ghost,
+.pcard{
+  outline:1px solid rgba(31,74,122,.10);
+  outline-offset:-1px;
+}
+#projects .wcard{background:#fff}
+
+/* ---------- 4. окно проекта ---------- */
+.pjv{padding:clamp(52px,6vw,76px) clamp(10px,2.2vw,32px) clamp(10px,2.2vw,32px)}
+.pjv-shell{position:relative;width:min(1080px,100%);display:flex;justify-content:center}
+.pjv-box{
+  width:100%;
+  padding:0;
+  border-radius:clamp(20px,2.2vw,28px);
+  overflow:auto;
+  max-height:calc(100svh - clamp(72px,9vw,116px));
+}
+.pjv-x{
+  position:absolute;top:calc(-1 * clamp(44px,4.4vw,54px));right:0;
+  margin:0;float:none;
+  width:44px;height:44px;
+  background:rgba(255,255,255,.94);
+  border:1px solid rgba(255,255,255,.7);
+  color:#1f4a7a;
+  z-index:7;
+}
+.pjv-x:hover{background:#fff}
+
+/* фото — во всю ширину окна, без полей */
+.pjv-stage{aspect-ratio:16/10;background:#eaf2fb}
+@media(max-width:640px){.pjv-stage{aspect-ratio:4/3}}
+
+/* стрелки на кадре, у самых краёв; полоса прогресса — под фото во всю ширину */
+.pjv-stage .pjv-arrow[hidden]{display:none}
+.pjv-stage .pjv-arrow{
+  top:50%;transform:translateY(-50%);
+  width:38px;height:38px;
+  background:rgba(255,255,255,.9);
+  border:1px solid rgba(255,255,255,.8);
+  color:#1f4a7a;
+}
+.pjv-stage .pjv-arrow:hover{background:#fff}
+.pjv-stage .pjv-arrow.prev{left:clamp(10px,1.4vw,18px)}
+.pjv-stage .pjv-arrow.next{right:clamp(10px,1.4vw,18px)}
+.pjv-bar{margin-top:0}
+
+/* контент под фото */
+.pjv-head{padding:clamp(14px,1.8vw,24px) clamp(16px,2vw,26px) 0;margin-top:0}
+.pjv-more{margin:clamp(14px,1.8vw,22px) clamp(16px,2vw,26px) clamp(18px,2.2vw,26px)}
+.pjv-pills{display:none}
+
+/* ---------- 5. «Сотрудничество»: аватарка вместо большого фото ---------- */
+.cph{grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,3.4vw,54px);align-items:center}
+.cph-photo{
+  width:clamp(150px,17vw,210px);
+  border-radius:50%;
+  overflow:hidden;
+  outline:1px solid rgba(31,74,122,.12);
+}
+.cph-photo img{aspect-ratio:1/1;border-radius:50%}
+.cph-photo::after{display:none}
+.cph-badge{display:none}
+@media(max-width:980px){
+  .cph{grid-template-columns:1fr;gap:clamp(18px,4vw,28px)}
+  .cph-photo{width:clamp(132px,34vw,168px);max-width:none}
+}
+@media(max-width:560px){
+  .cph-photo img{aspect-ratio:1/1}
+}
+
+/* кадры внутри сцены окна */
+.pjv-shots{position:absolute;inset:0}
+
+/* ---------- 6. первый экран и конверт: без теней ---------- */
+.hhero-ava,
+.hhero-main,
+.hhero-main:hover,
+.hhero-ghost,
+.hhero-ghost:hover,
+.hhero--ny .hhero-main,
+.hhero--ny .hhero-main:hover,
+.hhero--ny .hhero-ava,
+.hhero--ny .hhero-ghost,
+.hhero--ny .hhero-ghost:hover,
+body[data-page="home"] .hd .hd-cta,
+body[data-page="home"] .hd .hd-cta:hover,
+.env-letter,
+.env-bunny,
+.env-inner,
+.env-body:hover,
+.mq,
+.mq u{
+  box-shadow:none!important;
+}
+.hhero-main,.hhero-ghost{outline:1px solid rgba(255,255,255,.5);outline-offset:-1px}
+.hhero--ny .hhero-main,.hhero--ny .hhero-ghost{outline:1px solid rgba(31,74,122,.16);outline-offset:-1px}
+.hhero-ava{outline:1px solid rgba(255,255,255,.85);outline-offset:-1px}
+.env-letter,.env-bunny{outline:1px solid rgba(44,76,120,.10);outline-offset:-1px}
+.mq{outline:1px solid rgba(31,74,122,.10);outline-offset:-1px}
+.tl .ti u,.tl .ti.on u{box-shadow:none!important}
+/* страница проекта: те же плоские кнопки и стрелки */
+.pj-link,
+.pj-link.be,
+.pj-link:hover,
+.pjs-arrow,
+.pjs-arrow:hover,
+.pjs-count,
+.pjs-bar{box-shadow:none!important}
+.pj-link.be{outline:1px solid rgba(31,74,122,.14);outline-offset:-1px}
+.pjs-arrow{background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.8)}
