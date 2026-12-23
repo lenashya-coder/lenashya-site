@@ -896,6 +896,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
 <link rel="stylesheet" href="assets/no-silver.css?v=n1">
 <link rel="stylesheet" href="assets/flat-v3.css?v=f1">
 <link rel="stylesheet" href="assets/air-v4.css?v=a1">
+<link rel="stylesheet" href="assets/air-v5.css?v=a2">
 </head>
 <body data-page="home">
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -946,11 +947,11 @@ button.pj-link{cursor:pointer;font-family:inherit}
       </div>
       <h1 class="hhero-h" id="lh-title">Если ещё не заказали дизайн —<br><em>закажите!</em></h1>
       <nav class="hhero-dirs" aria-label="Направления">
-        <a href="#/coop">Айдентика</a>
-        <a href="#/coop">Бренд-стратегия</a>
-        <a href="#/coop">Полиграфия</a>
-        <a href="#/coop">Контент и комьюнити</a>
-        <a href="#/coop">Экспо</a>
+        <button type="button" data-dir="0">Айдентика</button>
+        <button type="button" data-dir="1">Бренд-стратегия</button>
+        <button type="button" data-dir="2">Полиграфия</button>
+        <button type="button" data-dir="3">Контент и комьюнити</button>
+        <button type="button" data-dir="4">Экспо</button>
       </nav>
       <div class="hhero-btns">
         <a class="hhero-main" href="#/" data-scroll="#projects">Смотреть портфолио <span aria-hidden="true">→</span></a>
@@ -1026,7 +1027,6 @@ button.pj-link{cursor:pointer;font-family:inherit}
     <div class="social rv">
       <div>
         <h2 class="social-title" id="sc-title">Заходите<br><em class="scr">в гости</em></h2>
-        <p class="social-note" id="sc-note">Работы, процесс, закулисье и&nbsp;новости:</p>
       </div>
       <div class="social-grid" id="sc-grid">
         <a class="soc" href="https://t.me/lenashya" target="_blank" rel="noopener">
@@ -1126,10 +1126,6 @@ button.pj-link{cursor:pointer;font-family:inherit}
           <li>Каждый проект веду лично</li>
         </ul>
         <p class="cph-p">Забочусь о&nbsp;том, чтобы узнать бренд изнутри, понять, в&nbsp;чём заключается основная цель бизнеса, и&nbsp;определить, как наилучшим образом показать его миру с&nbsp;помощью визуала. Каждый проект я веду лично: от&nbsp;первого разговора до передачи финальных файлов.</p>
-        <div class="cph-btns">
-          <a class="cph-btn" href="#/coop" data-scroll="#price">Смотреть прайс</a>
-          <a class="cph-btn ghost" href="https://t.me/lenashya" target="_blank" rel="noopener">Обсудить проект</a>
-        </div>
       </div>
     </div>
     <div class="mq rv" aria-label="Мне доверяют">
@@ -1156,7 +1152,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
         <h2>Нужной услуги <em class="scr">нет в прайсе?</em></h2>
         <p>Если вашего запроса нет в&nbsp;прайсе, возможно, я&nbsp;с&nbsp;ним не&nbsp;работаю на&nbsp;постоянной основе. Но&nbsp;я&nbsp;всегда открыта к&nbsp;новым проектам&nbsp;— напишите мне, обсудим проект, и&nbsp;я&nbsp;подскажу, смогу&nbsp;ли взять его в&nbsp;работу, и&nbsp;сформирую индивидуальное предложение.</p>
       </div>
-      <a class="btn btn-blue" href="#/coop" data-scroll="#terms">Узнать условия сотрудничества</a>
+      <a class="btn btn-blue" href="https://t.me/lenashya" target="_blank" rel="noopener">Связаться</a>
     </div>
     <h2 class="h-sub">Этапы <em class="scr">работы</em></h2>
     <div class="tl" id="tl">
@@ -1230,8 +1226,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
       <div class="ftr-req">
         <div class="ftr-cap">Реквизиты</div>
         ИП Мыльникова Елена Анатольевна<br>
-        ИНН 732791691222<br>
-        ОГРНИП 326730000020884
+        <span class="ftr-num">ИНН 732791691222</span><span class="ftr-sep">·</span><span class="ftr-num">ОГРНИП 326730000020884</span>
         <a class="ftr-pol" href="#/personal">Политика конфиденциальности</a>
       </div>
     </div>
@@ -1317,11 +1312,50 @@ button.pj-link{cursor:pointer;font-family:inherit}
     if(hh){var hv=cfg.hero||def.hero||'';if(hv){hh.textContent='';hv.split(/(\*[^*]+\*)/).forEach(function(part){if(!part)return;if(part.charAt(0)==='*'&&part.length>2){var em=document.createElement('em');em.textContent=part.slice(1,-1);hh.append(em)}else{hh.append(document.createTextNode(part))}})}}
     if(eb)eb.textContent=cfg.eyebrow||def.eyebrow;
     if(role){var rv=cfg.role||def.role||'графический дизайнер | ai-креатор';role.textContent='';rv.split('|').forEach(function(part,i){if(i){var sep=document.createElement('span');sep.className='lhc-sep';sep.setAttribute('aria-hidden','true');sep.textContent='|';role.append(sep)}var sp=document.createElement('span');sp.className=i?'lhc-role-b':'lhc-role-a';sp.textContent=part.trim();role.append(sp)})}
-    $$('.hhero-dirs a').forEach(function(el,i){
+    $$('.hhero-dirs button').forEach(function(el,i){
       var v=(cfg.directions||[])[i]||{};
       el.textContent=v.t||def.directions[i].t;
     });
   }
+
+  /* --- окно направления с первого экрана: описание + прайс --- */
+  function dirModalOpen(i,trigger){
+    var def=window.HOME_DEFAULTS||{},cfg=(window.SITE&&window.SITE.home)||{};
+    var list=(cfg.directions&&cfg.directions.length)?cfg.directions:(def.directions||[]);
+    var v=list[i]||(def.directions||[])[i];if(!v)return;
+    var dm=document.getElementById('dirm');if(!dm)return;
+    document.getElementById('dirm-h').textContent=v.t||'';
+    document.getElementById('dirm-d').textContent=v.d||'';
+    dm.classList.add('on');dm.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    dm._trigger=trigger||null;
+    dm._dir=i;
+    document.getElementById('dirm-close').focus({preventScroll:true});
+  }
+  function dirModalClose(){
+    var dm=document.getElementById('dirm');if(!dm)return;
+    dm.classList.remove('on');dm.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    if(dm._trigger)try{dm._trigger.focus({preventScroll:true})}catch(e){}
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.hhero-dirs button');
+    if(b){e.preventDefault();dirModalOpen(+b.getAttribute('data-dir'),b);return}
+    var dm=document.getElementById('dirm');if(!dm||!dm.classList.contains('on'))return;
+    if(e.target.closest('#dirm-price')){
+      e.preventDefault();
+      var name=(document.getElementById('dirm-h').textContent||'').trim();
+      dirModalClose();
+      pendingScroll='#price';pendingDir=name;
+      location.hash='#/coop';
+      return;
+    }
+    if(e.target.closest('#dirm-close')||e.target===dm)dirModalClose();
+  });
+  document.addEventListener('keydown',function(e){
+    var dm=document.getElementById('dirm');
+    if(dm&&dm.classList.contains('on')&&e.key==='Escape')dirModalClose();
+  });
 
   /* --- слайдшоу на первом экране --- */
   var heroTimer=null;
@@ -1400,7 +1434,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
     coop:'Сотрудничество — lenashya',
     personal:'Политика конфиденциальности — lenashya'
   };
-  var page='home', pendingScroll=null;
+  var page='home', pendingScroll=null, pendingDir=null;
 
   function parseHash(){
     var h=location.hash.replace(/^#\/?/,'');
@@ -1434,6 +1468,17 @@ button.pj-link{cursor:pointer;font-family:inherit}
       }
     }
     document.title=TITLES[page]||TITLES.home;
+    if(pendingDir){
+      var want=pendingDir;pendingDir=null;
+      setTimeout(function(){
+        try{
+          var cat=(DATA.priceRevision===window.SITE.priceRevision?DATA:window.SITE).services||[];
+          var k=-1;
+          for(var i=0;i<cat.length;i++){if(String(cat[i].title||'').trim()===want){k=i;break}}
+          if(k>=0)priceModalOpen(k,null);
+        }catch(e){}
+      },320);
+    }
     if(pendingScroll){
       var t=$(pendingScroll);pendingScroll=null;
       if(t){setTimeout(function(){t.scrollIntoView({behavior:'auto',block:'start'})},30)}
@@ -2312,6 +2357,19 @@ button.pj-link{cursor:pointer;font-family:inherit}
   hdUpd();
 })();
 </script>
+<!-- Окно направления с первого экрана -->
+    <div class="pm dirm" id="dirm" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dirm-h">
+      <div class="pm-box">
+        <button class="pm-close" id="dirm-close" type="button" aria-label="Закрыть"></button>
+        <span class="pm-kicker">Направление</span>
+        <h2 class="pm-h" id="dirm-h"></h2>
+        <p class="pm-lead" id="dirm-d"></p>
+        <div class="dirm-foot">
+          <a class="btn btn-blue" id="dirm-price" href="#/coop" data-scroll="#price">Смотреть прайс</a>
+        </div>
+      </div>
+    </div>
+
 <!-- Окно с ценами категории -->
     <div class="pm" id="pm" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pm-h">
       <div class="pm-box">
