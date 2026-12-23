@@ -1,5 +1,5 @@
-/* Правки 23.12 (3): воздух у превью, логотип выше, блок «Больше, чем дизайн»
-   с кроличьей лапкой и анимированные лапки в блоке «Заходите в гости». */
+/* Правки 23.12 (3): воздух у текста превью и первый экран — логотип выше,
+   карточка шире, кнопки в одну строку. */
 
 /* ---------- 1. воздух у текста превью ---------- */
 #projects .wcard-info{padding:22px 4px 4px}
@@ -41,98 +41,4 @@
   .hhero-btns{gap:8px;flex-wrap:nowrap}
   .hhero-main{padding:11px 14px;font-size:9.5px;letter-spacing:.05em}
   .hhero-ghost{padding:10px 12px;font-size:9.5px;letter-spacing:.05em}
-}
-
-/* ---------- 3. блок «Больше, чем дизайн» ---------- */
-#more{margin-top:clamp(56px,7vw,96px);margin-bottom:clamp(20px,3vw,40px)}
-.more{
-  position:relative;overflow:hidden;
-  display:grid;grid-template-columns:auto minmax(0,1fr);
-  align-items:center;gap:clamp(24px,4.2vw,68px);
-  padding:clamp(30px,4.4vw,64px) clamp(24px,4vw,60px);
-  border-radius:clamp(22px,2.4vw,34px);
-  border:1px solid #dbe7f5;
-  background:
-    radial-gradient(90% 120% at 8% 0%,#f4f9ff 0%,#f4f9ff00 58%),
-    linear-gradient(160deg,#eef5ff 0%,#e2edfc 52%,#d3e3f8 100%);
-}
-/* след лапки — крупный, бледный, на фоне справа */
-.more-ghost{
-  position:absolute;right:clamp(24px,7vw,130px);top:50%;
-  width:clamp(190px,23vw,340px);height:auto;
-  transform:translateY(-50%) rotate(-9deg);
-  opacity:.1;pointer-events:none;
-  filter:brightness(.4) saturate(0);
-}
-@media(max-width:980px){
-  .more-ghost{display:none}
-}
-.more-mark{
-  position:relative;z-index:2;flex:none;
-  width:clamp(84px,9vw,124px);height:clamp(84px,9vw,124px);
-  border-radius:50%;
-  display:grid;place-items:center;
-  background:#fff;
-  border:1px solid #dbe7f5;
-  color:#1f4a7a;
-}
-.more-mark img{
-  width:44%;height:auto;display:block;
-  opacity:.9;
-}
-.more-txt{position:relative;z-index:2;max-width:62ch}
-.more-k{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8fa2b6}
-.more-h{
-  margin:clamp(10px,1.2vw,16px) 0 0;
-  font-weight:400;font-size:clamp(28px,3.6vw,52px);line-height:1.04;letter-spacing:-.03em;
-  color:#1f4a7a;
-}
-.more-h em{font-style:normal;color:#356b9f}
-.more p{margin:clamp(12px,1.4vw,18px) 0 0;font-size:clamp(14px,1.15vw,16.5px);line-height:1.65;color:#3d464f}
-.more-line{margin-top:clamp(10px,1.2vw,16px)!important;color:#1f4a7a!important;font-weight:500}
-@media(max-width:760px){
-  .more{grid-template-columns:1fr;gap:clamp(18px,4vw,26px);text-align:left}
-  .more-mark{width:clamp(72px,20vw,96px);height:clamp(72px,20vw,96px)}
-}
-
-/* ---------- 4. лапки в блоке «Заходите в гости» ---------- */
-.social{position:relative;overflow:hidden}
-.soc-paw{
-  position:absolute;z-index:4;right:clamp(22px,2.6vw,40px);bottom:clamp(14px,1.8vw,26px);
-  width:clamp(48px,4.4vw,64px);height:auto;pointer-events:none;
-  opacity:0;
-  animation:socPaw 8s ease-in-out infinite;
-}
-.soc-paw img{width:100%;height:auto;display:block;opacity:.75}
-/* второй отпечаток — следом, ниже и левее */
-.soc-paw-2{
-  position:absolute!important;right:76%!important;top:44%!important;
-  width:62%!important;height:auto!important;
-  transform:rotate(-16deg);opacity:0!important;
-  animation:socPaw2 8s ease-in-out infinite;
-}
-@keyframes socPaw{
-  0%{opacity:0;transform:translateY(8px) rotate(-6deg) scale(.94)}
-  14%{opacity:.8;transform:translateY(0) rotate(0) scale(1)}
-  52%{opacity:.8;transform:translateY(0) rotate(0) scale(1)}
-  72%{opacity:0;transform:translateY(-6px) rotate(4deg) scale(1.02)}
-  100%{opacity:0;transform:translateY(8px) rotate(-6deg) scale(.94)}
-}
-@keyframes socPaw2{
-  0%,6%{opacity:0}
-  22%{opacity:.45}
-  52%{opacity:.45}
-  70%{opacity:0}
-  100%{opacity:0}
-}
-@media (prefers-reduced-motion:reduce){
-  .soc-paw,.soc-paw-2{animation:none;opacity:.7!important}
-}
-/* место под следы внизу справа */
-@media(min-width:901px){
-  #contacts .social{align-items:start;padding-bottom:calc(56px + 74px)}
-}
-@media(max-width:900px){
-  #contacts .social{padding-bottom:96px}
-  .soc-paw{right:20px;bottom:22px;width:48px}
 }
