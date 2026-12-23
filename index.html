@@ -895,7 +895,6 @@ button.pj-link{cursor:pointer;font-family:inherit}
 <link rel="stylesheet" href="assets/works-v2.css?v=w1">
 <link rel="stylesheet" href="assets/no-silver.css?v=n1">
 <link rel="stylesheet" href="assets/flat-v3.css?v=f1">
-<link rel="stylesheet" href="assets/env-card.css?v=e4">
 </head>
 <body data-page="home">
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -959,33 +958,20 @@ button.pj-link{cursor:pointer;font-family:inherit}
     </div>
   </section>
 
-  <!-- Новогоднее поздравление в конверте -->
-  <section class="wrap env-wrap">
-    <div class="env" id="env">
-      <button class="env-body" type="button" id="env-open" aria-expanded="false" aria-controls="env-letter">
-        <span class="env-pocket" aria-hidden="true"></span>
-        <img class="env-br tl" src="assets/img/ny/branch-tl.png" alt="" aria-hidden="true" draggable="false">
-        <img class="env-br br" src="assets/img/ny/branch-br.png" alt="" aria-hidden="true" draggable="false">
-        <span class="env-face">
-          <span class="env-hint">Ой, тут что-то есть — откройте!</span>
-          <span class="env-from">Лена · lenashya</span>
-        </span>
-      </button>
-      <div class="env-letter" id="env-letter" role="region" aria-label="Новогоднее поздравление">
-        <button class="env-close" type="button" id="env-close" aria-label="Закрыть письмо"></button>
-        <img class="env-br tl" src="assets/img/ny/branch-tl.png" alt="" aria-hidden="true" draggable="false">
-        <img class="env-br br" src="assets/img/ny/branch-br.png" alt="" aria-hidden="true" draggable="false">
-        <div class="env-letter-grid">
-          <div class="env-letter-txt">
-            <span class="env-kicker" aria-hidden="true">2027</span>
-            <h2 id="ny-title">Волшебству быть!</h2>
-            <p id="ny-message">Новый год уже на пороге. Пусть в 2027-м откроются нужные двери, а то, что давно задумано, случится — как по волшебству!</p>
-            <p class="ny-bold" id="ny-signoff">С наступающим 2027 годом и Рождеством!</p>
-          </div>
-          <div class="env-bunny">
-            <img src="assets/img/ny/bunny.webp" alt="Кролик в голубом свитере с ёлочным шаром" draggable="false">
-          </div>
-        </div>
+  <!-- Новогоднее поздравление -->
+  <section class="wrap">
+    <div class="ny ny-winter rv">
+      <span class="ny-glow" aria-hidden="true"></span>
+      <span class="ny-fl ny-f1" aria-hidden="true">✦</span>
+      <span class="ny-fl ny-f2" aria-hidden="true">✦</span>
+      <span class="ny-fl ny-f3" aria-hidden="true">✦</span>
+      <div class="ny-txt">
+        <h2 id="ny-title">Волшебству быть!</h2>
+        <p id="ny-message">Новый год уже на пороге. Пусть в 2027-м откроются нужные двери, а то, что давно задумано, случится — как по волшебству!</p>
+        <p class="ny-bold" id="ny-signoff">С наступающим 2027 годом и Рождеством!</p>
+      </div>
+      <div class="ny-img">
+        <img id="ny-image" src="assets/img/ny-winter-door.webp" alt="Заснеженная лестница у золотой двери — новогодняя иллюстрация" loading="lazy">
       </div>
     </div>
   </section>
@@ -2285,22 +2271,6 @@ button.pj-link{cursor:pointer;font-family:inherit}
     var ny=Object.assign({},window.NY_DEFAULTS,DATA.ny||{}), im=$('#ny-image');
     ['title','message','signoff'].forEach(function(k){var el=$('#ny-'+k);if(el&&ny[k])el.textContent=ny[k]});
     if(im){im.src=ny.image||window.NY_DEFAULTS.image;im.alt=ny.alt}
-  })();
-  /* --- конверт с поздравлением --- */
-  (function(){
-    var env=$('#env'),op=$('#env-open'),cl=$('#env-close');
-    if(!env||!op)return;
-    function setOpen(on){
-      env.classList.toggle('open',on);
-      op.setAttribute('aria-expanded',on?'true':'false');
-      if(on){ if(cl)cl.focus({preventScroll:true}); }
-      else { op.focus({preventScroll:true}); }
-    }
-    op.addEventListener('click',function(){setOpen(true)});
-    if(cl)cl.addEventListener('click',function(){setOpen(false)});
-    document.addEventListener('keydown',function(e){
-      if(e.key==='Escape'&&env.classList.contains('open'))setOpen(false);
-    });
   })();
   drawLinks();
   /* --- окно «Все проекты» --- */

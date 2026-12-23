@@ -52,3 +52,29 @@
 
 /* ---------- 6. конверт: без серебряной печати ---------- */
 .env-seal{background:#fff!important;border:1px solid #dbe7f5!important;color:#1f4a7a!important}
+
+/* ---------- 7. баннер с поздравлением: голубой фон, тёмный текст ---------- */
+.ny.ny-winter{
+  background:linear-gradient(118deg,#dce8fa 0%,#eaf2fd 46%,#cfe0f7 100%)!important;
+  color:var(--head);
+}
+.ny-winter .ny-txt h2{color:#16324f!important;text-shadow:none!important}
+.ny-winter .ny-txt p{color:#3d464f!important}
+.ny-winter .ny-bold{color:#1f4a7a!important}
+.ny-winter .ny-glow{
+  background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0) 72%)!important;
+}
+.ny-fl{color:rgba(31,74,122,.35)!important}
+/* фото мягко входит в голубой блок, без тёмных подложек */
+.ny-winter .ny-img::after{
+  background:
+    linear-gradient(180deg,rgba(220,232,250,.55) 0%,rgba(220,232,250,0) 22%),
+    linear-gradient(0deg,rgba(207,224,247,.5) 0%,rgba(207,224,247,0) 26%)!important;
+}
+.ny-winter .ny-img::before{
+  background:radial-gradient(75% 65% at 78% 22%,rgba(255,224,178,.22),rgba(255,224,178,0) 70%)!important;
+}
+.ny-winter .ny-img img{
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 8%,#000 34%)!important;
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 8%,#000 34%)!important;
+}
