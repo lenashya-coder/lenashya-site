@@ -149,22 +149,22 @@
 .hhero--ny .hhero-card{
   background:rgba(255,255,255,.36);
   border-color:rgba(255,255,255,.6);
-  color:#3a1a22;
+  color:#16324f;
 }
-.hhero--ny .hhero-name{color:#3a1a22}
-.hhero--ny .hhero-role{color:#8a4a55}
-.hhero--ny .hhero-role .lhc-sep{color:rgba(138,74,85,.45)}
-.hhero--ny .hhero-h{color:#3a1a22}
-.hhero--ny .hhero-h em{color:#b3263a}
+.hhero--ny .hhero-name{color:#16324f}
+.hhero--ny .hhero-role{color:#3a424d}
+.hhero--ny .hhero-role .lhc-sep{color:rgba(58,66,77,.4)}
+.hhero--ny .hhero-h{color:#16324f}
+.hhero--ny .hhero-h em{color:#1f4a7a}
 .hhero--ny .hhero-dirs a{
-  background:rgba(255,255,255,.86);border-color:rgba(255,255,255,.95);color:#b3263a;
+  background:rgba(255,255,255,.86);border-color:rgba(255,255,255,.95);color:#1f4a7a;
 }
-.hhero--ny .hhero-dirs a:hover{background:#b3263a;border-color:#b3263a;color:#fff}
+.hhero--ny .hhero-dirs a:hover{background:#1f4a7a;border-color:#1f4a7a;color:#fff}
 .hhero--ny .hhero-main{background:#b3cef6;color:#16324f;box-shadow:0 10px 24px rgba(38,58,90,.18)}
 .hhero--ny .hhero-main:hover{box-shadow:0 14px 30px rgba(38,58,90,.28)}
-.hhero--ny .hhero-ghost{color:#b3263a;border-bottom-color:rgba(179,38,58,.4)}
-.hhero--ny .hhero-ghost:hover{border-color:#b3263a}
-.hhero--ny .hhero-ava{border-color:#fff;box-shadow:0 8px 22px rgba(179,38,58,.25)}
+.hhero--ny .hhero-ghost{color:#1f4a7a;border-bottom-color:rgba(31,74,122,.4)}
+.hhero--ny .hhero-ghost:hover{border-color:#1f4a7a}
+.hhero--ny .hhero-ava{border-color:#fff;box-shadow:0 8px 22px rgba(38,58,90,.22)}
 /* в новогоднем варианте шапка тоже голубая, без чёрной кнопки */
 body[data-page="home"] .hhero--ny ~ * .hd-cta,
 body[data-page="home"] .hd .hd-cta{background:var(--blue-grad);color:#16324f;box-shadow:0 8px 20px rgba(38,58,90,.18)}
@@ -177,10 +177,10 @@ body[data-page="home"] .hd .hd-cta:hover{box-shadow:0 10px 24px rgba(38,58,90,.2
 }
 .hhero--ny .hhero-main:hover{background:#c3d8f8;border-color:#c3d8f8;box-shadow:0 14px 30px rgba(38,58,90,.3)}
 .hhero--ny .hhero-ghost{
-  background:#fff;color:#b3263a;border:1px solid #fff;border-radius:999px;
+  background:#fff;color:#1f4a7a;border:1px solid #fff;border-radius:999px;
   padding:12px 20px;box-shadow:0 10px 24px rgba(38,58,90,.12);
 }
-.hhero--ny .hhero-ghost:hover{background:#fff;border-color:#b3263a;box-shadow:0 14px 30px rgba(38,58,90,.2)}
+.hhero--ny .hhero-ghost:hover{background:#fff;border-color:#1f4a7a;box-shadow:0 14px 30px rgba(38,58,90,.2)}
 
 /* ---------- голубой первый экран: шапка без чёрного ---------- */
 body[data-page="home"] .hd .hd-cta{

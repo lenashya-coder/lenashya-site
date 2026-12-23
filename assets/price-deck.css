@@ -115,7 +115,7 @@
   background:#eef4fd;color:#5d7ea6;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
 }
 .pm-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}
-.pm-price{font-size:clamp(16px,1.5vw,18.5px);color:#8d1f36;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pm-price{font-size:clamp(16px,1.5vw,18.5px);color:#1f4a7a;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pm-term{font-size:11.5px;color:#9fb0c6;white-space:nowrap}
 .pm-note{margin:10px 0 0;font-size:13px;line-height:1.55;color:#8a94a4;grid-column:1/-1;max-width:64ch}
 .pm-row details{margin-top:8px;grid-column:1/-1}
@@ -126,7 +126,7 @@
 }
 .pm-row summary::-webkit-details-marker{display:none}
 .pm-row summary::after{content:' ›'}
-.pm-row details[open] summary{color:#8d1f36}
+.pm-row details[open] summary{color:#1f4a7a}
 .pm-row details[open] summary::after{content:' ˅'}
 .pm-row details .pm-note{margin-top:8px}
 .pm-foot{margin:clamp(20px,2.4vw,28px) 0 0;font-size:12px;line-height:1.6;color:#a3aebc}

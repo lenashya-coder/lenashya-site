@@ -3,10 +3,10 @@
 
 /* ---- общий акцент: бордовый ---- */
 :root{
-  --red:#ac2238;
-  --red-deep-1:#aa2137;
-  --red-deep-2:#5f0d1b;
-  --grad-red:linear-gradient(135deg,#aa2137 0%,#8c1a2c 45%,#5f0d1b 100%);
+  --red:#1f4a7a;
+  --red-deep-1:#2b5f95;
+  --red-deep-2:#123a63;
+  --grad-red:linear-gradient(150deg,#2f6699 0%,#1f4a7a 46%,#123a63 100%);
 }
 
 /* ---- шапка: сверху на главной без подложки, стекло после половины экрана ---- */
@@ -17,14 +17,14 @@ body[data-page="home"] .hd:not(.hd-solid) .hd-pill{
 body[data-page="home"] .hd.hd-solid .hd-pill{
   background:rgba(255,255,255,.74);
   border:1px solid rgba(255,255,255,.85);
-  box-shadow:0 10px 30px rgba(172,34,56,.12);
+  box-shadow:0 10px 30px rgba(31,74,122,.12);
   -webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
 }
-body[data-page="home"] .hd .hd-nav a{color:#5f0d1b;opacity:.82}
+body[data-page="home"] .hd .hd-nav a{color:#123a63;opacity:.82}
 body[data-page="home"] .hd .hd-nav a:hover,
-body[data-page="home"] .hd .hd-nav a.act{color:#ac2238;opacity:1}
-body[data-page="home"] .hd .hd-cta{box-shadow:0 8px 20px rgba(172,34,56,.26)}
-body[data-page="home"] .hd .hd-burger{color:#5f0d1b}
+body[data-page="home"] .hd .hd-nav a.act{color:#1f4a7a;opacity:1}
+body[data-page="home"] .hd .hd-cta{box-shadow:0 8px 20px rgba(31,74,122,.22)}
+body[data-page="home"] .hd .hd-burger{color:#123a63}
 /* на самом верху логотип тёмный, а не белый: фото светлое */
 body[data-page="home"] .hd:not(.hd-solid) .lg-dark{display:block}
 body[data-page="home"] .hd:not(.hd-solid) .lg-light{display:none}
@@ -35,16 +35,16 @@ body[data-page="home"] .hd:not(.hd-solid) .lg-light{display:none}
   border-color:rgba(255,255,255,.62);
   box-shadow:0 24px 60px rgba(38,58,90,.18), inset 0 1px 0 rgba(255,255,255,.6);
 }
-.hhero-name,.hhero-h,.hhero-h em{color:#3a1a22}
-.hhero-role{color:#8a4a55}
+.hhero-name,.hhero-h,.hhero-h em{color:#16324f}
+.hhero-role{color:#3a424d}
 .hhero-role .lhc-sep{color:rgba(138,74,85,.45)}
-.hhero-dirs a{background:rgba(255,255,255,.86);border-color:rgba(255,255,255,.95);color:#8c1a2c}
-.hhero-dirs a:hover{background:#ac2238;border-color:#ac2238;color:#fff}
+.hhero-dirs a{background:rgba(255,255,255,.86);border-color:rgba(255,255,255,.95);color:#22527f}
+.hhero-dirs a:hover{background:#1f4a7a;border-color:#1f4a7a;color:#fff}
 .hhero-main{background:var(--blue-grad);color:#16324f;box-shadow:0 10px 24px rgba(38,58,90,.2)}
 .hhero-main:hover{box-shadow:0 14px 30px rgba(38,58,90,.3)}
-.hhero-ghost{background:#fff;color:#8c1a2c;border:1px solid #fff;border-radius:999px;padding:12px 20px;box-shadow:0 10px 24px rgba(38,58,90,.14)}
-.hhero-ghost:hover{border-color:#ac2238;box-shadow:0 14px 30px rgba(38,58,90,.24)}
-.hhero-ava{border-color:#fff;box-shadow:0 8px 22px rgba(172,34,56,.22)}
+.hhero-ghost{background:#fff;color:#22527f;border:1px solid #fff;border-radius:999px;padding:12px 20px;box-shadow:0 10px 24px rgba(38,58,90,.14)}
+.hhero-ghost:hover{border-color:#1f4a7a;box-shadow:0 14px 30px rgba(38,58,90,.24)}
+.hhero-ava{border-color:#fff;box-shadow:0 8px 22px rgba(38,58,90,.22)}
 /* морозное свечение и мягкая дымка по краям фото — «зима», а не чёрное */
 .hhero::after{
   content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
@@ -55,9 +55,9 @@ body[data-page="home"] .hd:not(.hd-solid) .lg-light{display:none}
 
 /* ---- прайс: заголовки категорий синие, цены бордовые (как в референсе) ---- */
 .price-group h3{color:#34557c}
-.price-amount,.price-compare-price{color:#8d1f36}
-.price-item--wine .price-item-name{color:#8d1f36}
-.price-nav button:hover,.price-nav button:focus-visible{color:#8d1f36}
+.price-amount,.price-compare-price{color:#1f4a7a}
+.price-item--wine .price-item-name{color:#1f4a7a}
+.price-nav button:hover,.price-nav button:focus-visible{color:#1f4a7a}
 .price-term{color:#9fb0c6}
 
 /* ---- кнопки и ссылки: чёрное → бордовое ---- */
@@ -75,12 +75,12 @@ header .hd-cta{}
 .price-head{grid-template-columns:minmax(0,1fr) auto;gap:6px clamp(16px,3vw,40px);align-items:start}
 .price-item-name{font-size:clamp(15px,1.35vw,17px);line-height:1.3;color:#2f2a33}
 .price-meta{flex-direction:column;align-items:flex-end;gap:5px}
-.price-amount{font-size:clamp(15px,1.35vw,17px);color:#8d1f36;letter-spacing:-.01em}
+.price-amount{font-size:clamp(15px,1.35vw,17px);color:#1f4a7a;letter-spacing:-.01em}
 .price-term{
   display:inline-block;background:#eef3fb;color:#7c93b0;
   padding:5px 12px;border-radius:999px;font-size:11px;line-height:1;white-space:nowrap;
 }
-.price-item--wine .price-item-name{color:#8d1f36}
+.price-item--wine .price-item-name{color:#1f4a7a}
 .price-item--spot .price-item-name{font-weight:500}
 /* подвал прайса как в референсе: слева, мелко, без заливки */
 .price-closing{
@@ -89,13 +89,13 @@ header .hd-cta{}
 }
 .price-nav{gap:6px clamp(14px,2.4vw,26px);border-bottom:1px solid #dde5f2}
 .price-nav button{color:#8fa6c2}
-.price-nav button:hover,.price-nav button:focus-visible{color:#8d1f36}
+.price-nav button:hover,.price-nav button:focus-visible{color:#1f4a7a}
 
 /* ---- зимний вайб: холодное свечение по фону вместо чёрного ---- */
 body[data-page="home"]{
   background:
     radial-gradient(70% 46% at 84% 0%,#eaf2fe 0%,#eaf2fe00 62%),
-    radial-gradient(60% 40% at 4% 18%,#f6edf0 0%,#f6edf000 60%),
+    radial-gradient(60% 40% at 4% 18%,#eef5ff 0%,#eef5ff00 60%),
     var(--bg);
 }
 @media(max-width:640px){
@@ -110,9 +110,9 @@ body[data-page="home"]{
 #projects .works-nav .btn-red:hover{background:#dce8fa}
 #projects .car-btn{color:#16324f;border-color:#dbe5f2}
 #projects .wc-btn.be{background:var(--grad-red);color:#fff}
-#projects .wc-btn.be:hover{background:#8c1a2c}
+#projects .wc-btn.be:hover{background:#22527f}
 .aw-btn--dark{background:var(--grad-red);color:#fff}
-.aw-btn--dark:hover{background:#8c1a2c}
+.aw-btn--dark:hover{background:#22527f}
 .aw-title,.aw-name{color:#16324f}
 
 /* категории прайса строчными, как в референсе */
@@ -131,9 +131,9 @@ body[data-page="home"]{
 }
 .ny-winter .ny-txt h2{color:#16324f;text-shadow:none}
 .ny-winter .ny-txt p{color:#5b6b80}
-.ny-winter .ny-txt .ny-bold{color:#8c1a2c}
+.ny-winter .ny-txt .ny-bold{color:#22527f}
 .ny-winter .ny-glow{opacity:.5;background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,0) 72%)}
-.ny-winter .ny-fl{color:rgba(172,34,56,.45)}
+.ny-winter .ny-fl{color:rgba(31,74,122,.35)}
 .ny-winter .ny-img::after{display:none}
 .ny-winter .ny-img img{
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 10%,#000 38%);

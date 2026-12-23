@@ -11,8 +11,8 @@
 @font-face{font-family:'Cera Pro';font-weight:500;src:url(assets/fonts/cera-pro-500.woff2) format('woff2')}
 @font-face{font-family:'Cera Pro';font-weight:600;src:url(assets/fonts/cera-pro-500.woff2) format('woff2')}
 :root{
-  --bg:#fcfaf7;--ink:#2a1a16;--ink-soft:#6b5c58;--red:#ac2238;
-  --grad-red:linear-gradient(135deg,#aa2137 0%,#8c1a2c 45%,#5f0d1b 100%);
+  --bg:#fcfaf7;--ink:#2a1a16;--ink-soft:#6b5c58;--red:#1f4a7a;
+  --grad-red:linear-gradient(150deg,#2f6699 0%,#1f4a7a 46%,#123a63 100%);
   --blue:#90abce;--blue-weak:#e2e8f3;
   --sans:'Cera Pro',-apple-system,'Segoe UI',sans-serif;
 }
@@ -34,7 +34,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:transform .2s,box-shadow .2s;white-space:nowrap}
 .btn:hover{transform:translateY(-1px)}
 .btn-red{background:var(--grad-red);color:#fff}
-.btn-red:hover{box-shadow:0 8px 20px rgba(95,13,27,.35)}
+.btn-red:hover{box-shadow:0 8px 20px rgba(18,58,99,.35)}
 .btn-lt{background:var(--blue-weak);color:var(--ink)}
 .btn-sm{padding:9px 16px;font-size:11px}
 
@@ -64,7 +64,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
 .sn-opts{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
 .sn-opt{flex:1 1 150px;text-align:left;border:1px solid #eee7df;border-radius:16px;padding:16px 18px;background:#fff;font-size:14px;font-weight:600;color:var(--ink);transition:.2s;line-height:1.35}
 .sn-opt span{display:block;margin-top:5px;font-size:12px;font-weight:400;color:#8b7c76;letter-spacing:0}
-.sn-opt.on{border-color:var(--red);background:#fdf6f7;box-shadow:0 6px 18px rgba(172,34,56,.10)}
+.sn-opt.on{border-color:var(--red);background:#f4f8fd;box-shadow:0 6px 18px rgba(31,74,122,.10)}
 .cov{display:flex;gap:18px;align-items:flex-start;margin-top:8px}
 .cov img{width:180px;height:120px;object-fit:cover;border-radius:12px;background:var(--blue-weak)}
 .cov-round img{width:120px;height:120px;border-radius:50%}
@@ -89,7 +89,28 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
 @media (max-width:760px){
   .frow{grid-template-columns:1fr}
   .sv-r,.sv-lab{grid-template-columns:1fr;gap:6px}
-  .bar-in{flex-wrap:wrap}
+  .sv-lab{display:none}
+  .bar-in{flex-wrap:wrap;gap:10px}
+  .bar img{height:20px}
+  .tabs{gap:6px;margin:18px 0 22px}
+  .tab{padding:10px 16px;font-size:11px}
+  .wrap{padding:0 14px}
+  .form{padding:18px 16px;border-radius:16px}
+  /* карточка проекта: в столбик, кнопки не уезжают */
+  .pr{flex-wrap:wrap;gap:10px;padding:12px}
+  .pr img{width:64px;height:46px}
+  .pr .tt{flex:1 1 100%;order:2}
+  .pr .tt b{white-space:normal}
+  .pr .icb{width:34px;height:34px}
+  .pr .brow{display:flex;gap:6px;flex-wrap:wrap;order:3;width:100%}
+  .cov{flex-wrap:wrap;gap:12px}
+  .cov img{width:100%;height:auto;max-height:220px}
+  .cov-round img{width:96px;height:96px}
+  .hrlist{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .gi{flex-wrap:wrap}
+  .gi img{width:72px;height:48px}
+  .gi input{flex:1 1 100%}
+  .okmsg{left:14px;right:14px;transform:none;text-align:center;padding:12px 16px}
 }
 .price-block-feature{display:flex;align-items:center;gap:8px}.price-block-feature input{width:auto}.price-tag-edit{grid-column:1/-1;max-width:390px}#slist textarea{min-height:54px}
 .price-accent-edit{grid-column:1/-1;max-width:270px}.price-term-edit{grid-column:1/-1;max-width:270px}#slist .price-accent-edit{padding:9px 11px}
@@ -429,11 +450,13 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       return '<div class="pr">'
         +'<img src="'+esc(w.th||'')+'" alt="">'
         +'<div class="tt"><b>'+esc(w.t||'Без названия')+'</b><small>'+esc(w.c||'')+(w.g&&w.g.length?' · '+w.g.length+' фото':'')+'</small></div>'
+        +'<div class="brow">'
         +'<button class="icb star'+(w.f?' on':'')+'" data-a="f" data-i="'+i+'" title="Избранный проект (карточка ведёт на страницу проекта)">★</button>'
         +'<button class="icb" data-a="up" data-i="'+i+'" title="Выше">↑</button>'
         +'<button class="icb" data-a="dn" data-i="'+i+'" title="Ниже">↓</button>'
         +'<button class="icb" data-a="ed" data-i="'+i+'" title="Изменить">✎</button>'
         +'<button class="icb" data-a="rm" data-i="'+i+'" title="Удалить">×</button>'
+        +'</div>'
         +'</div>';
     }).join('');
     $$('#plist .icb').forEach(function(b){
