@@ -1,0 +1,54 @@
+/* Серебро убрано: чистый голубой + белый + чёрный текст.
+   Подключается после silver.css и перекрывает его градиентные окантовки. */
+
+/* ---------- 1. окантовки: вместо серебра — ровный светлый голубой ---------- */
+.cta .btn-blue,
+.cta .btn-ghost,
+.plat-card,
+.soc,
+.plat-btn,
+.hhero-ghost,
+.btn-ghost,
+.hhero-dirs a,
+.pcard,
+.pm-box,
+.env-letter,
+.pin-blk,
+.pf-card,
+.cph-btn.ghost{
+  border:1px solid #dbe7f5!important;
+  background-image:none!important;
+  background-origin:border-box;
+  background-clip:border-box;
+}
+
+/* карточки площадок и соцсетей — белые с голубой линией */
+.plat-card,.soc,.pin-blk,.pf-card{background:#fff}
+.plat-card:hover,.soc:hover{border-color:#c3d9f2!important}
+
+/* кнопки */
+.cta .btn-blue{background:#fff!important;color:var(--head)!important;border-color:#fff!important}
+.cta .btn-ghost{background:#e9f2fd!important;color:var(--head)!important;border-color:#e9f2fd!important}
+.plat-btn{background:var(--grad-red)!important;color:#fff!important;border-color:transparent!important}
+.hhero-ghost,.btn-ghost,.hhero-dirs a,.cph-btn.ghost{background:#fff!important;color:var(--head)!important}
+.hhero-ghost:hover,.btn-ghost:hover,.cph-btn.ghost:hover{border-color:#b9d3f2!important}
+.hhero-dirs a{background:#fff!important;color:var(--head)!important}
+
+/* ---------- 2. разделитель со звёздочкой: без серебра ---------- */
+.sv-sep::before,.sv-sep::after{background:#dbe7f5!important}
+.sv-sep i{background:#1f4a7a!important}
+
+/* ---------- 3. карточки прайса ---------- */
+.pcard{background:#fff!important}
+.pcard--plain .pcard-img{background:linear-gradient(150deg,#eaf2fb 0%,#d7e6fa 52%,#f2f8ff 100%)!important}
+.pm-box{background:#fff!important}
+
+/* ---------- 4. первый экран ---------- */
+.hhero-card{background:rgba(255,255,255,.52)!important;border-color:rgba(255,255,255,.75)!important}
+.hhero-ava{border-color:#fff!important}
+
+/* ---------- 5. заголовок в шапке: тёмный логотип, серебряный не показываем ---------- */
+.hd-logo .lg-silver{display:none!important}
+
+/* ---------- 6. конверт: без серебряной печати ---------- */
+.env-seal{background:#fff!important;border:1px solid #dbe7f5!important;color:#1f4a7a!important}

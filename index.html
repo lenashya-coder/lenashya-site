@@ -893,8 +893,9 @@ button.pj-link{cursor:pointer;font-family:inherit}
 <link rel="stylesheet" href="assets/winter-red.css?v=w7">
 <link rel="stylesheet" href="assets/silver.css?v=s1">
 <link rel="stylesheet" href="assets/works-v2.css?v=w1">
+<link rel="stylesheet" href="assets/no-silver.css?v=n1">
 <link rel="stylesheet" href="assets/flat-v3.css?v=f1">
-<link rel="stylesheet" href="assets/env-card.css?v=e3">
+<link rel="stylesheet" href="assets/env-card.css?v=e4">
 </head>
 <body data-page="home">
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -963,14 +964,17 @@ button.pj-link{cursor:pointer;font-family:inherit}
     <div class="env" id="env">
       <button class="env-body" type="button" id="env-open" aria-expanded="false" aria-controls="env-letter">
         <span class="env-pocket" aria-hidden="true"></span>
+        <img class="env-br tl" src="assets/img/ny/branch-tl.png" alt="" aria-hidden="true" draggable="false">
+        <img class="env-br br" src="assets/img/ny/branch-br.png" alt="" aria-hidden="true" draggable="false">
         <span class="env-face">
-          <span class="env-seal" aria-hidden="true">✦</span>
           <span class="env-hint">Ой, тут что-то есть — откройте!</span>
           <span class="env-from">Лена · lenashya</span>
         </span>
       </button>
       <div class="env-letter" id="env-letter" role="region" aria-label="Новогоднее поздравление">
         <button class="env-close" type="button" id="env-close" aria-label="Закрыть письмо"></button>
+        <img class="env-br tl" src="assets/img/ny/branch-tl.png" alt="" aria-hidden="true" draggable="false">
+        <img class="env-br br" src="assets/img/ny/branch-br.png" alt="" aria-hidden="true" draggable="false">
         <div class="env-letter-grid">
           <div class="env-letter-txt">
             <span class="env-kicker" aria-hidden="true">2027</span>
@@ -979,7 +983,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
             <p class="ny-bold" id="ny-signoff">С наступающим 2027 годом и Рождеством!</p>
           </div>
           <div class="env-bunny">
-            <img src="assets/img/bunny-letter.webp" alt="Кролик в голубом свитере" draggable="false">
+            <img src="assets/img/ny/bunny.webp" alt="Кролик в голубом свитере с ёлочным шаром" draggable="false">
           </div>
         </div>
       </div>
@@ -1145,8 +1149,8 @@ button.pj-link{cursor:pointer;font-family:inherit}
       <span class="k">Мне доверяют</span>
       <div class="mqw"><div class="mqt" id="mqt"></div></div>
     </div>
-    <section class="price-editorial" aria-label="Услуги и цены">
-      <nav id="price" class="price-nav" aria-label="Разделы прайса"></nav>
+    <section class="price-editorial" id="price" aria-label="Услуги и цены">
+      <nav class="price-nav" aria-label="Разделы прайса"></nav>
       <div class="pdeck-nav" id="pdeck-nav">
         <button class="pdn" id="pd-prev" type="button" aria-label="Предыдущая категория"></button>
         <button class="pdn" id="pd-next" type="button" aria-label="Следующая категория"></button>
