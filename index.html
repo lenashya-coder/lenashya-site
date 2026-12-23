@@ -893,7 +893,7 @@ button.pj-link{cursor:pointer;font-family:inherit}
 <link rel="stylesheet" href="assets/winter-red.css?v=w7">
 <link rel="stylesheet" href="assets/silver.css?v=s1">
 <link rel="stylesheet" href="assets/works-v2.css?v=w1">
-<link rel="stylesheet" href="assets/env-card.css?v=e2">
+<link rel="stylesheet" href="assets/env-card.css?v=e3">
 </head>
 <body data-page="home">
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -961,13 +961,12 @@ button.pj-link{cursor:pointer;font-family:inherit}
   <section class="wrap env-wrap">
     <div class="env" id="env">
       <button class="env-body" type="button" id="env-open" aria-expanded="false" aria-controls="env-letter">
-        <span class="env-paper">
-          <span class="env-paper-brand">lenashya</span>
-          <span class="env-paper-word">Вам<br><em>письмо!</em></span>
-          <span class="env-paper-pill">2027</span>
-        </span>
         <span class="env-pocket" aria-hidden="true"></span>
-        <span class="env-tgl" aria-hidden="true">Ой, тут что-то есть — откройте</span>
+        <span class="env-face">
+          <span class="env-seal" aria-hidden="true">✦</span>
+          <span class="env-hint">Ой, тут что-то есть — откройте!</span>
+          <span class="env-from">Лена · lenashya</span>
+        </span>
       </button>
       <div class="env-letter" id="env-letter" role="region" aria-label="Новогоднее поздравление">
         <button class="env-close" type="button" id="env-close" aria-label="Закрыть письмо"></button>
@@ -978,24 +977,8 @@ button.pj-link{cursor:pointer;font-family:inherit}
             <p id="ny-message">Новый год уже на пороге. Пусть в 2027-м откроются нужные двери, а то, что давно задумано, случится — как по волшебству!</p>
             <p class="ny-bold" id="ny-signoff">С наступающим 2027 годом и Рождеством!</p>
           </div>
-          <div class="env-cardwrap">
-            <div class="env-card" id="env-card" role="img" aria-label="Пластиковая карта с поздравлением">
-              <div class="env-card-face">
-                <div class="env-card-top">
-                  <span class="env-card-brand">lenashya</span>
-                  <span class="env-card-year">2027 · с Новым годом</span>
-                </div>
-                <div class="env-card-mid">
-                  <p class="env-card-title" id="ny-card-title">С наступающим!</p>
-                  <p class="env-card-sub" id="ny-card-sub">Пусть в 2027-м откроются нужные двери</p>
-                </div>
-                <div class="env-card-bottom">
-                  <span class="env-card-chip" aria-hidden="true"></span>
-                  <span class="env-card-sign">Лена · lenashya</span>
-                </div>
-              </div>
-            </div>
-            <p class="env-card-hint">Поверните карту</p>
+          <div class="env-bunny">
+            <img src="assets/img/bunny-letter.webp" alt="Кролик в голубом свитере" draggable="false">
           </div>
         </div>
       </div>
@@ -2296,8 +2279,6 @@ button.pj-link{cursor:pointer;font-family:inherit}
     var ny=Object.assign({},window.NY_DEFAULTS,DATA.ny||{}), im=$('#ny-image');
     ['title','message','signoff'].forEach(function(k){var el=$('#ny-'+k);if(el&&ny[k])el.textContent=ny[k]});
     if(im){im.src=ny.image||window.NY_DEFAULTS.image;im.alt=ny.alt}
-    var ct=$('#ny-card-title'),cs=$('#ny-card-sub');
-    if(cs&&ny.message)cs.textContent=ny.message.split(/[.!?]/)[0].trim();
   })();
   /* --- конверт с поздравлением --- */
   (function(){
@@ -2311,30 +2292,6 @@ button.pj-link{cursor:pointer;font-family:inherit}
     }
     op.addEventListener('click',function(){setOpen(true)});
     if(cl)cl.addEventListener('click',function(){setOpen(false)});
-    /* карта внутри письма: поворот мышью/пальцем */
-    var card=$('#env-card');
-    if(card){
-      var rx=0,ry=0,baseX=6,baseY=-16,drag=false,sx=0,sy=0,ox=0,oy=0;
-      function apply(){
-        card.style.animation='none';
-        card.style.transform='rotateX('+(baseX+rx)+'deg) rotateY('+(baseY+ry)+'deg)';
-      }
-      function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
-      function start(x,y){drag=true;sx=x;sy=y;ox=ry;oy=rx;card.classList.add('drag')}
-      function move(x,y){
-        if(!drag)return;
-        ry=clamp(ox+(x-sx)*0.35,-38,38);
-        rx=clamp(oy-(y-sy)*0.3,-22,22);
-        apply();
-      }
-      function end(){drag=false;card.classList.remove('drag')}
-      card.addEventListener('pointerdown',function(e){start(e.clientX,e.clientY);card.setPointerCapture&&card.setPointerCapture(e.pointerId)});
-      card.addEventListener('pointermove',function(e){move(e.clientX,e.clientY)});
-      card.addEventListener('pointerup',end);
-      card.addEventListener('pointercancel',end);
-      card.addEventListener('pointerleave',function(){if(!drag){rx=0;ry=0;card.style.animation='';card.style.transform=''}});
-      card.addEventListener('dblclick',function(){rx=0;ry=0;card.style.animation='';card.style.transform=''});
-    }
     document.addEventListener('keydown',function(e){
       if(e.key==='Escape'&&env.classList.contains('open'))setOpen(false);
     });
