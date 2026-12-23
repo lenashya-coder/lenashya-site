@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 112" fill="#1f4a7a">
+  <path d="M50 52c14.4 0 26 10.9 26 24.3C76 90 64.4 100 50 100S24 90 24 76.3C24 62.9 35.6 52 50 52Z" opacity=".92"/>
+  <ellipse cx="22.5" cy="34" rx="8.4" ry="13.4" transform="rotate(-22 22.5 34)"/>
+  <ellipse cx="39.5" cy="20.5" rx="8.8" ry="14.6" transform="rotate(-8 39.5 20.5)"/>
+  <ellipse cx="60.5" cy="20.5" rx="8.8" ry="14.6" transform="rotate(8 60.5 20.5)"/>
+  <ellipse cx="77.5" cy="34" rx="8.4" ry="13.4" transform="rotate(22 77.5 34)"/>
+</svg>
