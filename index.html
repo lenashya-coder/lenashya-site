@@ -934,7 +934,9 @@ button.pj-link{cursor:pointer;font-family:inherit}
     <div class="hhero-bg" aria-hidden="true">
       <picture>
         <source id="hero-photo-m" media="(max-width:820px)" srcset="assets/img/lena-hero.webp">
-        <img id="hero-photo" src="assets/img/lena-hero.webp" alt="" draggable="false">
+        <img id="hero-photo" src="assets/img/hero/hero-desk-2400.jpg"
+             srcset="assets/img/hero/hero-desk-1600.jpg 1600w, assets/img/hero/hero-desk-2400.jpg 2400w, assets/img/hero/hero-desk-3600.jpg 3600w"
+             sizes="100vw" alt="" draggable="false">
       </picture>
     </div>
     <a class="hhero-logo" href="#/" data-scroll="#top" aria-label="lenashya — на главную">
@@ -1293,7 +1295,11 @@ button.pj-link{cursor:pointer;font-family:inherit}
     var box=$('#hero-slides'),av=$('#hero-ava');
     if(av&&h.ava)av.src=h.ava;
     var bg=$('#hero-photo');
-    if(bg&&h.photo)bg.src=h.photo;
+    if(bg&&h.photo){
+      /* свои файлы первого экрана отдаём набором размеров; любую другую картинку из админки показываем как есть */
+      if(h.photo.indexOf('hero-desk')<0)bg.removeAttribute('srcset');
+      bg.src=h.photo;
+    }
     var bgm=$('#hero-photo-m');
     if(bgm&&(h.photoM||h.photo))bgm.setAttribute('srcset',h.photoM||h.photo);
     if(box){
