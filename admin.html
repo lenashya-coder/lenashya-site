@@ -177,14 +177,16 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       <label style="margin-top:18px">Аватарка на первом экране</label>
       <div class="cov cov-round"><img id="hr-av" src="" alt=""><button class="btn btn-lt btn-sm" id="hr-avb">Загрузить аватарку</button></div>
       <label style="margin-top:18px">Фон первого экрана — для компьютера</label>
-      <p class="hint">Фото на весь блок под карточкой. Горизонтальное, от 1920 px по ширине: лицо в верхней половине, левый нижний угол свободен — там карточка.</p>
+      <p class="hint">Фото на весь блок под карточкой. Горизонтальное, от 2400 px по ширине: лицо в верхней половине, левый нижний угол свободен — там карточка. Качество редактор больше не портит: сжимает мягко, до 3200 px.</p>
       <div class="cov"><img id="hr-photo" src="" alt=""><button class="btn btn-lt btn-sm" id="hr-photob">Загрузить фон для компьютера</button><button class="btn btn-lt btn-sm" id="hr-photod">Убрать</button></div>
       <label style="margin-top:18px">Фон первого экрана — для телефона</label>
       <p class="hint">Вертикальное или квадратное, от 1200 px по длинной стороне: лицо сверху, нижняя треть свободна — там карточка. Если не загружать, на телефоне будет фон для компьютера. Аватарка от этого не меняется.</p>
+      <p class="hint">Каждое фото занимает место в памяти браузера — если загрузка перестала сохраняться, значит фото слишком много.</p>
       <div class="cov"><img id="hr-photo-m" src="" alt=""><button class="btn btn-lt btn-sm" id="hr-photomb">Загрузить фон для телефона</button><button class="btn btn-lt btn-sm" id="hr-photomd">Убрать</button></div>
       <label style="margin-top:18px">Подпись к кадрам (для поисковиков, необязательно)</label>
       <input id="hr-alt" placeholder="Работы Лены Мыльниковой">
       <div class="fact"><button class="btn btn-lt" id="hr-rst">Вернуть кадры по умолчанию</button></div>
+      <p class="hint" style="margin-top:14px">Фото, загруженные здесь, попадают внутрь файла data.js. Одно-два — нормально; если фото много и сохранение начнёт ругаться — пришлите их Лапе, она положит их отдельными файлами.</p>
     </div>
     <div class="form">
       <h3>Первый экран</h3>
@@ -405,7 +407,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
     if(!silent)toast('Сохранено');
     var kb=Math.round((JSON.stringify(DATA).length)/1024);
     $('#dsize').textContent='Размер файла: ~'+kb+' КБ';
-    if(kb>2600)$('#dsize').textContent+=' — близко к пределу, лучше убрать лишние фото';
+    if(kb>3600)$('#dsize').textContent+=' — близко к пределу, лучше убрать лишние фото';
   }
   var oktm;
   function toast(t){var n=$('#ok');n.textContent=t;n.classList.add('on');clearTimeout(oktm);oktm=setTimeout(function(){n.classList.remove('on')},2200)}
@@ -420,7 +422,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   });
 
   /* ---------- сжатие изображений ---------- */
-  function squeeze(file,cb,q){
+  function squeeze(file,cb,q,maxPx){
     if(!file||!/^image\//.test(file.type||'')){toast('Выберите файл изображения');return}
     var rd=new FileReader();
     rd.onerror=function(){toast('Не удалось прочитать фото. Попробуйте сохранить его в JPG.');};
@@ -429,8 +431,9 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       im.onerror=function(){toast('Не удалось открыть фото. Попробуйте JPG или PNG.');};
       im.onload=function(){
         try{
-          /* Для длинных портретных изображений сохраняем пропорции и уменьшаем вес для хранения в редакторе. */
-          var M=(q>=.93)?2000:1500,w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;
+          /* Фото первого экрана показываются во весь экран и на retina-экранах
+             требуют двойного разрешения — режем мягко, только очень большие файлы. */
+          var M=maxPx||((q>=.9)?3200:2400),w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;
           if(w>M||h>M){var k=M/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
           var cv=document.createElement('canvas');cv.width=w;cv.height=h;
           var ctx=cv.getContext('2d');
@@ -445,7 +448,10 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
     rd.readAsDataURL(file);
   }
   /* главный экран — максимальное качество */
-  function squeezeHQ(file,cb){squeeze(file,cb,.86)}
+  function squeezeHQ(file,cb){squeeze(file,cb,.94)}
+  /* телефонный фон и аватарка: меньше пикселей, вес заметно легче */
+  function squeezeMob(file,cb){squeeze(file,cb,.92,2200)}
+  function squeezeAva(file,cb){squeeze(file,cb,.92,900)}
 
   /* ================= ПРОЕКТЫ ================= */
   var editI=-1;
@@ -620,11 +626,13 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   var pickCb=null,pickFilesCb=null,pickHQf=false;
   function pick(multi,one,many,hq){
     var inp=multi?$('#fum'):$('#fu');
-    pickCb=one;pickFilesCb=many;pickHQf=!!hq;
+    pickCb=one;pickFilesCb=many;pickHQf=hq||false;
     inp.value='';inp.click();
   }
   $('#fu').addEventListener('change',function(){
-    if(this.files[0]&&pickCb)(pickHQf?squeezeHQ:squeeze)(this.files[0],pickCb);
+    if(!this.files[0]||!pickCb)return;
+    var f=pickHQf,fn=(f===true?squeezeHQ:f==='mob'?squeezeMob:f==='ava'?squeezeAva:squeeze);
+    fn(this.files[0],pickCb);
   });
   $('#fum').addEventListener('change',function(){
     if(this.files.length&&pickFilesCb)pickFilesCb(Array.prototype.slice.call(this.files));
@@ -807,7 +815,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
     });
   });
   $('#hr-avb').addEventListener('click',function(){
-    pick(false,function(src){DATA.hero.ava=src;drawHm();save()},null,true);
+    pick(false,function(src){DATA.hero.ava=src;drawHm();save()},null,'ava');
   });
   $('#hr-photob').addEventListener('click',function(){
     pick(false,function(src){DATA.hero.photo=src;drawHm();save()},null,true);
@@ -816,7 +824,7 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
     delete DATA.hero.photo;drawHm();save();toast('Фон для компьютера убран');
   });
   $('#hr-photomb').addEventListener('click',function(){
-    pick(false,function(src){DATA.hero.photoM=src;drawHm();save()},null,true);
+    pick(false,function(src){DATA.hero.photoM=src;drawHm();save()},null,'mob');
   });
   $('#hr-photomd').addEventListener('click',function(){
     delete DATA.hero.photoM;drawHm();save();toast('Фон для телефона убран');
