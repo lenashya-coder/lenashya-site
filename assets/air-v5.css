@@ -2,7 +2,7 @@
    реквизиты в одну строку, «Связаться», блок «нет услуги» шире,
    «Заходите в гости» крупно без подписи, окно направления на первом экране. */
 
-/* ---------- 1. «Сотрудничество»: фото слева, текст справа, крупнее ---------- */
+/* ---------- 1. «Сотрудничество»: фото слева, текст с регалиями рядом ---------- */
 .cph{
   grid-template-columns:auto minmax(0,1fr);
   gap:clamp(24px,3.6vw,56px);
@@ -17,19 +17,28 @@
 .cph-photo img{aspect-ratio:4/5!important;border-radius:inherit!important;object-position:50% 30%}
 .cph-txt{max-width:none}
 .cph-p{max-width:62ch;font-size:clamp(15px,1.15vw,17px);line-height:1.7}
+.cph-pfull{margin-top:clamp(16px,1.8vw,24px)}
 .cph-reg{gap:clamp(10px,1.1vw,14px)}
 .cph-reg li{font-size:clamp(14.5px,1.05vw,16px);line-height:1.5}
 .cph-h{font-size:clamp(30px,3.4vw,54px)}
 /* кнопок под текстом больше нет */
 .cph-btns{display:none!important}
 @media(max-width:980px){
-  .cph{grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4vw,24px);align-items:start}
-  .cph-photo{width:clamp(120px,32vw,160px);position:static}
-  .cph-photo img{aspect-ratio:1/1!important;border-radius:50%!important}
+  .cph{grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3.4vw,24px);align-items:start}
+  .cph-photo{width:clamp(96px,22vw,140px);position:static}
+  .cph-photo img{aspect-ratio:1/1!important;border-radius:clamp(16px,4vw,24px)!important}
+  .cph-k{font-size:9.5px;letter-spacing:.2em}
+  .cph-h{font-size:clamp(22px,5.4vw,34px);margin:6px 0 0}
+  .cph-reg{margin-top:10px;gap:6px}
+  .cph-reg li{padding-left:18px;font-size:clamp(12.5px,3.3vw,15px);line-height:1.35}
+  .cph-reg li::before{font-size:10px}
+  .cph-txt{display:contents}
+  .cph-top{grid-column:2;grid-row:1}
+  .cph-pfull{grid-column:1/-1;grid-row:2;margin-top:clamp(16px,3.4vw,24px);max-width:none}
 }
 @media(max-width:560px){
-  .cph{grid-template-columns:1fr}
-  .cph-photo{width:clamp(132px,34vw,168px)}
+  .cph-photo{width:clamp(104px,30vw,132px)}
+  .cph-h{font-size:clamp(20px,5.6vw,26px);line-height:1.1}
 }
 
 /* ---------- 2. реквизиты: числа одной строкой, без переносов ---------- */
