@@ -105,6 +105,16 @@
   #projects .wcard-info{padding:16px 18px 20px}
 }
 
+/* ---------- 7. главная: большой логотип на первом экране убран ---------- */
+.hhero-logo{display:none!important}
+
+/* в шапке возвращается маленький логотип (при прозрачной шапке он был скрыт) */
+body[data-page="home"] .hd:not(.hd-solid) .hd-logo{display:flex!important}
+body[data-page="home"] .hd:not(.hd-solid) .hd-logo .lg-dark{display:block!important}
+body[data-page="home"] .hd:not(.hd-solid) .hd-logo .lg-light,
+body[data-page="home"] .hd:not(.hd-solid) .hd-logo .lg-silver{display:none!important}
+body[data-page="home"] .hd:not(.hd-solid) .hd-pill{justify-content:space-between}
+
 /* реквизиты одной строкой */
 .ftr-req .ftr-num{display:inline}
 .ftr-sep{display:inline;margin:0 .5em;opacity:.45}
