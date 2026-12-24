@@ -932,7 +932,10 @@ button.pj-link{cursor:pointer;font-family:inherit}
   <!-- Первый экран: фото на весь блок + стеклянная карточка -->
   <section class="hhero" id="hhero" aria-labelledby="lh-eyebrow">
     <div class="hhero-bg" aria-hidden="true">
-      <img id="hero-photo" src="assets/img/lena-hero.webp" alt="" draggable="false">
+      <picture>
+        <source id="hero-photo-m" media="(max-width:820px)" srcset="assets/img/lena-hero.webp">
+        <img id="hero-photo" src="assets/img/lena-hero.webp" alt="" draggable="false">
+      </picture>
     </div>
     <a class="hhero-logo" href="#/" data-scroll="#top" aria-label="lenashya — на главную">
       <img src="assets/img/logo-white.svg" alt="lenashya">
@@ -1291,6 +1294,8 @@ button.pj-link{cursor:pointer;font-family:inherit}
     if(av&&h.ava)av.src=h.ava;
     var bg=$('#hero-photo');
     if(bg&&h.photo)bg.src=h.photo;
+    var bgm=$('#hero-photo-m');
+    if(bgm&&(h.photoM||h.photo))bgm.setAttribute('srcset',h.photoM||h.photo);
     if(box){
       var list=(h.slides&&h.slides.length)?h.slides.slice():[];
       if(!list.length&&h.d)list=[h.d];
