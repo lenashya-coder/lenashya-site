@@ -897,6 +897,8 @@ button.pj-link{cursor:pointer;font-family:inherit}
 <link rel="stylesheet" href="assets/flat-v3.css?v=f1">
 <link rel="stylesheet" href="assets/air-v4.css?v=a1">
 <link rel="stylesheet" href="assets/air-v5.css?v=a7">
+<link rel="stylesheet" href="assets/banners-v6.css?v=b1">
+<link rel="stylesheet" href="assets/v6.css?v=v1">
 </head>
 <body data-page="home">
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -966,18 +968,15 @@ button.pj-link{cursor:pointer;font-family:inherit}
 
   <!-- Новогоднее поздравление -->
   <section class="wrap">
-    <div class="ny ny-winter rv">
-      <span class="ny-glow" aria-hidden="true"></span>
-      <span class="ny-fl ny-f1" aria-hidden="true">✦</span>
-      <span class="ny-fl ny-f2" aria-hidden="true">✦</span>
-      <span class="ny-fl ny-f3" aria-hidden="true">✦</span>
-      <div class="ny-txt">
-        <h2 id="ny-title">Волшебству быть!</h2>
-        <p id="ny-message">Новый год уже на пороге. Пусть в 2027-м откроются нужные двери, а то, что давно задумано, случится — как по волшебству!</p>
-        <p class="ny-bold" id="ny-signoff">С наступающим 2027 годом и Рождеством!</p>
-      </div>
-      <div class="ny-img">
+    <div class="bnr bnr--split ny ny-winter rv">
+      <div class="bnr-bg">
         <img id="ny-image" src="assets/img/ny-winter-door.webp" alt="Заснеженная лестница у золотой двери — новогодняя иллюстрация" loading="lazy">
+      </div>
+      <div class="bnr-txt">
+        <span class="bnr-k">С наступающим</span>
+        <h2 class="bnr-h" id="ny-title">Волшебству быть!</h2>
+        <p class="bnr-p" id="ny-message">Новый год уже на пороге. Пусть в 2027-м откроются нужные двери, а то, что давно задумано, случится — как по волшебству!</p>
+        <p class="bnr-bold" id="ny-signoff">С наступающим 2027 годом и Рождеством!</p>
       </div>
     </div>
   </section>
@@ -997,15 +996,21 @@ button.pj-link{cursor:pointer;font-family:inherit}
 
   <!-- Больше работ на Pinterest -->
   <section class="wrap" id="pin">
-    <div class="pin-blk rv">
-      <div>
-        <h2 class="pin-h">Больше работ — на Pinterest</h2>
-        <p class="pin-sub">Там лежит то, что не вошло в избранное: эксперименты, детали, мудборды и рабочие кадры.</p>
+    <div class="bnr bnr--full pin-blk rv" id="pin-bnr">
+      <div class="bnr-bg">
+        <img id="pin-photo" src="assets/img/works/cert-1.jpg" alt="" loading="lazy">
       </div>
-      <a class="pin-btn" href="https://ru.pinterest.com/lenashya/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.65 19.31c-.09-.72-.17-1.83.03-2.62.19-.71 1.21-4.53 1.21-4.53s-.31-.62-.31-1.53c0-1.44.83-2.51 1.87-2.51.88 0 1.31.66 1.31 1.45 0 .88-.56 2.2-.85 3.42-.24 1.02.51 1.86 1.52 1.86 1.82 0 3.22-1.92 3.22-4.7 0-2.46-1.76-4.18-4.28-4.18-2.92 0-4.63 2.19-4.63 4.45 0 .88.34 1.83.76 2.35a.31.31 0 0 1 .07.3c-.08.32-.25.98-.28 1.11-.04.18-.15.22-.34.13-1.27-.59-2.06-2.44-2.06-3.93 0-3.2 2.32-6.14 6.7-6.14 3.52 0 6.25 2.5 6.25 5.86 0 3.5-2.2 6.31-5.27 6.31-1.03 0-2-.53-2.33-1.16l-.63 2.42c-.23.87-.85 1.97-1.26 2.63A10 10 0 1 0 12 2Z"/></svg>
-        Смотреть на Pinterest
-      </a>
+      <div class="bnr-txt">
+        <span class="bnr-k">Коллекция</span>
+        <h2 class="bnr-h pin-h">Больше работ — на Pinterest</h2>
+        <p class="bnr-p pin-sub">Там лежит то, что не вошло в избранное: эксперименты, детали, мудборды и рабочие кадры.</p>
+        <div class="bnr-foot">
+          <a class="bnr-btn pin-btn" href="https://ru.pinterest.com/lenashya/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.65 19.31c-.09-.72-.17-1.83.03-2.62.19-.71 1.21-4.53 1.21-4.53s-.31-.62-.31-1.53c0-1.44.83-2.51 1.87-2.51.88 0 1.31.66 1.31 1.45 0 .88-.56 2.2-.85 3.42-.24 1.02.51 1.86 1.52 1.86 1.82 0 3.22-1.92 3.22-4.7 0-2.46-1.76-4.18-4.28-4.18-2.92 0-4.63 2.19-4.63 4.45 0 .88.34 1.83.76 2.35a.31.31 0 0 1 .07.3c-.08.32-.25.98-.28 1.11-.04.18-.15.22-.34.13-1.27-.59-2.06-2.44-2.06-3.93 0-3.2 2.32-6.14 6.7-6.14 3.52 0 6.25 2.5 6.25 5.86 0 3.5-2.2 6.31-5.27 6.31-1.03 0-2-.53-2.33-1.16l-.63 2.42c-.23.87-.85 1.97-1.26 2.63A10 10 0 1 0 12 2Z"/></svg>
+            Смотреть на Pinterest
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2330,6 +2335,11 @@ button.pj-link{cursor:pointer;font-family:inherit}
     var ny=Object.assign({},window.NY_DEFAULTS,DATA.ny||{}), im=$('#ny-image');
     ['title','message','signoff'].forEach(function(k){var el=$('#ny-'+k);if(el&&ny[k])el.textContent=ny[k]});
     if(im){im.src=ny.image||window.NY_DEFAULTS.image;im.alt=ny.alt}
+  })();
+  /* фото баннера Pinterest: своё из редактора, иначе временный кадр из работ */
+  (function(){
+    var pin=DATA.pin||{}, el=$('#pin-photo');
+    if(el&&pin.photo)el.src=pin.photo;
   })();
   drawLinks();
   /* --- окно «Все проекты» --- */

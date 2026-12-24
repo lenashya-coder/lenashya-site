@@ -205,6 +205,12 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
       <button type="button" class="btn btn-lt btn-sm" id="ny-reset">Вернуть исходную иллюстрацию</button>
     </div>
     <div class="form">
+      <h3>Баннер «Больше работ на Pinterest»</h3>
+      <p class="hint">Фото ложится на всю ширину, сверху затемнение и текст. Горизонтальный кадр от 2000 px.</p>
+      <div class="cov"><img id="pin-image" alt="Фото баннера Pinterest"><button type="button" class="btn btn-lt btn-sm" id="pin-upload">Загрузить фото</button></div>
+      <button type="button" class="btn btn-lt btn-sm" id="pin-reset">Убрать фото</button>
+    </div>
+    <div class="form">
       <h3>Блок «Начнём проект?» на главной</h3>
       <label style="margin-top:16px">Надзаголовок</label>
       <input id="ctaeb" placeholder="Начнём проект?">
@@ -755,6 +761,8 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   function drawHm(){
     var ny=Object.assign({},window.NY_DEFAULTS,DATA.ny||{});
     $('#ny-image').src=ny.image||window.NY_DEFAULTS.image;
+    var pn=DATA.pin||{};
+    $('#pin-image').src=pn.photo||'assets/img/works/cert-1.jpg';
     ['title','message','signoff','alt'].forEach(function(k){
       var el=$('#ny-'+k);el.value=ny[k];
       el.oninput=function(){(DATA.ny||(DATA.ny={}))[k]=el.value;save(true)};
@@ -806,6 +814,8 @@ label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-tra
   $('#addst').addEventListener('click',function(){DATA.steps.push({t:'Новый этап',d:''});save(true);drawHm()});
   $('#ny-upload').addEventListener('click',function(){pick(false,function(src){(DATA.ny||(DATA.ny={})).image=src;drawHm();save()})});
   $('#ny-reset').addEventListener('click',function(){if(DATA.ny)delete DATA.ny.image;drawHm();save()});
+  $('#pin-upload').addEventListener('click',function(){pick(false,function(src){(DATA.pin||(DATA.pin={})).photo=src;drawHm();save()})});
+  $('#pin-reset').addEventListener('click',function(){if(DATA.pin)delete DATA.pin.photo;drawHm();save()});
   $('#hr-add').addEventListener('click',function(){
     pick(true,null,function(files){
       var l=heroSlides(),n=0;

@@ -1,0 +1,182 @@
+/* Правки 24.12 (вечер): меню на телефоне, прозрачность плашки первого экрана,
+   площадки в один ряд, единая типографика, баннеры «фото + размытие».
+   Подключается последним. */
+
+/* ---------- 1. телефоны: «Меню» на главной видно сразу ---------- */
+@media(max-width:900px){
+  body[data-page="home"] .hd:not(.hd-solid) .hd-burger{display:block!important}
+  body[data-page="home"] .hd:not(.hd-solid) .hd-pill{justify-content:space-between}
+
+  .hd-burger,
+  body[data-page="home"] .hd .hd-burger,
+  body[data-page="home"] .hd:not(.hd-solid) .hd-burger{
+    color:#16324f;
+    font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    padding:9px 15px;border-radius:999px;
+    background:rgba(255,255,255,.62);
+    border:1px solid rgba(255,255,255,.75);
+    -webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);
+    transition:background .2s, color .2s, border-color .2s;
+  }
+  .hd.hd-solid .hd-burger,
+  body[data-page]:not([data-page="home"]) .hd-burger{
+    background:transparent;border-color:transparent;
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+    padding:9px 6px;
+  }
+}
+
+/* ---------- 2. плашка первого экрана: чуть прозрачнее, видно, что фото продолжается ---------- */
+.hhero-card{
+  background:rgba(255,255,255,.40)!important;
+  border-color:rgba(255,255,255,.62)!important;
+}
+@media(max-width:900px){
+  .hhero-card{background:rgba(255,255,255,.36)!important}
+}
+
+/* ---------- 3. Behance и Dprofile — рядом, на одном уровне ---------- */
+.plat-grid{
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  gap:clamp(14px,1.6vw,24px)!important;
+  align-items:stretch;
+}
+.plat-card{
+  display:flex!important;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  min-height:clamp(96px,9vw,132px);
+  padding:clamp(20px,2.2vw,34px)!important;
+}
+.plat-card img{height:clamp(26px,2.6vw,36px)!important}
+.plat-card img.plat-be{height:clamp(20px,2vw,27px)!important}
+.plat-btn{
+  flex:none;
+  font-size:11px!important;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  padding:12px 20px!important;
+}
+@media(max-width:640px){
+  .plat-grid{grid-template-columns:1fr!important}
+  .plat-card{min-height:0;flex-wrap:wrap}
+  .plat-btn{width:100%;justify-content:center;text-align:center}
+}
+
+/* ---------- 4. типографика: один набор размеров на весь сайт ---------- */
+:root{
+  --t-title:clamp(28px,3.2vw,46px);
+  --t-sub:clamp(20px,2.1vw,28px);
+  --t-body:15.5px;
+  --t-small:13.5px;
+  --t-label:11px;
+}
+
+/* заголовки разделов — один размер, один вес, без капса */
+.works-title,
+.plat-title,
+.pin-h,
+.social-title,
+.h-sub,
+.cph-h,
+.pj-sec,
+.nosvc h2,
+.price-lead{
+  font-family:var(--sans)!important;
+  font-size:var(--t-title)!important;
+  font-weight:400!important;
+  line-height:1.08!important;
+  letter-spacing:-.025em!important;
+  text-transform:none!important;
+  font-style:normal!important;
+}
+
+/* тексты под заголовками */
+.pin-sub,
+.bnr-p,
+.h-sub + p,
+.social-note{
+  font-size:var(--t-body)!important;
+  line-height:1.55!important;
+  color:var(--ink-soft);
+}
+
+/* подписи-надзаголовки — единый мелкий капс */
+.pin-k,
+.bnr-k,
+.hd-nav a,
+.hhero-role,
+.ftr-h,
+.plat-k{
+  font-size:var(--t-label)!important;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.hhero-role{letter-spacing:0!important;text-transform:none!important;font-size:var(--t-small)!important}
+.pin-sub{letter-spacing:0;text-transform:none}
+
+/* кнопки — одна форма и один кегль */
+.btn,
+.btn-blue,
+.btn-red,
+.btn-ghost,
+.pin-btn,
+.plat-btn,
+.hhero-main,
+.hhero-ghost,
+.bnr-btn,
+.cph-btn,
+.aw-btn{
+  font-family:var(--sans)!important;
+  font-size:11.5px!important;
+  font-weight:600!important;
+  letter-spacing:.09em!important;
+  text-transform:uppercase!important;
+  border-radius:999px!important;
+  padding:14px 24px!important;
+  line-height:1.15!important;
+}
+@media(max-width:900px){
+  .works-title,
+  .plat-title,
+  .pin-h,
+  .social-title,
+  .h-sub,
+  .cph-h,
+  .nosvc h2,
+  .price-lead{font-size:clamp(26px,6vw,34px)!important}
+  .btn,.btn-blue,.btn-red,.btn-ghost,.pin-btn,.plat-btn,.hhero-main,.hhero-ghost,.bnr-btn,.cph-btn,.aw-btn{
+    font-size:11px!important;padding:13px 20px!important;
+  }
+}
+
+/* ---------- 5. старый блок «Нового года» теперь баннер: снимаем прежнюю раскладку ---------- */
+.ny.ny-winter{
+  display:grid!important;
+  min-height:clamp(340px,34vw,470px)!important;
+  padding:0!important;
+  background:#16324f!important;
+  color:#fff!important;
+  margin-top:clamp(34px,4vw,60px);
+}
+.ny.ny-winter::before,.ny.ny-winter::after{content:none!important}
+.ny-winter .bnr-h{color:#fff!important;text-shadow:none!important}
+.ny-winter .bnr-p{color:rgba(255,255,255,.86)!important}
+.ny-winter .bnr-bold{color:#ffe9c4!important}
+.ny-winter .bnr-k{color:rgba(255,255,255,.76)!important}
+.ny-winter .bnr-bg img{filter:saturate(1.03) brightness(.98)!important;mask-image:none!important;-webkit-mask-image:none!important}
+
+/* ---------- 6. Pinterest-блок: старый фон с рамкой больше не нужен ---------- */
+.pin-blk{
+  background:#16324f!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  gap:0!important;
+}
+.pin-blk .pin-h{color:#fff!important}
+.pin-blk .pin-sub{color:rgba(255,255,255,.86)!important}
+
+@media(max-width:900px){
+  .ny.ny-winter{min-height:0!important}
+}
