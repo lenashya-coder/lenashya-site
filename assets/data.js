@@ -1,5 +1,5 @@
 /* Данные сайта lenashya. Сгенерировано редактором (admin.html). */
-window.SITE = window.SITE = {
+window.SITE = window.SITE = window.SITE = window.SITE = {
   "projects": [
     {
       "t": "ДНК ФАКТОРИ — концепт логотипа",
@@ -356,7 +356,8 @@ window.SITE = window.SITE = {
   "snow": true,
   "hero": {
     "slides": [],
-    "photo": "assets/img/hero/lena-hero-user.jpg"
+    "photo": "assets/img/hero/hero-desk.jpg",
+    "photoM": "assets/img/hero/hero-mob.jpg"
   },
   "snowLevel": "heavy",
   "links": {

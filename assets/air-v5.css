@@ -141,3 +141,14 @@ body[data-page="home"] .hd:not(.hd-solid) .hd-pill{justify-content:space-between
   /* прокрутили — плашка мягкая, без обводки; логотип тёмный, иначе пропадёт на светлом */
   .hd.hd-solid .hd-logo img{height:30px}
 }
+
+/* ---------- 9. первый экран на компьютере: пропорции под широкий кадр ---------- */
+/* кадр 16:9, а блок был выше — логотип на фото обрезался по краям.
+   Держим блок в отношении 1.7: кадр остаётся целым, обрезается только небо. */
+@media(min-width:901px){
+  body[data-page="home"] .hhero{
+    height:min(calc(100svh - clamp(16px,2.6vh,36px)), calc(min(100vw - 48px, 1488px) / 1.66));
+    min-height:560px;
+    max-height:none;
+  }
+}
