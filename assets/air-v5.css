@@ -122,3 +122,22 @@ body[data-page="home"] .hd:not(.hd-solid) .hd-pill{justify-content:space-between
   .ftr-req .ftr-num,.ftr-sep{font-size:13.5px}
   .ftr-sep{margin:0 .38em}
 }
+
+/* ---------- 8. шапка на телефоне: без обводки, белый логотип чуть крупнее ---------- */
+@media(max-width:900px){
+  .hd-pill{border-color:transparent!important;box-shadow:none!important}
+  .hd.hd-solid .hd-pill{
+    background:rgba(255,255,255,.72);
+    border-color:transparent!important;box-shadow:none!important;
+  }
+  body[data-page]:not([data-page="home"]) .hd-pill{
+    border-color:transparent!important;box-shadow:none!important;
+  }
+  /* на главной вверху логотип белый и крупнее */
+  body[data-page="home"] .hd:not(.hd-solid) .hd-logo{display:flex!important}
+  body[data-page="home"] .hd:not(.hd-solid) .hd-logo .lg-dark{display:none!important}
+  body[data-page="home"] .hd:not(.hd-solid) .hd-logo .lg-light{display:block!important}
+  body[data-page="home"] .hd:not(.hd-solid) .hd-logo img{height:32px}
+  /* прокрутили — плашка мягкая, без обводки; логотип тёмный, иначе пропадёт на светлом */
+  .hd.hd-solid .hd-logo img{height:30px}
+}
