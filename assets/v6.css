@@ -152,8 +152,8 @@
 
 /* ---------- 5. старый блок «Нового года» теперь баннер: снимаем прежнюю раскладку ---------- */
 .ny.ny-winter{
-  display:grid!important;
-  min-height:clamp(340px,34vw,470px)!important;
+  display:flex!important;
+  min-height:clamp(320px,32vw,470px)!important;
   padding:0!important;
   background:#16324f!important;
   color:#fff!important;
@@ -179,4 +179,20 @@
 
 @media(max-width:900px){
   .ny.ny-winter{min-height:0!important}
+}
+/* НГ-баннер: фото на всю ширину, как у Pinterest; текст внизу слева */
+.ny.ny-winter .bnr-txt{max-width:min(620px,84%)}
+/* затемнение поверх фото: общий градиент .bnr--full снят выше вместе со старым блоком, возвращаем на саму картинку */
+.ny.ny-winter .bnr-bg::after{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(100deg,rgba(12,26,44,.82) 0%,rgba(12,26,44,.56) 34%,rgba(12,26,44,.16) 64%,rgba(12,26,44,0) 86%),
+    linear-gradient(0deg,rgba(12,26,44,.52) 0%,rgba(12,26,44,0) 48%);
+}
+@media(max-width:900px){
+  .ny.ny-winter .bnr-bg::after{
+    background:
+      linear-gradient(0deg,#16324f 0%,rgba(22,50,79,.70) 14%,rgba(22,50,79,0) 48%),
+      linear-gradient(180deg,rgba(22,50,79,.30) 0%,rgba(22,50,79,0) 22%);
+  }
 }
