@@ -3,10 +3,10 @@
 
 /* ---- общий акцент: бордовый ---- */
 :root{
-  --red:#543a22;
-  --red-deep-1:#7c6a53;
-  --red-deep-2:#543a22;
-  --grad-red:linear-gradient(150deg,#7c6a53 0%,#543a22 46%,#543a22 100%);
+  --red:#1f4a7a;
+  --red-deep-1:#2b5f95;
+  --red-deep-2:#123a63;
+  --grad-red:linear-gradient(150deg,#2f6699 0%,#1f4a7a 46%,#123a63 100%);
 }
 
 /* ---- шапка: сверху на главной без подложки, стекло после половины экрана ---- */
@@ -17,14 +17,14 @@ body[data-page="home"] .hd:not(.hd-solid) .hd-pill{
 body[data-page="home"] .hd.hd-solid .hd-pill{
   background:rgba(255,255,255,.74);
   border:1px solid rgba(255,255,255,.85);
-  box-shadow:0 10px 30px rgba(84,58,34,.12);
+  box-shadow:0 10px 30px rgba(31,74,122,.12);
   -webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);
 }
-body[data-page="home"] .hd .hd-nav a{color:#543a22;opacity:.82}
+body[data-page="home"] .hd .hd-nav a{color:#123a63;opacity:.82}
 body[data-page="home"] .hd .hd-nav a:hover,
-body[data-page="home"] .hd .hd-nav a.act{color:#543a22;opacity:1}
-body[data-page="home"] .hd .hd-cta{box-shadow:0 8px 20px rgba(84,58,34,.22)}
-body[data-page="home"] .hd .hd-burger{color:#543a22}
+body[data-page="home"] .hd .hd-nav a.act{color:#1f4a7a;opacity:1}
+body[data-page="home"] .hd .hd-cta{box-shadow:0 8px 20px rgba(31,74,122,.22)}
+body[data-page="home"] .hd .hd-burger{color:#123a63}
 /* на самом верху логотип тёмный, а не белый: фото светлое */
 body[data-page="home"] .hd:not(.hd-solid) .lg-dark{display:block}
 body[data-page="home"] .hd:not(.hd-solid) .lg-light{display:none}
@@ -33,107 +33,107 @@ body[data-page="home"] .hd:not(.hd-solid) .lg-light{display:none}
 .hhero-card{
   background:rgba(255,255,255,.40);
   border-color:rgba(255,255,255,.62);
-  box-shadow:0 24px 60px rgba(84,58,34,.18), inset 0 1px 0 rgba(255,255,255,.6);
+  box-shadow:0 24px 60px rgba(38,58,90,.18), inset 0 1px 0 rgba(255,255,255,.6);
 }
-.hhero-name,.hhero-h,.hhero-h em{color:#543a22}
-.hhero-role{color:#543a22}
+.hhero-name,.hhero-h,.hhero-h em{color:#16324f}
+.hhero-role{color:#3a424d}
 .hhero-role .lhc-sep{color:rgba(138,74,85,.45)}
-.hhero-dirs a{background:rgba(255,255,255,.86);border-color:rgba(255,255,255,.95);color:#7c6a53}
-.hhero-dirs a:hover{background:#543a22;border-color:#543a22;color:#fff}
-.hhero-main{background:var(--blue-grad);color:#543a22;box-shadow:0 10px 24px rgba(84,58,34,.2)}
-.hhero-main:hover{box-shadow:0 14px 30px rgba(84,58,34,.3)}
-.hhero-ghost{background:#fff;color:#7c6a53;border:1px solid #fff;border-radius:999px;padding:12px 20px;box-shadow:0 10px 24px rgba(84,58,34,.14)}
-.hhero-ghost:hover{border-color:#543a22;box-shadow:0 14px 30px rgba(84,58,34,.24)}
-.hhero-ava{border-color:#fff;box-shadow:0 8px 22px rgba(84,58,34,.22)}
+.hhero-dirs a{background:rgba(255,255,255,.86);border-color:rgba(255,255,255,.95);color:#22527f}
+.hhero-dirs a:hover{background:#1f4a7a;border-color:#1f4a7a;color:#fff}
+.hhero-main{background:var(--blue-grad);color:#16324f;box-shadow:0 10px 24px rgba(38,58,90,.2)}
+.hhero-main:hover{box-shadow:0 14px 30px rgba(38,58,90,.3)}
+.hhero-ghost{background:#fff;color:#22527f;border:1px solid #fff;border-radius:999px;padding:12px 20px;box-shadow:0 10px 24px rgba(38,58,90,.14)}
+.hhero-ghost:hover{border-color:#1f4a7a;box-shadow:0 14px 30px rgba(38,58,90,.24)}
+.hhero-ava{border-color:#fff;box-shadow:0 8px 22px rgba(38,58,90,.22)}
 /* морозное свечение и мягкая дымка по краям фото — «зима», а не чёрное */
 .hhero::after{
   content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
   background:
     radial-gradient(120% 90% at 78% 8%,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 46%),
-    radial-gradient(120% 80% at 8% 96%,rgba(238,231,217,.34) 0%,rgba(238,231,217,0) 52%);
+    radial-gradient(120% 80% at 8% 96%,rgba(207,224,251,.34) 0%,rgba(207,224,251,0) 52%);
 }
 
 /* ---- прайс: заголовки категорий синие, цены бордовые (как в референсе) ---- */
-.price-group h3{color:#7c6a53}
-.price-amount,.price-compare-price{color:#543a22}
-.price-item--wine .price-item-name{color:#543a22}
-.price-nav button:hover,.price-nav button:focus-visible{color:#543a22}
-.price-term{color:#d5c8b2}
+.price-group h3{color:#34557c}
+.price-amount,.price-compare-price{color:#1f4a7a}
+.price-item--wine .price-item-name{color:#1f4a7a}
+.price-nav button:hover,.price-nav button:focus-visible{color:#1f4a7a}
+.price-term{color:#9fb0c6}
 
 /* ---- кнопки и ссылки: чёрное → бордовое ---- */
 .wc-btn.be{background:var(--grad-red);color:#fff}
 .pj-link.be{background:var(--grad-red);color:#fff}
-.aw-btn--dark{background:#2c1c11}
+.aw-btn--dark{background:#12151a}
 header .hd-cta{}
 
 /* ---- прайс по референсу: категория в скобках, цена справа, срок — плашкой ---- */
-.price-group h3::before{content:'[ ';color:#e4dac8}
-.price-group h3::after{content:' ]';color:#e4dac8}
+.price-group h3::before{content:'[ ';color:#b3cef6}
+.price-group h3::after{content:' ]';color:#b3cef6}
 .price-head-block{margin-bottom:clamp(8px,1vw,14px)}
-.price-item{padding:clamp(12px,1.5vw,18px) 0;border-bottom:1px solid #eee7d9}
-.price-item:first-child{border-top:1px solid #eee7d9;padding-top:clamp(12px,1.5vw,18px)}
+.price-item{padding:clamp(12px,1.5vw,18px) 0;border-bottom:1px solid #e3ebf7}
+.price-item:first-child{border-top:1px solid #dde5f2;padding-top:clamp(12px,1.5vw,18px)}
 .price-head{grid-template-columns:minmax(0,1fr) auto;gap:6px clamp(16px,3vw,40px);align-items:start}
 .price-item-name{font-size:clamp(15px,1.35vw,17px);line-height:1.3;color:#2f2a33}
 .price-meta{flex-direction:column;align-items:flex-end;gap:5px}
-.price-amount{font-size:clamp(15px,1.35vw,17px);color:#543a22;letter-spacing:-.01em}
+.price-amount{font-size:clamp(15px,1.35vw,17px);color:#1f4a7a;letter-spacing:-.01em}
 .price-term{
-  display:inline-block;background:#f6f1e7;color:#c0b096;
+  display:inline-block;background:#eef3fb;color:#7c93b0;
   padding:5px 12px;border-radius:999px;font-size:11px;line-height:1;white-space:nowrap;
 }
-.price-item--wine .price-item-name{color:#543a22}
+.price-item--wine .price-item-name{color:#1f4a7a}
 .price-item--spot .price-item-name{font-weight:500}
 /* подвал прайса как в референсе: слева, мелко, без заливки */
 .price-closing{
   max-width:64ch;margin:clamp(22px,3vw,34px) 0 0;padding:0;background:none;
-  text-align:left;font-size:13px;line-height:1.6;color:#d5c8b2;
+  text-align:left;font-size:13px;line-height:1.6;color:#9aa6b6;
 }
-.price-nav{gap:6px clamp(14px,2.4vw,26px);border-bottom:1px solid #eee7d9}
-.price-nav button{color:#c0b096}
-.price-nav button:hover,.price-nav button:focus-visible{color:#543a22}
+.price-nav{gap:6px clamp(14px,2.4vw,26px);border-bottom:1px solid #dde5f2}
+.price-nav button{color:#8fa6c2}
+.price-nav button:hover,.price-nav button:focus-visible{color:#1f4a7a}
 
 /* ---- зимний вайб: холодное свечение по фону вместо чёрного ---- */
 body[data-page="home"]{
   background:
-    radial-gradient(70% 46% at 84% 0%,#f6f1e7 0%,#eaf2fe00 62%),
-    radial-gradient(60% 40% at 4% 18%,#f6f1e7 0%,#eef5ff00 60%),
+    radial-gradient(70% 46% at 84% 0%,#eaf2fe 0%,#eaf2fe00 62%),
+    radial-gradient(60% 40% at 4% 18%,#eef5ff 0%,#eef5ff00 60%),
     var(--bg);
 }
 @media(max-width:640px){
   .price-amount{font-size:14px}
   .price-term{font-size:10px;padding:4px 9px}
-  .price-group h3::before,.price-group h3::after{color:#d5c8b2}
+  .price-group h3::before,.price-group h3::after{color:#a9c4ea}
 }
 
 /* ---- проекты: чёрные кнопки площадок → бордовые, заголовок на голубом ---- */
-#projects .works-title{color:#543a22}
-#projects .works-nav .btn-red{background:#eee7d9;color:#543a22}
-#projects .works-nav .btn-red:hover{background:#eee7d9}
-#projects .car-btn{color:#543a22;border-color:#eee7d9}
+#projects .works-title{color:#16324f}
+#projects .works-nav .btn-red{background:#e9f0fa;color:#16324f}
+#projects .works-nav .btn-red:hover{background:#dce8fa}
+#projects .car-btn{color:#16324f;border-color:#dbe5f2}
 #projects .wc-btn.be{background:var(--grad-red);color:#fff}
-#projects .wc-btn.be:hover{background:#7c6a53}
+#projects .wc-btn.be:hover{background:#22527f}
 .aw-btn--dark{background:var(--grad-red);color:#fff}
-.aw-btn--dark:hover{background:#7c6a53}
-.aw-title,.aw-name{color:#543a22}
+.aw-btn--dark:hover{background:#22527f}
+.aw-title,.aw-name{color:#16324f}
 
 /* категории прайса строчными, как в референсе */
 .price-group h3{text-transform:lowercase;letter-spacing:.01em}
 /* сноски под прайсом — мелко, слева, звёздочкой */
 .price-foot{list-style:none;margin:clamp(18px,2.4vw,26px) 0 0;padding:0;max-width:64ch}
-.price-foot li{position:relative;padding-left:12px;font-size:13px;line-height:1.7;color:#d5c8b2}
-.price-foot li::before{content:'*';position:absolute;left:0;color:#e4dac8}
+.price-foot li{position:relative;padding-left:12px;font-size:13px;line-height:1.7;color:#9aa6b6}
+.price-foot li::before{content:'*';position:absolute;left:0;color:#b9c7d8}
 @media(max-width:640px){.price-foot li{font-size:12px}}
 
 /* ---- «Волшебству быть!»: зимний блок на голубом, не на тёмном ---- */
 .ny.ny-winter{
-  background:linear-gradient(118deg,#eee7d9 0%,#f6f1e7 46%,#f6fafd 100%);
-  color:#543a22;
-  box-shadow:0 18px 50px rgba(84,58,34,.10);
+  background:linear-gradient(118deg,#dce8fa 0%,#eaf2fe 46%,#f6fafd 100%);
+  color:#16324f;
+  box-shadow:0 18px 50px rgba(38,58,90,.10);
 }
-.ny-winter .ny-txt h2{color:#543a22;text-shadow:none}
-.ny-winter .ny-txt p{color:#a39278}
-.ny-winter .ny-txt .ny-bold{color:#7c6a53}
+.ny-winter .ny-txt h2{color:#16324f;text-shadow:none}
+.ny-winter .ny-txt p{color:#5b6b80}
+.ny-winter .ny-txt .ny-bold{color:#22527f}
 .ny-winter .ny-glow{opacity:.5;background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,0) 72%)}
-.ny-winter .ny-fl{color:rgba(84,58,34,.35)}
+.ny-winter .ny-fl{color:rgba(31,74,122,.35)}
 .ny-winter .ny-img::after{display:none}
 .ny-winter .ny-img img{
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 10%,#000 38%);
