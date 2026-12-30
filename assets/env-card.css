@@ -20,35 +20,35 @@
   position:relative;display:block;width:100%;
   aspect-ratio:1.5/1;
   padding:0;border:0;border-radius:clamp(12px,1.4vw,18px);background:none;
-  overflow:visible;color:#1f4a7a;text-align:center;
+  overflow:visible;color:#543a22;text-align:center;
   cursor:pointer;-webkit-tap-highlight-color:transparent;
   transition:transform .5s cubic-bezier(.22,.8,.24,1);
 }
 .env-body:hover{transform:translateY(-3px)}
-.env-body:focus-visible{outline:2px solid #b9d3f2;outline-offset:6px;border-radius:16px}
+.env-body:focus-visible{outline:2px solid #e4dac8;outline-offset:6px;border-radius:16px}
 .env-body::before,.env-body::after{content:none}
 
 /* карман конверта */
 .env-pocket{
   position:absolute;inset:0;z-index:1;
   border-radius:clamp(12px,1.4vw,18px);
-  background:linear-gradient(168deg,#f2f8ff 0%,#e2edfc 46%,#cfe0f8 100%);
-  outline:1px solid rgba(31,74,122,.08);
+  background:linear-gradient(168deg,#f6f1e7 0%,#eee7d9 46%,#eee7d9 100%);
+  outline:1px solid rgba(84,58,34,.08);
   overflow:hidden;
 }
 /* верхний клапан */
 .env-pocket::before{
   content:'';position:absolute;left:0;right:0;top:0;height:56%;
-  background:linear-gradient(178deg,#fbfdff 0%,#e9f1fd 58%,#d3e1f8 100%);
+  background:linear-gradient(178deg,#fbfdff 0%,#f6f1e7 58%,#eee7d9 100%);
   clip-path:polygon(0 0,100% 0,50% 100%);
 }
 /* боковые сгибы и нижний угол */
 .env-pocket::after{
   content:'';position:absolute;inset:0;pointer-events:none;
   background:
-    linear-gradient(74deg,rgba(178,200,236,.42) 0%,rgba(178,200,236,0) 42%),
-    linear-gradient(-74deg,rgba(178,200,236,.42) 0%,rgba(178,200,236,0) 42%),
-    linear-gradient(0deg,rgba(170,194,232,.32) 0%,rgba(170,194,232,0) 46%);
+    linear-gradient(74deg,rgba(228,218,200,.42) 0%,rgba(228,218,200,0) 42%),
+    linear-gradient(-74deg,rgba(228,218,200,.42) 0%,rgba(228,218,200,0) 42%),
+    linear-gradient(0deg,rgba(213,200,178,.32) 0%,rgba(213,200,178,0) 46%);
   mix-blend-mode:multiply;
 }
 
@@ -60,16 +60,16 @@
 }
 .env-hint{
   font-size:clamp(15px,1.6vw,20px);line-height:1.25;letter-spacing:-.015em;
-  color:#1f4a7a;max-width:22ch;
+  color:#543a22;max-width:22ch;
 }
-.env-from{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#8098b6}
+.env-from{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#c0b096}
 
 /* ---------- открытое письмо ---------- */
 .env-letter{
   display:none;position:relative;width:100%;
   padding:clamp(26px,3.4vw,46px) clamp(20px,3.2vw,44px) clamp(22px,2.8vw,36px);
   border-radius:clamp(16px,1.8vw,24px);
-  border:1px solid #dbe7f5;
+  border:1px solid #eee7d9;
   background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%);
 }
 .env.open .env-body{display:none}
@@ -78,22 +78,22 @@
 @media (prefers-reduced-motion:reduce){.env.open .env-letter{animation:none}.env-body{transition:none}}
 
 .env-letter-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,2.6vw,38px);align-items:center}
-.env-kicker{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8fa2b6}
+.env-kicker{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#c0b096}
 .env-letter h2{
   margin:clamp(8px,1vw,14px) 0 0;
   font-weight:400;font-size:clamp(26px,3.1vw,40px);line-height:1.06;letter-spacing:-.03em;
-  color:#1f4a7a;
+  color:#543a22;
 }
-.env-letter p{margin:clamp(10px,1.2vw,16px) 0 0;font-size:clamp(14px,1.3vw,16px);line-height:1.6;color:#3d464f;max-width:52ch}
-.env-letter .ny-bold{color:#1f4a7a;font-weight:500}
+.env-letter p{margin:clamp(10px,1.2vw,16px) 0 0;font-size:clamp(14px,1.3vw,16px);line-height:1.6;color:#543a22;max-width:52ch}
+.env-letter .ny-bold{color:#543a22;font-weight:500}
 .env-close{
   position:absolute;top:clamp(10px,1.4vw,16px);right:clamp(10px,1.4vw,16px);
   width:36px;height:36px;border-radius:50%;cursor:pointer;z-index:6;
-  background:#fff;border:1px solid #dbe5f2;color:#1f4a7a;
+  background:#fff;border:1px solid #eee7d9;color:#543a22;
   display:inline-flex;align-items:center;justify-content:center;font-size:0;
 }
 .env-close::before{content:'✕';font-size:13px}
-.env-close:hover{background:#eaf2fb}
+.env-close:hover{background:#f6f1e7}
 
 /* ---------- зайчик внутри письма: вырезан, стоит на снегу ---------- */
 .env-bunny{
@@ -101,7 +101,7 @@
   min-height:clamp(200px,24vw,300px);
   border-radius:clamp(14px,1.6vw,20px);
   background:
-    radial-gradient(120% 80% at 50% 0%,#eef5ff 0%,#dfeaf9 62%,#cfe0f6 100%);
+    radial-gradient(120% 80% at 50% 0%,#f6f1e7 0%,#eee7d9 62%,#eee7d9 100%);
   overflow:hidden;
 }
 .env-bunny::after{
@@ -114,7 +114,7 @@
   max-height:clamp(200px,25vw,300px);max-width:92%;
   object-fit:contain;object-position:bottom center;
   margin-bottom:-2%;
-  filter:drop-shadow(0 10px 18px rgba(31,74,122,.14));
+  filter:drop-shadow(0 10px 18px rgba(84,58,34,.14));
 }
 
 @media(max-width:860px){

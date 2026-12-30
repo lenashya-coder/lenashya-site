@@ -16,7 +16,7 @@
 .pin-blk,
 .pf-card,
 .cph-btn.ghost{
-  border:1px solid #dbe7f5!important;
+  border:1px solid #eee7d9!important;
   background-image:none!important;
   background-origin:border-box;
   background-clip:border-box;
@@ -24,23 +24,23 @@
 
 /* карточки площадок и соцсетей — белые с голубой линией */
 .plat-card,.soc,.pin-blk,.pf-card{background:#fff}
-.plat-card:hover,.soc:hover{border-color:#c3d9f2!important}
+.plat-card:hover,.soc:hover{border-color:#e4dac8!important}
 
 /* кнопки */
 .cta .btn-blue{background:#fff!important;color:var(--head)!important;border-color:#fff!important}
-.cta .btn-ghost{background:#e9f2fd!important;color:var(--head)!important;border-color:#e9f2fd!important}
+.cta .btn-ghost{background:#f6f1e7!important;color:var(--head)!important;border-color:#f6f1e7!important}
 .plat-btn{background:var(--grad-red)!important;color:#fff!important;border-color:transparent!important}
 .hhero-ghost,.btn-ghost,.hhero-dirs a,.cph-btn.ghost{background:#fff!important;color:var(--head)!important}
-.hhero-ghost:hover,.btn-ghost:hover,.cph-btn.ghost:hover{border-color:#b9d3f2!important}
+.hhero-ghost:hover,.btn-ghost:hover,.cph-btn.ghost:hover{border-color:#e4dac8!important}
 .hhero-dirs a{background:#fff!important;color:var(--head)!important}
 
 /* ---------- 2. разделитель со звёздочкой: без серебра ---------- */
-.sv-sep::before,.sv-sep::after{background:#dbe7f5!important}
-.sv-sep i{background:#1f4a7a!important}
+.sv-sep::before,.sv-sep::after{background:#eee7d9!important}
+.sv-sep i{background:#543a22!important}
 
 /* ---------- 3. карточки прайса ---------- */
 .pcard{background:#fff!important}
-.pcard--plain .pcard-img{background:linear-gradient(150deg,#eaf2fb 0%,#d7e6fa 52%,#f2f8ff 100%)!important}
+.pcard--plain .pcard-img{background:linear-gradient(150deg,#f6f1e7 0%,#eee7d9 52%,#f6f1e7 100%)!important}
 .pm-box{background:#fff!important}
 
 /* ---------- 4. первый экран ---------- */
@@ -51,25 +51,25 @@
 .hd-logo .lg-silver{display:none!important}
 
 /* ---------- 6. конверт: без серебряной печати ---------- */
-.env-seal{background:#fff!important;border:1px solid #dbe7f5!important;color:#1f4a7a!important}
+.env-seal{background:#fff!important;border:1px solid #eee7d9!important;color:#543a22!important}
 
 /* ---------- 7. баннер с поздравлением: голубой фон, тёмный текст ---------- */
 .ny.ny-winter{
-  background:linear-gradient(118deg,#dce8fa 0%,#eaf2fd 46%,#cfe0f7 100%)!important;
+  background:linear-gradient(118deg,#eee7d9 0%,#f6f1e7 46%,#eee7d9 100%)!important;
   color:var(--head);
 }
-.ny-winter .ny-txt h2{color:#16324f!important;text-shadow:none!important}
-.ny-winter .ny-txt p{color:#3d464f!important}
-.ny-winter .ny-bold{color:#1f4a7a!important}
+.ny-winter .ny-txt h2{color:#543a22!important;text-shadow:none!important}
+.ny-winter .ny-txt p{color:#543a22!important}
+.ny-winter .ny-bold{color:#543a22!important}
 .ny-winter .ny-glow{
   background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0) 72%)!important;
 }
-.ny-fl{color:rgba(31,74,122,.35)!important}
+.ny-fl{color:rgba(84,58,34,.35)!important}
 /* фото мягко входит в голубой блок, без тёмных подложек */
 .ny-winter .ny-img::after{
   background:
-    linear-gradient(180deg,rgba(220,232,250,.55) 0%,rgba(220,232,250,0) 22%),
-    linear-gradient(0deg,rgba(207,224,247,.5) 0%,rgba(207,224,247,0) 26%)!important;
+    linear-gradient(180deg,rgba(238,231,217,.55) 0%,rgba(238,231,217,0) 22%),
+    linear-gradient(0deg,rgba(238,231,217,.5) 0%,rgba(238,231,217,0) 26%)!important;
 }
 .ny-winter .ny-img::before{
   background:radial-gradient(75% 65% at 78% 22%,rgba(255,224,178,.22),rgba(255,224,178,0) 70%)!important;

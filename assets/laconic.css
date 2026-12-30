@@ -7,7 +7,7 @@
 #projects .works-title{
   font-family:'Cera Pro',system-ui,sans-serif;
   font-weight:600;font-size:clamp(34px,4.3vw,56px);line-height:1;
-  letter-spacing:-.035em;text-transform:none;color:#12151a;
+  letter-spacing:-.035em;text-transform:none;color:#2c1c11;
 }
 #projects .works-title .scr{
   font-family:inherit;font-style:normal;font-weight:inherit;
@@ -15,14 +15,14 @@
 }
 #projects .works-nav{gap:10px}
 #projects .works-nav .btn-red{
-  background:#f0f1f3;color:#12151a;box-shadow:none;
+  background:#f0f1f3;color:#2c1c11;box-shadow:none;
   padding:15px 26px;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;
   border-radius:999px;transition:background-color .2s,transform .2s;
 }
 #projects .works-nav .btn-red:hover{background:#e7e9ec;transform:none;box-shadow:none}
 #projects .car-btn{
   width:46px;height:46px;padding:0;border-radius:50%;
-  background:#fff;color:#12151a;border:1px solid #e2e5e9;
+  background:#fff;color:#2c1c11;border:1px solid #e2e5e9;
   font-size:0;letter-spacing:0;text-transform:none;
   display:inline-flex;align-items:center;justify-content:center;
 }
@@ -53,20 +53,20 @@
 #projects .wcard-name{
   font-family:'Cera Pro',system-ui,sans-serif;
   font-size:clamp(17px,1.35vw,21px);font-weight:500;line-height:1.3;
-  letter-spacing:-.01em;color:#12151a;
+  letter-spacing:-.01em;color:#2c1c11;
 }
 #projects .wcard-tag{
   margin-top:6px;font-size:12px;font-weight:400;letter-spacing:.02em;
-  text-transform:none;color:#8d9298;
+  text-transform:none;color:#c0b096;
 }
 #projects .wcard-btns{padding:14px 0 0;gap:8px}
 #projects .wc-btn{
   padding:10px 16px;border-radius:999px;font-size:11px;letter-spacing:.06em;
-  text-transform:none;background:#f2f3f5;color:#2c3138;border:1px solid transparent;
+  text-transform:none;background:#f2f3f5;color:#543a22;border:1px solid transparent;
 }
 #projects .wc-btn:hover{background:#e8eaed;box-shadow:none;transform:none}
-#projects .wc-btn.be{background:#12151a;color:#fff}
-#projects .wc-btn.be:hover{background:#282d34}
+#projects .wc-btn.be{background:#2c1c11;color:#fff}
+#projects .wc-btn.be:hover{background:#543a22}
 
 @media (max-width:900px){
   #projects .wcard{flex:0 0 78%}

@@ -1,5 +1,5 @@
 /* Прозрачный край самой иллюстрации, без второй цветной подложки. */
-.ny.ny-winter{background:linear-gradient(119deg,#0b1932 0%,#183452 53%,#213f63 100%)}
+.ny.ny-winter{background:linear-gradient(119deg,#2c1c11 0%,#543a22 53%,#543a22 100%)}
 .ny-winter .ny-img{background:transparent}
 .ny-winter .ny-img::after{display:none}
 .ny-winter .ny-img img{
@@ -7,6 +7,6 @@
   -webkit-mask-image:var(--ny-fade);mask-image:var(--ny-fade);
 }
 @media(max-width:900px){
-  .ny.ny-winter{background:linear-gradient(165deg,#0b1932 0%,#1c3858 55%,#213f63 100%)}
+  .ny.ny-winter{background:linear-gradient(165deg,#2c1c11 0%,#543a22 55%,#543a22 100%)}
   .ny-winter .ny-img img{--ny-fade:linear-gradient(180deg,transparent 0%,#0000 2%,#0002 7%,#0007 15%,#000c 23%,#000 32%)}
 }

@@ -90,7 +90,7 @@
 .cph-btn,
 .cph-btn.ghost,
 .pcard{
-  outline:1px solid rgba(31,74,122,.10);
+  outline:1px solid rgba(84,58,34,.10);
   outline-offset:-1px;
 }
 #projects .wcard{background:#fff}
@@ -111,13 +111,13 @@
   width:44px;height:44px;
   background:rgba(255,255,255,.94);
   border:1px solid rgba(255,255,255,.7);
-  color:#1f4a7a;
+  color:#543a22;
   z-index:7;
 }
 .pjv-x:hover{background:#fff}
 
 /* фото — во всю ширину окна, без полей */
-.pjv-stage{aspect-ratio:16/10;background:#eaf2fb}
+.pjv-stage{aspect-ratio:16/10;background:#f6f1e7}
 @media(max-width:640px){.pjv-stage{aspect-ratio:4/3}}
 
 /* стрелки на кадре, у самых краёв; полоса прогресса — под фото во всю ширину */
@@ -127,7 +127,7 @@
   width:38px;height:38px;
   background:rgba(255,255,255,.9);
   border:1px solid rgba(255,255,255,.8);
-  color:#1f4a7a;
+  color:#543a22;
 }
 .pjv-stage .pjv-arrow:hover{background:#fff}
 .pjv-stage .pjv-arrow.prev{left:clamp(10px,1.4vw,18px)}
@@ -145,7 +145,7 @@
   width:clamp(150px,17vw,210px);
   border-radius:50%;
   overflow:hidden;
-  outline:1px solid rgba(31,74,122,.12);
+  outline:1px solid rgba(84,58,34,.12);
 }
 .cph-photo img{aspect-ratio:1/1;border-radius:50%}
 .cph-photo::after{display:none}
@@ -183,10 +183,10 @@ body[data-page="home"] .hd .hd-cta:hover,
   box-shadow:none!important;
 }
 .hhero-main,.hhero-ghost{outline:1px solid rgba(255,255,255,.5);outline-offset:-1px}
-.hhero--ny .hhero-main,.hhero--ny .hhero-ghost{outline:1px solid rgba(31,74,122,.16);outline-offset:-1px}
+.hhero--ny .hhero-main,.hhero--ny .hhero-ghost{outline:1px solid rgba(84,58,34,.16);outline-offset:-1px}
 .hhero-ava{outline:1px solid rgba(255,255,255,.85);outline-offset:-1px}
-.env-letter,.env-bunny{outline:1px solid rgba(44,76,120,.10);outline-offset:-1px}
-.mq{outline:1px solid rgba(31,74,122,.10);outline-offset:-1px}
+.env-letter,.env-bunny{outline:1px solid rgba(124,106,83,.10);outline-offset:-1px}
+.mq{outline:1px solid rgba(84,58,34,.10);outline-offset:-1px}
 .tl .ti u,.tl .ti.on u{box-shadow:none!important}
 /* страница проекта: те же плоские кнопки и стрелки */
 .pj-link,
@@ -196,5 +196,5 @@ body[data-page="home"] .hd .hd-cta:hover,
 .pjs-arrow:hover,
 .pjs-count,
 .pjs-bar{box-shadow:none!important}
-.pj-link.be{outline:1px solid rgba(31,74,122,.14);outline-offset:-1px}
+.pj-link.be{outline:1px solid rgba(84,58,34,.14);outline-offset:-1px}
 .pjs-arrow{background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.8)}
